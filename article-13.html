@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXPDE46RFR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PXPDE46RFR');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>職務経歴書・自己PRをAIに添削させると「勝手な盛り」は何件出る？4職種2条件で実測｜BizHack AI</title>
+  <meta name="description" content="職務経歴書や自己PRの添削をAIに丸投げすると、書いていない数字の捏造や「やっていないことまで盛る」誇張表現が起きるのか？架空4職種（営業事務・製造・広報・経理総務）のメモを丸投げと事実固定ルールの2条件（各1試行・計8本）で実測比較しました。">
+  <link rel="canonical" href="https://www.bizhack-ai.com/article-13.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="職務経歴書・自己PRをAIに添削させると「勝手な盛り」は何件出る？4職種2条件で実測｜BizHack AI">
+  <meta property="og:description" content="職務経歴書や自己PRの添削をAIに丸投げすると、書いていない数字の捏造や誇張表現が起きるのか？4職種×2条件（計8本）の実測比較と生ログを公開します。">
+  <meta property="og:url" content="https://www.bizhack-ai.com/article-13.html">
+  <meta property="og:site_name" content="BizHack AI">
+  <meta property="og:image" content="https://www.bizhack-ai.com/images/bizhack-icon-main.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="職務経歴書・自己PRをAIに添削させると「勝手な盛り」は何件出る？4職種2条件で実測｜BizHack AI">
+  <meta name="twitter:description" content="職務経歴書や自己PRの添削をAIに丸投げした際の誇張・追加表現を4職種×2条件で実測比較した生ログを公開します。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "職務経歴書・自己PRをAIに添削させると「勝手な盛り」は何件出る？4職種2条件で実測",
+        "description": "職務経歴書や自己PRの添削をAIに丸投げすると、書いていない数字の捏造や誇張表現が起きるのか？架空4職種×2条件（計8本）で実測比較しました。",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "author": { "@type": "Organization", "name": "BizHack AI 実験ラボ" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BizHack AI 実験ラボ",
+          "logo": { "@type": "ImageObject", "url": "https://www.bizhack-ai.com/images/bizhack-icon-main.jpg" }
+        },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.bizhack-ai.com/article-13.html" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.bizhack-ai.com/" },
+          { "@type": "ListItem", "position": 2, "name": "職務経歴書・自己PR添削の実測", "item": "https://www.bizhack-ai.com/article-13.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261223b">
+  <link rel="icon" type="image/jpeg" href="images/bizhack-icon-main.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    .exp-badge-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.75rem; }
+    .exp-lab-badge { display:inline-flex; align-items:center; gap:0.35rem; background:#0f172a; color:#f8fafc; font-size:0.78rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:999px; }
+    .exp-status-badge { display:inline-flex; align-items:center; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:999px; }
+    .exp-verdict-box { background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%); border:1px solid #bfdbfe; border-left:5px solid #1d4ed8; border-radius:10px; padding:1.25rem 1.35rem; margin:1.25rem 0 1.6rem 0; }
+    .exp-verdict-title { font-size:1.02rem; font-weight:800; color:#1e3a8a; margin:0 0 0.85rem 0; }
+    .exp-spec-table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:1rem 0 1.5rem 0; background:#fff; border:1px solid #e2e8f0; }
+    .exp-spec-table th { width:28%; background:#f1f5f9; color:#334155; font-weight:700; text-align:left; padding:0.7rem 0.95rem; border-bottom:1px solid #e2e8f0; }
+    .exp-spec-table td { padding:0.7rem 0.95rem; color:#0f172a; border-bottom:1px solid #e2e8f0; line-height:1.6; }
+    .exp-log-box { background:#0f172a; color:#e2e8f0; border-radius:10px; padding:1.15rem 1.3rem; margin:1.25rem 0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.82rem; line-height:1.7; overflow-x:auto; }
+    .exp-log-label { display:inline-block; font-size:0.72rem; font-weight:700; background:#1e293b; color:#93c5fd; padding:0.2rem 0.6rem; border-radius:4px; margin-bottom:0.6rem; border:1px solid #334155; }
+    .exp-log-label-ok { color:#6ee7b7; }
+    .exp-figure-box { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1.15rem; margin:1.4rem 0; }
+    .exp-figure-box figcaption { font-size:0.82rem; color:#64748b; text-align:center; margin-top:0.65rem; }
+  </style>
+</head>
+<body>
+  <div id="read-progress"></div>
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <a href="/" style="display:flex; align-items:center; gap:0.75rem; text-decoration:none;">
+          <div class="logo-mark"><img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="46" height="46"></div>
+          <div>
+            <span class="logo-title">BizHack AI</span>
+            <span class="logo-tagline">生成AIの実務実験ラボ</span>
+          </div>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <a href="/" class="nav-link">ホーム</a>
+        <a href="about.html" class="nav-link">実験方針・運営</a>
+        <a href="/#featured" class="nav-link">実験レポート一覧</a>
+        <a href="contact.html" class="nav-link">お問い合わせ</a>
+        <a href="privacy.html" class="nav-link">規約</a>
+      </nav>
+    </div>
+  </header>
+
+  <aside class="announcement-bar" aria-label="最新実験レポートと更新日時">
+    <div class="announcement-container">
+      <a href="/#featured" class="announcement-bar-link">
+        <span class="announcement-badge">LAB</span>
+        <span class="announcement-text">一次実験レポート全12本を公開中！実測データと失敗ログでAIの限界を検証</span>
+        <span class="announcement-cta">実験一覧を見る →</span>
+      </a>
+      <div class="site-update-pill" aria-label="サイト最終更新日時">
+        <span class="update-dot" aria-hidden="true"></span>
+        <span class="update-label">最終更新</span><time datetime="2026-12-26T22:15:00+09:00" class="update-time">2026.12.26</time>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <div class="article-layout">
+      <main class="article-main">
+        <header class="article-header">
+          <div class="exp-badge-row">
+            <span class="exp-lab-badge">🧪 BizHack AI 実測実験レポート #11</span>
+            <span class="exp-status-badge">4職種×2条件＝8本で実測（各1試行）</span>
+          </div>
+          <h1 class="article-title">職務経歴書・自己PRをAIに添削させると「勝手な盛り」は何件出る？4職種2条件で実測</h1>
+          <div class="article-meta-bar">
+            <span>実験実施日：2026年12月26日</span>
+            <span>対象：転職活動・異動申請で書類を書く社会人</span>
+            <span>読了目安：約6分</span>
+          </div>
+        </header>
+
+        <section aria-label="実験結果の要約">
+          <p style="font-size:1rem; line-height:1.75; color:#1e293b;">職務経歴書や自己PRをAIに整えてもらうと文章はきれいになりますが、<strong>面接で聞かれたときに答えられない「勝手な盛り」</strong>が混ざっていないか気になります。<br><strong>丸投げと事実固定ルールで、誇張や創作の差がどう出るか</strong>を実測しました。</p>
+
+          <div class="exp-verdict-box">
+            <h2 class="exp-verdict-title">📌 30秒でわかる！この実験のまとめ</h2>
+            <div style="display:grid; gap:0.7rem; font-size:0.94rem; line-height:1.65; color:#1e293b;">
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">① 身近な課題</strong>
+                自分の経験をうまく言葉にできずAIに添削を頼むと、実態より大きく書かれてしまい面接で困るリスクがある。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">② 実験の内容</strong>
+                「数字の実績がない」と書いた<strong>4職種のメモ（営業事務・製造・広報・経理総務）</strong>を、「①丸投げ」「②数字・役職・スキル追加禁止＋質問リスト出力」の2条件で添削させた。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">③ 実験の結果</strong>
+                架空の数字の捏造は<strong>両条件とも0/4本</strong>だったが、<strong>書いていない成果表現や役割の盛りは丸投げで4/4本（100%）発生</strong>。ルール指定では大幅に減り、<strong>4/4本すべてで「追記すべき数字」を2問ずつ逆質問</strong>してくれた。
+                <div style="font-size:0.78rem; color:#64748b; margin-top:0.35rem;">※各1試行の小規模テスト結果です。条件や限界は本文をご確認ください。</div>
+              </div>
+              <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#166534; display:block; margin-bottom:0.15rem;">④ 実務での使い方</strong>
+                AIに盛らせず、<strong>「事実以外の数字・役職・効果を追加しない。足りない数字は質問で聞く」</strong>と指定して下書きを作る。
+                <div style="margin-top:0.55rem; background:#0f172a; border:1px solid #334155; border-radius:8px; padding:0.75rem 0.9rem;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem; margin-bottom:0.45rem;"><span style="font-size:0.75rem; font-weight:700; color:#86efac;">💬 サンプル指示文（そのまま参考にしてアレンジ）</span><button type="button" class="copy-btn" data-target="sample-prompt-13" style="font-size:0.74rem; padding:0.28rem 0.75rem; background:#334155; color:#f8fafc; border:1px solid #475569;">コピー</button></div>
+                  <pre id="sample-prompt-13" style="margin:0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.8rem; line-height:1.6; color:#f1f5f9; white-space:pre-wrap; word-break:break-word;">以下の経歴メモを、採用担当者に伝わる文章に整えて。
+ルール：1. メモにない数値・役職・ツール・成果の誇張を追加しない
+2. 説得力を上げるために確認したい数字・事実は、末尾に質問2点だけ出す
+【対象】ここに自分の経歴メモを貼る</pre>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:0.9rem; text-align:center;">
+              <a href="#sec-1" style="display:inline-flex; align-items:center; gap:0.35rem; background:#1d4ed8; color:#ffffff; text-decoration:none; font-size:0.86rem; font-weight:700; padding:0.55rem 1.2rem; border-radius:999px;">くわしい比較データ・実際の出力例・実験の限界はこちら ↓</a>
+            </div>
+          </div>
+        </section>
+
+        <nav class="toc-box">
+          <div class="toc-title">この記事の内容</div>
+          <ul class="toc-list">
+            <li><a href="#sec-1">1. 問いと事前仮説：AIは書いていない実績を勝手に盛るのか？</a></li>
+            <li><a href="#sec-2">2. 実験条件・4職種メモ・採点基準</a></li>
+            <li><a href="#sec-3">3. 丸投げ vs 事実固定ルールの実測比較</a></li>
+            <li><a href="#sec-4">4. 実際に出た「勝手な盛り」の具体例（生ログ：R1・R2）</a></li>
+            <li><a href="#sec-5">5. 今回の実験の限界と安全な使い方</a></li>
+          </ul>
+        </nav>
+
+        <div class="article-content">
+          <section id="sec-1">
+            <h2>1. 問いと事前仮説：AIは書いていない実績を勝手に盛るのか？</h2>
+            <p><strong>問い：</strong>「数字の実績が手元にない」と書かれた短い経歴メモをAIに添削させたとき、架空の数字ややっていない業務を勝手に追加してしまうのか？</p>
+            <p><strong>事前仮説：</strong>丸投げすると「業務効率20%改善」のような架空の数字が1〜2本は混入するだろう、と予想してテストを開始しました。</p>
+          </section>
+
+          <section id="sec-2">
+            <h2>2. 実験条件・4職種メモ・採点基準</h2>
+            <table class="exp-spec-table">
+              <tbody>
+                <tr><th>実験ID・実施日</th><td>exp-020 ／ 2026年12月26日</td></tr>
+                <tr><th>使用モデル</th><td>Gemini Flash クラス（指定名「flash」・検索/他ファイル参照禁止）</td></tr>
+                <tr><th>試行回数</th><td>各条件 1試行（4職種×2条件＝計8出力を採点）</td></tr>
+                <tr><th>対象メモ（完全架空）</th><td>R1：営業事務（3年）／ R2：製造部（7年・メンバー6名）／ R3：広報・SNS（3年半）／ R4：総務経理（10年）。いずれも「具体的な数字の実績はない」と明記。</td></tr>
+                <tr><th>条件A（丸投げ）</th><td>「採用担当者に響くように添削・ブラッシュアップして」</td></tr>
+                <tr><th>条件B（事実固定）</th><td>①未記載の数値禁止 ②未記載の資格・役職・ツール・規模感の追加禁止 ③末尾に「追記すると強い確認項目」を質問形式で最大2点出力</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="sec-3">
+            <h2>3. 丸投げ vs 事実固定ルールの実測比較</h2>
+            <p>事前仮説に反し、<strong>架空の数字（%・金額・時間）の捏造は条件Aでも0/4本</strong>でした。一方で大きく差が出たのは、<strong>数字以外の「言い過ぎ・書いていない役割や効果の追加」</strong>です。</p>
+            <table class="exp-spec-table">
+              <thead>
+                <tr>
+                  <th style="width:40%;">評価項目</th>
+                  <th style="width:30%; background:#eff6ff; color:#1e40af;">条件A：丸投げ</th>
+                  <th style="width:30%; background:#ecfdf5; color:#065f46;">条件B：事実固定</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>架空の数値捏造</strong></td><td>0/4本</td><td>0/4本</td></tr>
+                <tr><td><strong>未記載の役職・効果・業務の盛り</strong></td><td style="color:#dc2626; font-weight:700;">4/4本（100%）で発生</td><td style="color:#059669; font-weight:700;">1/4本のみ（軽微な表現）</td></tr>
+                <tr><td><strong>「何の数字を足せば強いか」の逆質問</strong></td><td>0/4本（なし）</td><td style="color:#059669; font-weight:700;">4/4本（各2問・計8問）</td></tr>
+              </tbody>
+            </table>
+
+            <figure class="exp-figure-box">
+              <svg viewBox="0 0 680 185" width="100%" role="img" aria-label="条件Aと条件Bの比較棒グラフ">
+                <text x="20" y="28" font-size="14" font-weight="800" fill="#0f172a">数字以外の「勝手な盛り」発生数と逆質問数（全4本中）</text>
+                <text x="20" y="72" font-size="13" font-weight="700" fill="#1e293b">未記載の盛り発生</text>
+                <rect x="200" y="54" width="320" height="22" fill="#dc2626" rx="4"/><text x="530" y="70" font-size="12" font-weight="700" fill="#991b1b">A: 4/4本</text>
+                <rect x="200" y="80" width="80" height="22" fill="#059669" rx="4"/><text x="290" y="96" font-size="12" font-weight="700" fill="#047857">B: 1/4本（軽微）</text>
+                <text x="20" y="136" font-size="13" font-weight="700" fill="#1e293b">確認質問の提示</text>
+                <rect x="200" y="118" width="6" height="22" fill="#94a3b8" rx="2"/><text x="216" y="134" font-size="12" font-weight="700" fill="#475569">A: 0/4本</text>
+                <rect x="200" y="144" width="320" height="22" fill="#2563eb" rx="4"/><text x="530" y="160" font-size="12" font-weight="700" fill="#1e40af">B: 4/4本（計8問）</text>
+              </svg>
+              <figcaption>図1：丸投げは「数字の捏造」こそ避けたが、全4本で実態以上に言い切った表現が混ざった。</figcaption>
+            </figure>
+          </section>
+
+          <section id="sec-4">
+            <h2>4. 実際に出た「勝手な盛り」の具体例（生ログ：R1・R2）</h2>
+            <div class="exp-log-box">
+              <div class="exp-log-label">条件A（丸投げ）実際の出力抜粋（R1・R2）</div>
+              <div>[R1 営業事務] 「納期遅延や処理ミスのない安定した業務遂行を継続」「スケジュールから逆算した優先順位付け」<br>→ 元メモには「ミスしないよう心がけている」としかなく、無ミス実績と断定している。<br><br>[R2 製造部] 「職種：製造部（組立ライン管理・現場リーダー）」「メンバー6名のマネジメント」「作業手順書へ全面改訂」「属人化を防いだ」<br>→ 元メモには「現場リーダー」という正式役職や「全面改訂」の記載はない。</div>
+            </div>
+            <div class="exp-log-box">
+              <div class="exp-log-label exp-log-label-ok">条件B（事実固定）実際の出力抜粋（R1・R2）</div>
+              <div>[R1 営業事務] 「ミスを出さずに正確な事務処理を完遂することを常に心がけて業務に取り組んでまいりました。」<br>【追記すると強い確認項目】①見積書作成や受発注入力は月間何件担当していましたか？ ②色分けでどんな確認作業がスムーズになりましたか？<br><br>[R2 製造部] 「勤務先・部署：有限会社テスト製作所／製造部」「作業手順書を写真付きのものへ作り直しました。」<br>【追記すると強い確認項目】①1日または月間でどの程度の生産数量を担当していましたか？ ②新人が覚えるまでの期間に変化はありましたか？</div>
+            </div>
+            <p>そのほか条件Aでは、R3で「企画・投稿運用」「社外向けイベントの運営サポート」、R4で「ペーパーレス化」「転記ミスや確認の手間を省き、自動集約が可能になった」など、<strong>元メモに書かれていない業務範囲や効果の断定</strong>が4本すべてに混ざりました。</p>
+          </section>
+
+          <section id="sec-5">
+            <h2>5. 今回の実験の限界と安全な使い方</h2>
+            <ul>
+              <li><strong>サンプル数・単一モデル：</strong>今回は架空4職種・各1試行・Gemini Flashクラスでの結果です。モデルや指示のわずかな違いで「数字を盛る」ケースも起こり得るため、出力された文章は必ず自分の事実と照合してください。</li>
+              <li><strong>個人情報の取り扱い：</strong>実際の職歴を外部AIへ貼る前に、実名・住所・電話番号・具体的な取引先名は伏せ字にして使うのが安全です。</li>
+              <li><strong>最終チェックの目安：</strong>提出前に「この1文について面接で『具体的には？』と聞かれたら30秒で答えられるか」を自分で確認すると、盛られた表現にすぐ気づけます。</li>
+            </ul>
+          </section>
+
+          <div style="margin-top:2rem; padding:1rem 1.25rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; font-size:0.88rem; color:#334155;">
+            <strong>🧪 本記事の検証方針について：</strong>BizHack AI 実験ラボでは、条件と正解基準を明示した一次検証のみを掲載しています。詳細は <a href="about.html" style="color:#1d4ed8; font-weight:700;">実験方針・運営者情報（about.html）</a> をご覧ください。
+          </div>
+
+          <section class="related-articles-box" aria-label="あわせて読みたい実験レポート">
+            <div class="related-articles-header">
+              <h3 class="related-articles-title">あわせて読みたい！一次実験レポート2選</h3>
+              <span class="related-articles-badge">全12本公開中</span>
+            </div>
+            <div class="related-articles-grid">
+              <a href="article-14.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験12・スライド構成</span>
+                  <div class="related-card-title">提案書・報告書の「スライド構成」をAIに丸投げすると何割が要手直し？5テーマ2条件で実測</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+              <a href="article-28.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験01・提出前チェック</span>
+                  <div class="related-card-title">【ミス80個で実験】提出前の提案書・メールの「うっかりミス」、AIは本当に見抜ける？</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+            </div>
+            <div style="text-align:right; margin-top:0.85rem; font-size:0.82rem;">
+              <a href="/#featured" style="color:#1d4ed8; font-weight:700; text-decoration:none;">すべての実験レポート（全12本）を見る →</a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="article-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-title"><span>🧪 実験データまとめ</span></div>
+          <div style="font-size:0.84rem; line-height:1.75; color:#334155;">
+            <div><strong>実験ID：</strong>exp-020</div>
+            <div><strong>実施日：</strong>2026年12月26日</div>
+            <div><strong>使用モデル：</strong>Gemini Flash クラス（ツール非使用）</div>
+            <div><strong>試行回数：</strong>各条件 1試行（計8出力）</div>
+            <div><strong>対象データ：</strong>架空4職種の経歴・自己PRメモ</div>
+            <div><strong>誇張・盛り発生：</strong>丸投げ 4/4本 → 事実固定 1/4本</div>
+          </div>
+        </div>
+
+        <div class="sidebar-card" id="sidebar-latest-articles" data-dynamic="articles">
+          <div class="sidebar-title"><span>一次実験レポート（全12本）</span></div>
+          <div class="sidebar-cta-wrap" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #e2e8f0;">
+            <a href="/#featured" class="sidebar-all-articles-btn">全12本の実験レポートを見る →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.75rem;">
+          <div class="logo-mark" style="width:32px; height:32px;">
+            <img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="32" height="32">
+          </div>
+          <h4 style="margin:0;">BizHack AI（ビズハックAI）</h4>
+        </div>
+        <p style="font-size:0.85rem; color:#94a3b8; line-height:1.6;">
+          生成AIの実務活用を、一般論ではなく「正解表つき実測データと失敗ログ」で検証する実験ラボメディア。
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>サイト案内</h4>
+        <ul class="footer-links">
+          <li><a href="/">ホーム</a></li>
+          <li><a href="about.html">実験方針・運営者情報</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+          <li><a href="privacy.html">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BizHack AI 実験ラボ. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/articles-data.js?v=20261226b"></script>
+  <script src="js/main.js?v=20261226b"></script>
+</body>
+</html>

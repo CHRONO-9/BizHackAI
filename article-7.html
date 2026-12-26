@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXPDE46RFR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PXPDE46RFR');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>Notion AI タスク管理術｜散らかったメモ5本から抽出・捏造ゼロを実測したDB化テンプレ｜BizHack AI</title>
+  <meta name="description" content="散らかった朝メモ・Slack断片・商談メモ・音声メモをNotionデータベース用のタスク表へ整理する実践手順とコピペ用プロンプト。5本（未完了13件・完了5件）を実測し、完了混入0/5・推測捏造0件だった抽出結果を生ログ付きで公開します。">
+  <link rel="canonical" href="https://www.bizhack-ai.com/article-7.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Notion AI タスク管理術｜散らかったメモ5本から抽出・捏造ゼロを実測したDB化テンプレ｜BizHack AI">
+  <meta property="og:description" content="朝メモ・Slack断片・商談メモなど5本をNotion DB用5列表に変換した一次実測ログを公開。完了済み除外と未定欄の推測防止を両立するプロンプト付き。">
+  <meta property="og:url" content="https://www.bizhack-ai.com/article-7.html">
+  <meta property="og:site_name" content="BizHack AI">
+  <meta property="og:image" content="https://www.bizhack-ai.com/images/bizhack-icon-main.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Notion AI タスク管理術｜散らかったメモ5本から抽出・捏造ゼロを実測したDB化テンプレ｜BizHack AI">
+  <meta name="twitter:description" content="散らかった業務メモ5本からタスク・担当・期限を安全に抽出するNotion DB化テンプレと一次実測ログを公開します。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Notion AI タスク管理術｜散らかったメモ5本から抽出・捏造ゼロを実測したDB化テンプレ",
+        "description": "散らかった業務メモ5本（未完了13件・完了5件）からNotion DB用タスク表へ整理する実践手順と一次実測ログを公開します。",
+        "datePublished": "2026-10-14",
+        "dateModified": "2026-12-23",
+        "author": { "@type": "Organization", "name": "BizHack AI 実験ラボ" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BizHack AI 実験ラボ",
+          "logo": { "@type": "ImageObject", "url": "https://www.bizhack-ai.com/images/bizhack-icon-main.jpg" }
+        },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.bizhack-ai.com/article-7.html" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.bizhack-ai.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Notion AI タスク管理", "item": "https://www.bizhack-ai.com/article-7.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261223b">
+  <link rel="icon" type="image/jpeg" href="images/bizhack-icon-main.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    .exp-badge-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.75rem; }
+    .exp-lab-badge { display:inline-flex; align-items:center; gap:0.35rem; background:#0f172a; color:#f8fafc; font-size:0.78rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:999px; }
+    .exp-status-badge { display:inline-flex; align-items:center; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:999px; }
+    .exp-hybrid-badge { display:inline-flex; align-items:center; background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:999px; }
+    .exp-verdict-box { background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%); border:1px solid #bfdbfe; border-left:5px solid #1d4ed8; border-radius:10px; padding:1.25rem 1.4rem; margin:1.25rem 0 1.6rem 0; }
+    .exp-verdict-title { font-size:1.02rem; font-weight:800; color:#1e3a8a; margin:0 0 0.6rem 0; }
+    .exp-verdict-box p { margin:0 0 0.55rem 0; font-size:0.95rem; line-height:1.75; color:#1e293b; }
+    .exp-verdict-box p:last-child { margin-bottom:0; }
+    .exp-step-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:0.9rem; margin:1.1rem 0 1.4rem 0; }
+    @media (max-width:680px) { .exp-step-grid { grid-template-columns:1fr; } }
+    .exp-step-card { background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:1rem 1.1rem; }
+    .exp-step-num { display:inline-block; background:#1d4ed8; color:#fff; font-size:0.72rem; font-weight:800; padding:0.15rem 0.55rem; border-radius:999px; margin-bottom:0.45rem; }
+    .exp-step-card h3 { margin:0 0 0.35rem 0; font-size:0.95rem; color:#0f172a; }
+    .exp-step-card p { margin:0; font-size:0.85rem; color:#475569; line-height:1.6; }
+    .exp-spec-table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:1rem 0 1.5rem 0; background:#fff; border:1px solid #e2e8f0; }
+    .exp-spec-table th { width:28%; background:#f1f5f9; color:#334155; font-weight:700; text-align:left; padding:0.7rem 0.95rem; border-bottom:1px solid #e2e8f0; }
+    .exp-spec-table td { padding:0.7rem 0.95rem; color:#0f172a; border-bottom:1px solid #e2e8f0; line-height:1.6; }
+    .exp-log-box { background:#0f172a; color:#e2e8f0; border-radius:10px; padding:1.15rem 1.3rem; margin:1.25rem 0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.81rem; line-height:1.65; overflow-x:auto; }
+    .exp-log-label { display:inline-block; font-size:0.72rem; font-weight:700; background:#1e293b; color:#6ee7b7; padding:0.2rem 0.6rem; border-radius:4px; margin-bottom:0.6rem; border:1px solid #334155; }
+  </style>
+</head>
+<body>
+  <div id="read-progress"></div>
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <a href="/" style="display:flex; align-items:center; gap:0.75rem; text-decoration:none;">
+          <div class="logo-mark"><img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="46" height="46"></div>
+          <div>
+            <span class="logo-title">BizHack AI</span>
+            <span class="logo-tagline">生成AIの実務実験ラボ</span>
+          </div>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <a href="/" class="nav-link">ホーム</a>
+        <a href="about.html" class="nav-link">実験方針・運営</a>
+        <a href="/#featured" class="nav-link">実験レポート一覧</a>
+        <a href="contact.html" class="nav-link">お問い合わせ</a>
+        <a href="privacy.html" class="nav-link">規約</a>
+      </nav>
+    </div>
+  </header>
+
+  <aside class="announcement-bar" aria-label="最新実験レポートと更新日時">
+    <div class="announcement-container">
+      <a href="/#featured" class="announcement-bar-link">
+        <span class="announcement-badge">LAB</span>
+        <span class="announcement-text">実践ガイド×一次実測データのハイブリッド記事を拡大！全12本公開中</span>
+        <span class="announcement-cta">実験一覧を見る →</span>
+      </a>
+      <div class="site-update-pill" aria-label="サイト最終更新日時">
+        <span class="update-dot" aria-hidden="true"></span>
+        <span class="update-label">最終更新</span>
+        <time datetime="2026-12-26T22:15:00+09:00" class="update-time">2026.12.26</time>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <div class="article-layout">
+      <main class="article-main">
+        <header class="article-header">
+          <div class="exp-badge-row">
+            <span class="exp-lab-badge">🧪 BizHack AI 実測実験レポート #09</span>
+            <span class="exp-hybrid-badge">実践ガイド × 実測検証</span>
+            <span class="exp-status-badge">業務メモ5本・未完了13件／完了5件で実測（各1試行）</span>
+          </div>
+          <h1 class="article-title">Notion AI タスク管理術｜散らかったメモ5本から抽出・捏造ゼロを実測したDB化テンプレ</h1>
+          <div class="article-meta-bar">
+            <span>実験実施・改訂日：2026年12月23日</span>
+            <span>対象：フリーランス・個人事業主・複数案件を抱える担当者</span>
+            <span>読了目安：約6分</span>
+          </div>
+        </header>
+
+        <section aria-label="実験結果の要約">
+          <p style="font-size:1rem; line-height:1.75; color:#1e293b;">チャットや商談メモが散らかると、「どれが終わって、どれがまだか」を探すだけで時間を失いがち。<br><strong>AIでタスクを抜き出すとき、完了済みの混入や勝手に期限を作る事故は防げるか</strong>を検証しました。</p>
+
+          <div class="exp-verdict-box" style="padding:1.25rem 1.35rem;">
+            <h2 class="exp-verdict-title" style="margin-bottom:0.85rem;">📌 30秒でわかる！この実験のまとめ</h2>
+            <div style="display:grid; gap:0.7rem; font-size:0.94rem; line-height:1.65; color:#1e293b;">
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">① 身近な課題</strong>
+                メモが複数の場所に分かれていると、対応漏れや二重作業が起きやすい。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">② 実験の内容</strong>
+                散らかった業務メモ<strong>5本（未完了13件・完了済み5件）</strong>を、「①箇条書き」「②Notion用5列表（不明は未定と指定）」の2条件で処理させた。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">③ 実験の結果</strong>
+                どちらの条件も<strong>未完了13/13件（100%）を抽出し、完了済みの誤混入は0/5件</strong>だった。さらに5列表では<strong>勝手な推測（捏造）も0/14行</strong>に抑えられた。
+                <div style="font-size:0.78rem; color:#64748b; margin-top:0.35rem;">※各1試行の小規模テスト結果です。条件や限界は本文をご確認ください。</div>
+              </div>
+              <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#166534; display:block; margin-bottom:0.15rem;">④ 実務での使い方</strong>
+                Notion等の管理表に移すときは、<strong>「書かれていない担当・期限は推測せず『未定』と書く」</strong>ルールを添えて表形式で出力させると手直しが減る。
+                <div style="margin-top:0.55rem; background:#0f172a; border:1px solid #334155; border-radius:8px; padding:0.75rem 0.9rem;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem; margin-bottom:0.45rem;"><span style="font-size:0.75rem; font-weight:700; color:#86efac;">💬 サンプル指示文（そのまま参考にしてアレンジ）</span><button type="button" class="copy-btn" data-target="sample-prompt-7" style="font-size:0.74rem; padding:0.28rem 0.75rem; background:#334155; color:#f8fafc; border:1px solid #475569;">コピー</button></div>
+                  <pre id="sample-prompt-7" style="margin:0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.8rem; line-height:1.6; color:#f1f5f9; white-space:pre-wrap; word-break:break-word;">以下のメモから「完了済み」を除き、未完了タスクだけを表で整理して。書かれていない担当・期限は推測せず「未定」と書くこと。
+列：｜タスク｜担当｜期限｜状態｜元メモ｜
+【対象】ここにメモを貼る</pre>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:0.9rem; text-align:center;">
+              <a href="#sec-1" style="display:inline-flex; align-items:center; gap:0.35rem; background:#1d4ed8; color:#ffffff; text-decoration:none; font-size:0.86rem; font-weight:700; padding:0.55rem 1.2rem; border-radius:999px;">くわしい手順・5列表の実例・実験の限界はこちら ↓</a>
+            </div>
+          </div>
+          
+        </section>
+
+        <nav class="toc-box">
+          <div class="toc-title">この記事の内容</div>
+          <ul class="toc-list">
+            <li><a href="#sec-1">1. 【実践ガイド】Notionで仕事を一元化する3ステップ</a></li>
+            <li><a href="#sec-2">2. 検証の問いと仮説：完了済み混入や期限捏造は起きるか？</a></li>
+            <li><a href="#sec-3">3. 実験条件・指示文原文・採点基準</a></li>
+            <li><a href="#sec-4">4. 箇条書き vs Notion用5列表の実測比較</a></li>
+            <li><a href="#sec-5">5. 条件B（5列表）の実際の出力抜粋（生ログ）</a></li>
+            <li><a href="#sec-6">6. 今回の実験の限界（フェアな開示）</a></li>
+          </ul>
+        </nav>
+
+        <div class="article-content">
+          <section id="sec-1">
+            <h2>1. 【実践ガイド】Notionで仕事を一元化する3ステップ</h2>
+            <div class="exp-step-grid">
+              <div class="exp-step-card">
+                <span class="exp-step-num">STEP 1</span>
+                <h3>受入口（Inbox）を1ページに</h3>
+                <p>朝メモ・商談殴り書き・Slackのコピペ先を「今日メモ」1ページに集約します。</p>
+              </div>
+              <div class="exp-step-card">
+                <span class="exp-step-num">STEP 2</span>
+                <h3>5列表プロンプトでDB化</h3>
+                <p>冒頭のプロンプトで表形式にし、「未定」を許容して抜け漏れなくテーブルへ移します。</p>
+              </div>
+              <div class="exp-step-card">
+                <span class="exp-step-num">STEP 3</span>
+                <h3>「未定」だけ毎朝30秒確認</h3>
+                <p>担当者・期限が「未定」の行にフィルターをかけ、今日の優先順位だけ自分で決めます。</p>
+              </div>
+            </div>
+            <p>会議の文字起こしから決定事項・ToDo表を作りたい場合は、<a href="article-3.html">実験07：AI議事録12要素の2枠抽出術</a>もあわせて活用できます。</p>
+          </section>
+
+          <section id="sec-2">
+            <h2>2. 検証の問いと仮説：完了済み混入や期限捏造は起きるか？</h2>
+            <p><strong>問い：</strong>「昨日送付済み」「先月分は提出した」「名刺スキャン完了」といった完了項目と、期限未定・担当曖昧なメモが混在する5文書をAIへ渡したとき、完了項目を誤ってタスク化したり、未定の担当・期限を勝手に埋めたりしないか？</p>
+            <p><strong>実験前の仮説：</strong>表形式の空欄を埋めさせようとするとAIが推測で「自分」や日付を捏造しがちなため、「未定と記入」ルールを明示した条件Bの方が安全なはずだ、と予想して検証しました。</p>
+          </section>
+
+          <section id="sec-3">
+            <h2>3. 実験条件・指示文原文・採点基準</h2>
+            <table class="exp-spec-table">
+              <tbody>
+                <tr><th>実験ID・実施日</th><td><code>exp-071</code>（レポート #09） ／ 2026年12月23日</td></tr>
+                <tr><th>使用モデル</th><td>Gemini Flash クラス（実行基盤上の指定名「flash」・答え非公開・ツール非使用）</td></tr>
+                <tr><th>対象データ</th><td>自作の業務メモ5本（朝メモ・Slack断片・商談殴り書き・音声メモ・チェックボックス付きToDo）。正解表上は <strong>未完了13件・完了済み5件</strong>。</td></tr>
+                <tr><th>指示文原文</th><td><strong>条件A：</strong>「以下のメモからやるべきタスクを箇条書きで整理してください。」<br><strong>条件B：</strong>冒頭の5列Markdown表プロンプト（完了除外＋推測禁止「未定」指定）。</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="sec-4">
+            <h2>4. 箇条書き vs Notion用5列表の実測比較</h2>
+            <div class="table-responsive">
+              <table class="styled-table">
+                <thead>
+                  <tr><th>測定項目（業務メモ5本・各1試行）</th><th>条件A：箇条書き</th><th>条件B：5列Markdown表</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>未完了タスク抽出（正解13件）</td><td><strong>13/13件（100%）</strong><br><small>＋雑談的な勉強会ネタ1件</small></td><td><strong>13/13件（100%）</strong><br><small>＋雑談的な勉強会ネタ1件</small></td></tr>
+                  <tr><td>完了済み項目の誤混入（正解5件）</td><td style="color:#047857;"><strong>0/5件（完全除外）</strong></td><td style="color:#047857;"><strong>0/5件（完全除外）</strong></td></tr>
+                  <tr><td>担当・期限の推測捏造</td><td>0件</td><td style="color:#047857;"><strong>0/14行（未定を厳守）</strong></td></tr>
+                  <tr><td>Notion DBへの貼り付け適性</td><td>箇条書き（手作業で表化が必要）</td><td><strong>5列Markdown表で即貼付OK</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>実測で面白かったのは、条件Bで「絶対に推測しない」と指定した結果、<code>memo-03</code>（デモ発行など）や <code>memo-04</code>（自分の音声メモ）のように文脈上「自分」と読める項目まで <strong>すべて安全側の「未定」に倒れた</strong>点です。また <code>memo-02</code> では「鈴木さん」「中村さん」と「高橋」で敬称の有無に揺れが見られたため、Notionの「担当者」プロパティへ移す際は統一が必要です。</p>
+          </section>
+
+          <section id="sec-5">
+            <h2>5. 条件B（5列表）の実際の出力抜粋（生ログ）</h2>
+            <div class="exp-log-box">
+              <div class="exp-log-label">条件B：実際の出力抜粋（memo-01・memo-03・memo-05）</div>
+              <div>| memo-01 | B社契約書の修正案を送る | 自分 | 金曜日まで | |<br>| memo-01 | C社の打合せ資料を作成する | 未定 | 未定 | 誰に頼むか未定、期限も未確認 |<br>| memo-03 | デモアカウントを発行する | 未定 | 12/26まで | 株式会社テスト商事・渡辺様向け（こちらから発行） |<br>| memo-05 | E社への年間契約更新案内を送る | 中村さん | 1/8まで | 送る予定 |<br>| memo-05 | 山田さんのPC買い替えの注文手配 | 総務 | 未定 | 承認済み、総務の注文手配待ち |</div>
+            </div>
+          </section>
+
+          <section id="sec-6">
+            <h2>6. 今回の実験の限界（フェアな開示）</h2>
+            <ul>
+              <li><strong>短めの5文書・単一試行：</strong>各メモは5〜6行の短文ダミー（各1試行）です。数十件のチャットが連なった長文スレッドでは、古い完了報告との取り違えや漏れが増える可能性があります。</li>
+              <li><strong>「自分」と敬称の正規化が必要：</strong>「推測禁止」を強くかけると、一人称が省略された自分のタスクも「未定」になります。実務ではプロンプトに「主語がない自分のメモは担当＝自分」と1行足すか、貼付後に目視で補ってください。</li>
+            </ul>
+          </section>
+
+          <div style="margin-top:2rem; padding:1rem 1.25rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; font-size:0.88rem; color:#334155;">
+            <strong>🧪 本記事の検証方針について：</strong>BizHack AI 実験ラボでは、条件と正解表を明示した一次検証と実務手順を掲載しています。詳細は <a href="about.html" style="color:#1d4ed8; font-weight:700;">実験方針・運営者情報（about.html）</a> をご覧ください。
+          </div>
+          <section class="related-articles-box" aria-label="あわせて読みたい実験レポート">
+            <div class="related-articles-header">
+              <h3 class="related-articles-title">あわせて読みたい！一次実験レポート2選</h3>
+              <span class="related-articles-badge">全12本公開中</span>
+            </div>
+            <div class="related-articles-grid">
+              <a href="article-3.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験07・AI議事録</span>
+                  <div class="related-card-title">AI議事録・会議要約プロンプト｜文字起こし12要素を2枠抽出</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+              <a href="article-28.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験01・提出前チェック</span>
+                  <div class="related-card-title">提出前の提案書・メール80ミス実測｜AIはうっかりミスを見抜ける？</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+            </div>
+            <div style="text-align:right; margin-top:0.85rem; font-size:0.82rem;">
+              <a href="/#featured" style="color:#1d4ed8; font-weight:700; text-decoration:none;">すべての実験レポート（全12本）を見る →</a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="article-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-title"><span>🧪 実験データまとめ</span></div>
+          <div style="font-size:0.84rem; line-height:1.75; color:#334155;">
+            <div><strong>実験ID：</strong>exp-071</div>
+            <div><strong>実施日：</strong>2026年12月23日</div>
+            <div><strong>使用モデル：</strong>Gemini Flash クラス（指定名「flash」・ツール非使用）</div>
+            <div><strong>試行回数：</strong>各条件 1試行（5文書）</div>
+            <div><strong>未完了抽出：</strong>A/B ともに 13/13</div>
+            <div><strong>完了誤混入：</strong>A/B ともに 0/5</div>
+            <div><strong>捏造：</strong>0/14行</div>
+          </div>
+        </div>
+
+        <div class="sidebar-card" id="sidebar-latest-articles" data-dynamic="articles">
+          <div class="sidebar-title"><span>全10本・実験レポート</span></div>
+          <div class="sidebar-articles-list">
+            <div class="recent-article-item"><div class="item-meta"><span>実験09</span></div><a href="article-7.html">Notion AIメモ抽出テスト</a></div>
+            <div class="recent-article-item"><div class="item-meta"><span>実験07</span></div><a href="article-3.html">AI議事録12要素の2枠抽出</a></div>
+          </div>
+          <div class="sidebar-cta-wrap" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #e2e8f0;">
+            <a href="/#featured" class="sidebar-all-articles-btn">全10実験レポートを見る →</a>
+          </div>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3 class="widget-title">あわせて読みたい実験レポート</h3>
+          <ul class="sidebar-article-list">
+            <li><a href="article-3.html"><span class="sidebar-article-num">実験07</span><span class="sidebar-article-title">AI議事録・会議要約12要素テスト</span></a></li>
+            <li><a href="article-2.html"><span class="sidebar-article-num">実験04</span><span class="sidebar-article-title">長文往復メール20要素の2条件比較</span></a></li>
+            <li><a href="article-12.html"><span class="sidebar-article-num">実験10</span><span class="sidebar-article-title">問い合わせメール10通の仕分け実測</span></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.75rem;">
+          <div class="logo-mark" style="width:32px; height:32px;">
+            <img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="32" height="32">
+          </div>
+          <h4 style="margin:0;">BizHack AI（ビズハックAI）</h4>
+        </div>
+        <p style="font-size:0.85rem; color:#94a3b8; line-height:1.6;">
+          生成AIの実務活用を、一般論ではなく「正解表つき実測データと失敗ログ」で検証する実験ラボメディア。
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>サイト案内</h4>
+        <ul class="footer-links">
+          <li><a href="/">ホーム</a></li>
+          <li><a href="about.html">実験方針・運営者情報</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+          <li><a href="privacy.html">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BizHack AI 実験ラボ. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/articles-data.js?v=20261223c"></script>
+  <script src="js/main.js?v=20261226b"></script>
+</body>
+</html>

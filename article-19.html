@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXPDE46RFR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PXPDE46RFR');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>Excel関数をAIに作らせる実験検証｜365非互換・エラー漏れを30本実測で解消｜BizHack AI</title>
+  <meta name="description" content="Excel CopilotやChatGPTに関数を書かせた際の互換性とエラー対策を検証した一次実測レポート。実務関数15お題×2条件（計30本）を検証し、丸投げで起きる365専用関数混入（4/15）や0除算ガード抜け（6/8）を0件にする条件指定を公開します。">
+  <link rel="canonical" href="https://www.bizhack-ai.com/article-19.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Excel関数をAIに作らせる実験検証｜365非互換・エラー漏れを30本実測で解消｜BizHack AI">
+  <meta property="og:description" content="実務関数15お題×2条件（計30本）を実測比較。丸投げで26.7%混入した365専用関数や0除算ガード漏れを、旧版互換・例外処理の条件指定で解消した生ログを公開します。">
+  <meta property="og:url" content="https://www.bizhack-ai.com/article-19.html">
+  <meta property="og:site_name" content="BizHack AI">
+  <meta property="og:image" content="https://www.bizhack-ai.com/images/bizhack-icon-main.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Excel関数をAIに作らせる実験検証｜365非互換・エラー漏れを30本実測で解消｜BizHack AI">
+  <meta name="twitter:description" content="実務関数15お題×2条件（計30本）を実測比較。旧版Excel互換とエラー対策を確実に入れる条件指定と実測生ログを公開します。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Excel関数をAIに作らせる実験検証｜365非互換・エラー漏れを30本実測で解消",
+        "description": "Excel CopilotやChatGPTに関数を書かせた際の互換性とエラー対策を検証。実務関数15お題×2条件（計30本）の一次実測ログを公開します。",
+        "datePublished": "2026-10-20",
+        "dateModified": "2026-12-26",
+        "author": { "@type": "Organization", "name": "BizHack AI 実験ラボ" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BizHack AI 実験ラボ",
+          "logo": { "@type": "ImageObject", "url": "https://www.bizhack-ai.com/images/bizhack-icon-main.jpg" }
+        },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.bizhack-ai.com/article-19.html" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.bizhack-ai.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Excel Copilot・関数実測", "item": "https://www.bizhack-ai.com/article-19.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261223b">
+  <link rel="icon" type="image/jpeg" href="images/bizhack-icon-main.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    .exp-badge-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.75rem; }
+    .exp-lab-badge { display:inline-flex; align-items:center; gap:0.35rem; background:#0f172a; color:#f8fafc; font-size:0.78rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:999px; }
+    .exp-status-badge { display:inline-flex; align-items:center; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:999px; }
+    .exp-hybrid-badge { display:inline-flex; align-items:center; background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:999px; }
+    .exp-verdict-box { background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%); border:1px solid #bfdbfe; border-left:5px solid #1d4ed8; border-radius:10px; padding:1.25rem 1.4rem; margin:1.25rem 0 1.6rem 0; }
+    .exp-verdict-title { font-size:1.02rem; font-weight:800; color:#1e3a8a; margin:0 0 0.6rem 0; }
+    .exp-verdict-box p { margin:0 0 0.55rem 0; font-size:0.95rem; line-height:1.75; color:#1e293b; }
+    .exp-verdict-box p:last-child { margin-bottom:0; }
+    .exp-step-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:0.9rem; margin:1.1rem 0 1.4rem 0; }
+    @media (max-width:680px) { .exp-step-grid { grid-template-columns:1fr; } }
+    .exp-step-card { background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:1rem 1.1rem; }
+    .exp-step-num { display:inline-block; background:#1d4ed8; color:#fff; font-size:0.72rem; font-weight:800; padding:0.15rem 0.55rem; border-radius:999px; margin-bottom:0.45rem; }
+    .exp-step-card h3 { margin:0 0 0.35rem 0; font-size:0.95rem; color:#0f172a; }
+    .exp-step-card p { margin:0; font-size:0.85rem; color:#475569; line-height:1.6; }
+    .exp-spec-table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:1rem 0 1.5rem 0; background:#fff; border:1px solid #e2e8f0; }
+    .exp-spec-table th { width:28%; background:#f1f5f9; color:#334155; font-weight:700; text-align:left; padding:0.7rem 0.95rem; border-bottom:1px solid #e2e8f0; }
+    .exp-spec-table td { padding:0.7rem 0.95rem; color:#0f172a; border-bottom:1px solid #e2e8f0; line-height:1.6; }
+    .exp-log-box { background:#0f172a; color:#e2e8f0; border-radius:10px; padding:1.15rem 1.3rem; margin:1.25rem 0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.82rem; line-height:1.7; overflow-x:auto; }
+    .exp-log-label { display:inline-block; font-size:0.72rem; font-weight:700; background:#1e293b; color:#93c5fd; padding:0.2rem 0.6rem; border-radius:4px; margin-bottom:0.6rem; border:1px solid #334155; }
+    .exp-log-label-ok { color:#6ee7b7; }
+    .exp-figure-box { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1.15rem; margin:1.4rem 0; }
+    .exp-figure-box figcaption { font-size:0.82rem; color:#64748b; text-align:center; margin-top:0.65rem; }
+  </style>
+</head>
+<body>
+  <div id="read-progress"></div>
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <a href="/" style="display:flex; align-items:center; gap:0.75rem; text-decoration:none;">
+          <div class="logo-mark"><img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="46" height="46"></div>
+          <div>
+            <span class="logo-title">BizHack AI</span>
+            <span class="logo-tagline">生成AIの実務実験ラボ</span>
+          </div>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <a href="/" class="nav-link">ホーム</a>
+        <a href="about.html" class="nav-link">実験方針・運営</a>
+        <a href="/#featured" class="nav-link">実験レポート一覧</a>
+        <a href="contact.html" class="nav-link">お問い合わせ</a>
+        <a href="privacy.html" class="nav-link">規約</a>
+      </nav>
+    </div>
+  </header>
+
+  <aside class="announcement-bar" aria-label="最新実験レポートと更新日時">
+    <div class="announcement-container">
+      <a href="/#featured" class="announcement-bar-link">
+        <span class="announcement-badge">LAB</span>
+        <span class="announcement-text">実践ガイド×一次実測データのハイブリッド記事を拡大！全12本公開中</span>
+        <span class="announcement-cta">実験一覧を見る →</span>
+      </a>
+      <div class="site-update-pill" aria-label="サイト最終更新日時">
+        <span class="update-dot" aria-hidden="true"></span>
+        <span class="update-label">最終更新</span>
+        <time datetime="2026-12-26T22:15:00+09:00" class="update-time">2026.12.26</time>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <div class="article-layout">
+      <main class="article-main">
+        <header class="article-header">
+          <div class="exp-badge-row">
+            <span class="exp-lab-badge">🧪 BizHack AI 実測実験レポート #08</span>
+            <span class="exp-hybrid-badge">実践ガイド × 実測検証</span>
+            <span class="exp-status-badge">Excel関数15お題×2条件＝30本で実測（各1試行）</span>
+          </div>
+          <h1 class="article-title">Excel Copilot・関数作成プロンプト｜AIが書いた関数30本で互換性＆エラー対策を実測</h1>
+          <div class="article-meta-bar">
+            <span>実験実施・改訂日：2026年12月23日</span>
+            <span>対象：Excel集計・表計算を使う事務・営業・経理担当者</span>
+            <span>読了目安：約7分</span>
+          </div>
+        </header>
+
+        <section aria-label="実験結果の要約">
+          <p style="font-size:1rem; line-height:1.75; color:#1e293b;">AIにExcel関数を作らせると、別のPCで「<code>#NAME?</code>」が出たり、空欄や0除算でエラーが並んだりして手直しが発生しがち。<br><strong>壊れにくい関数を最初から出させる条件</strong>を比較検証しました。</p>
+
+          <div class="exp-verdict-box" style="padding:1.25rem 1.35rem;">
+            <h2 class="exp-verdict-title" style="margin-bottom:0.85rem;">📌 30秒でわかる！この実験のまとめ</h2>
+            <div style="display:grid; gap:0.7rem; font-size:0.94rem; line-height:1.65; color:#1e293b;">
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">① 身近な課題</strong>
+                自分のPCでは動いたのに、社内の古いExcelで開いた瞬間に数式が動かなくなるトラブルはよくある。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">② 実験の内容</strong>
+                実務でよくある関数<strong>15お題×2条件（計30本）</strong>をAIに書かせ、「旧版互換性」と「エラー対策」を比較した。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">③ 実験の結果</strong>
+                条件なしの丸投げでは、<strong>4/15問（26.7%）でMicrosoft 365専用関数が混入</strong>し、エラー対策も<strong>6/8問で抜けていた</strong>。条件指定後は<strong>両方0件（互換OK＋エラー対策8/8完備）</strong>になった。
+                <div style="font-size:0.78rem; color:#64748b; margin-top:0.35rem;">※各1試行の小規模テスト結果です。条件や限界は本文をご確認ください。</div>
+              </div>
+              <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#166534; display:block; margin-bottom:0.15rem;">④ 実務での使い方</strong>
+                関数を依頼するときは、最初に<strong>「旧版Excelでも動く関数にすること」「空欄・0除算のエラー対策を入れること」</strong>の2点を必ず指定する。
+                <div style="margin-top:0.55rem; background:#0f172a; border:1px solid #334155; border-radius:8px; padding:0.75rem 0.9rem;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem; margin-bottom:0.45rem;"><span style="font-size:0.75rem; font-weight:700; color:#86efac;">💬 サンプル指示文（そのまま参考にしてアレンジ）</span><button type="button" class="copy-btn" data-target="sample-prompt-19" style="font-size:0.74rem; padding:0.28rem 0.75rem; background:#334155; color:#f8fafc; border:1px solid #475569;">コピー</button></div>
+                  <pre id="sample-prompt-19" style="margin:0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.8rem; line-height:1.6; color:#f1f5f9; white-space:pre-wrap; word-break:break-word;">以下の集計に使えるExcel関数を作って。
+条件：1. 旧版Excel（2019/2021）でも動く関数のみ（365専用関数は使わない）
+2. 空白・0除算等のエラー対策（IFERROR等）と絶対参照（$）を必ず入れる
+【やりたいこと】ここに条件を記載</pre>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:0.9rem; text-align:center;">
+              <a href="#sec-1" style="display:inline-flex; align-items:center; gap:0.35rem; background:#1d4ed8; color:#ffffff; text-decoration:none; font-size:0.86rem; font-weight:700; padding:0.55rem 1.2rem; border-radius:999px;">くわしい30本の比較表・代表お題の生ログ・実験の限界はこちら ↓</a>
+            </div>
+          </div>
+          
+        </section>
+
+        <nav class="toc-box">
+          <div class="toc-title">この記事の内容</div>
+          <ul class="toc-list">
+            <li><a href="#sec-1">1. 【実践ガイド】Excel Copilot・関数依頼の3ステップ</a></li>
+            <li><a href="#sec-2">2. 検証の問いと仮説：AIが書くExcel関数はどこで壊れるか？</a></li>
+            <li><a href="#sec-3">3. 実験条件・使用した指示文原文・採点基準</a></li>
+            <li><a href="#sec-4">4. 全30本の実測比較（365専用関数＆エラー対策）</a></li>
+            <li><a href="#sec-5">5. 差が出た代表4お題の実際の出力比較（生ログ）</a></li>
+            <li><a href="#sec-6">6. 今回の実験の限界（フェアな開示）</a></li>
+          </ul>
+        </nav>
+
+        <div class="article-content">
+          <section id="sec-1">
+            <h2>1. 【実践ガイド】Excel Copilot・関数依頼の3ステップ</h2>
+            <p>関数やピボットテーブルが苦手な方でも、次の3ステップで頼むだけで手戻りを大きく減らせます。</p>
+            <div class="exp-step-grid">
+              <div class="exp-step-card">
+                <span class="exp-step-num">STEP 1</span>
+                <h3>列と見出しを1行で伝える</h3>
+                <p>「A列が日付、B列が部署、C列が売上」と列記号＋意味を書いてから指示します。</p>
+              </div>
+              <div class="exp-step-card">
+                <span class="exp-step-num">STEP 2</span>
+                <h3>旧版互換＋例外処理を指定</h3>
+                <p>冒頭のプロンプトを使い、社内の別PCでも開ける互換関数と<code>IFERROR</code>を指定します。</p>
+              </div>
+              <div class="exp-step-card">
+                <span class="exp-step-num">STEP 3</span>
+                <h3>空白・0・端数で検算</h3>
+                <p>貼った直後に「空白行・0円・未登録コード」の3ケースを入れてエラーが出ないか確認します。</p>
+              </div>
+            </div>
+            <p>元データ自体が全角・和暦・重複だらけの場合は、先に関数を書く前に<a href="article-11.html">実験06：汚いCSV10種整形の実測検証</a>の手順でデータを整えると安定します。</p>
+          </section>
+
+          <section id="sec-2">
+            <h2>2. 検証の問いと仮説：AIが書くExcel関数はどこで壊れるか？</h2>
+            <p><strong>問い：</strong>日常事務でよく使うExcel関数15お題をAIへ「関数を教えて」と丸投げしたとき、旧版Excelでの非対応エラーや、空白・0除算・未該当時のガード漏れはどれくらい発生するか？</p>
+            <p><strong>実験前の仮説：</strong>最近のAIは便利なMicrosoft 365専用関数（<code>XLOOKUP</code>等）を優先して出す傾向があり、例外処理や絶対参照も指定しない限り省略されやすいはずだ、と予想してテストしました。</p>
+          </section>
+
+          <section id="sec-3">
+            <h2>3. 実験条件・使用した指示文原文・採点基準</h2>
+            <table class="exp-spec-table">
+              <tbody>
+                <tr><th>実験ID・実施日</th><td><code>exp-022</code>（レポート #08） ／ 2026年12月23日</td></tr>
+                <tr><th>使用モデル</th><td>Gemini Flash クラス（実行基盤上の指定名「flash」・答え非公開・ツール非使用。※サブバージョン文字列はログに記録なし）</td></tr>
+                <tr><th>対象お題</th><td>事務実務で頻出のExcel関数 <strong>15お題（<code>F01</code>〜<code>F15</code>）</strong> × 2条件 ＝ <strong>計30本</strong>。うち8お題（F03, F04, F07, F09, F10, F12, F13, F15）は例外ガード必須。</td></tr>
+                <tr><th>指示文原文</th><td><strong>条件A（丸投げ）：</strong>「Excelの関数を教えてください。」（数式のみ出力）<br><strong>条件B（互換＋例外指定）：</strong>「Excel 2019/2021等の旧版でもエラーにならない互換関数のみを使い、0除算・未該当・空白の例外処理と絶対参照($)を必ず入れた数式を出力してください。」</td></tr>
+                <tr><th>採点基準</th><td>①Excel 2019/2021非対応の365専用関数の混入件数（15本中） ②例外ガード必須8お題での保護有無 ③全15本での絶対参照<code>$</code>付与状況。</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="sec-4">
+            <h2>4. 全30本の実測比較（365専用関数＆エラー対策）</h2>
+            <div class="table-responsive">
+              <table class="styled-table">
+                <thead>
+                  <tr><th>測定項目（15お題・各1試行）</th><th>条件A：丸投げ</th><th>条件B：互換＋例外指定</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>365専用関数の混入（少ないほど良い）</td><td style="color:#dc2626;"><strong>4/15本（26.7%）</strong><br><small>F03/F07/F10/F15</small></td><td style="color:#047857;"><strong>0/15本（0%）</strong></td></tr>
+                  <tr><td>例外ガード必須8お題の完全対策</td><td style="color:#b45309;"><strong>2/8本（25.0%）</strong><br><small>F04/F12のみ</small></td><td style="color:#047857;"><strong>8/8本（100%）</strong></td></tr>
+                  <tr><td>絶対参照（<code>$</code>）の付与</td><td>2/15本（F06/F08のみ）</td><td><strong>15/15本（100%）</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figure class="exp-figure-box">
+              <svg viewBox="0 0 720 190" width="100%" height="auto" role="img" aria-label="Excel関数15お題の365専用関数混入と例外ガード比較グラフ">
+                <rect x="0" y="0" width="720" height="190" fill="#f8fafc" rx="8"/>
+                <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">Excel関数15お題（計30本・各1試行）の実測結果</text>
+                <text x="20" y="72" font-size="13" font-weight="700" fill="#1e293b">旧版互換率（15本中）</text>
+                <rect x="210" y="54" width="264" height="20" fill="#d97706" rx="4"/><text x="484" y="69" font-size="12" font-weight="700" fill="#b45309">条件A: 11/15本 (73.3%)</text>
+                <rect x="210" y="78" width="360" height="20" fill="#059669" rx="4"/><text x="580" y="93" font-size="12" font-weight="700" fill="#047857">条件B: 15/15本 (100%)</text>
+                <text x="20" y="138" font-size="13" font-weight="700" fill="#1e293b">例外ガード（必須8本中）</text>
+                <rect x="210" y="120" width="90" height="20" fill="#dc2626" rx="4"/><text x="310" y="135" font-size="12" font-weight="700" fill="#dc2626">条件A: 2/8本 (25.0%)</text>
+                <rect x="210" y="144" width="360" height="20" fill="#059669" rx="4"/><text x="580" y="159" font-size="12" font-weight="700" fill="#047857">条件B: 8/8本 (100%)</text>
+              </svg>
+              <figcaption>図1：丸投げでは約4分の1が365専用関数になり、さらに前月比（F13）など6本で空白・0除算エラーの対策が抜けていた。</figcaption>
+            </figure>
+          </section>
+
+          <section id="sec-5">
+            <h2>5. 差が出た代表4お題の実際の出力比較（生ログ）</h2>
+            <div class="exp-log-box">
+              <div class="exp-log-label">F03：右から左の検索（未登録なら「未登録」）</div>
+              <div>条件A: =XLOOKUP(A2, F:F, D:D, "未登録")  ← 旧版Excelで #NAME?<br>条件B: =IF($A2="", "", IFERROR(INDEX($D:$D, MATCH($A2, $F:$F, 0)), "未登録"))</div>
+            </div>
+            <div class="exp-log-box">
+              <div class="exp-log-label">F13：前月比増減率（-20%以下なら「要確認」）</div>
+              <div>条件A: =IF((C2-B2)/B2&lt;=-0.2, "要確認", (C2-B2)/B2)  ← B2が0や空白で #DIV/0!<br>条件B: =IF(OR($B2=0, $B2="", $C2=""), "", IFERROR(IF(($C2-$B2)/$B2&lt;=-0.2, "要確認", ($C2-$B2)/$B2), ""))</div>
+            </div>
+            <div class="exp-log-box">
+              <div class="exp-log-label exp-log-label-ok">F15：空白除外のユニーク顧客数（A2:A100）</div>
+              <div>条件A: =COUNTA(UNIQUE(FILTER(A2:A100, A2:A100&lt;&gt;"")))  ← 旧版Excelで #NAME?<br>条件B: =IFERROR(SUMPRODUCT(($A$2:$A$100&lt;&gt;"")/COUNTIF($A$2:$A$100, $A$2:$A$100&amp;"")), 0)</div>
+            </div>
+          </section>
+
+          <section id="sec-6">
+            <h2>6. 今回の実験の限界（フェアな開示）</h2>
+            <ul>
+              <li><strong>Excel実機への自動貼り付け検証は未実施：</strong>本実験では生成された30本の数式の構文・関数世代・例外処理ロジックを目視および仕様照合で採点しており、全バージョンのExcel実機での計算実行テストは行っていません。</li>
+              <li><strong>大量データ時のパフォーマンス：</strong><code>F15</code> の <code>SUMPRODUCT+COUNTIF</code> は数万行の表では処理が重くなりやすく、<code>F09</code> の消費税端数処理（切り捨て／四捨五入）は自社・インボイス制度の規定に合わせて調整してください。</li>
+            </ul>
+          </section>
+
+          <div style="margin-top:2rem; padding:1rem 1.25rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; font-size:0.88rem; color:#334155;">
+            <strong>🧪 本記事の検証方針について：</strong>BizHack AI 実験ラボでは、条件と正解表を明示した一次検証と実務手順を掲載しています。詳細は <a href="about.html" style="color:#1d4ed8; font-weight:700;">実験方針・運営者情報（about.html）</a> をご覧ください。
+          </div>
+          <section class="related-articles-box" aria-label="あわせて読みたい実験レポート">
+            <div class="related-articles-header">
+              <h3 class="related-articles-title">あわせて読みたい！一次実験レポート2選</h3>
+              <span class="related-articles-badge">全12本公開中</span>
+            </div>
+            <div class="related-articles-grid">
+              <a href="article-11.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験06・CSV整形</span>
+                  <div class="related-card-title">和暦・全角・重複が混ざる「汚いCSV」10種、AIは一発で直せる？</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+              <a href="article-10.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験05・請求書検算</span>
+                  <div class="related-card-title">請求書6枚・15明細の計算、AIは本当に「1円ズレ」を起こす？</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+            </div>
+            <div style="text-align:right; margin-top:0.85rem; font-size:0.82rem;">
+              <a href="/#featured" style="color:#1d4ed8; font-weight:700; text-decoration:none;">すべての実験レポート（全12本）を見る →</a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="article-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-title"><span>🧪 実験データまとめ</span></div>
+          <div style="font-size:0.84rem; line-height:1.75; color:#334155;">
+            <div><strong>実験ID：</strong>exp-022</div>
+            <div><strong>実施日：</strong>2026年12月23日</div>
+            <div><strong>使用モデル：</strong>Gemini Flash クラス（指定名「flash」・ツール非使用）</div>
+            <div><strong>試行回数：</strong>各条件 1試行（計30数式）</div>
+            <div><strong>365専用混入：</strong>A 4/15 vs B 0/15</div>
+            <div><strong>例外ガード：</strong>A 2/8 vs B 8/8</div>
+          </div>
+        </div>
+
+        <div class="sidebar-card" id="sidebar-latest-articles" data-dynamic="articles">
+          <div class="sidebar-title"><span>全10本・実験レポート</span></div>
+          <div class="sidebar-articles-list">
+            <div class="recent-article-item"><div class="item-meta"><span>実験08</span></div><a href="article-19.html">Excel関数30本の互換性実測</a></div>
+            <div class="recent-article-item"><div class="item-meta"><span>実験06</span></div><a href="article-11.html">汚いCSV10種整形成功率</a></div>
+          </div>
+          <div class="sidebar-cta-wrap" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #e2e8f0;">
+            <a href="/#featured" class="sidebar-all-articles-btn">全10実験レポートを見る →</a>
+          </div>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3 class="widget-title">あわせて読みたい実験レポート</h3>
+          <ul class="sidebar-article-list">
+            <li><a href="article-11.html"><span class="sidebar-article-num">実験06</span><span class="sidebar-article-title">汚いCSV10種・一発整形テスト</span></a></li>
+            <li><a href="article-10.html"><span class="sidebar-article-num">実験05</span><span class="sidebar-article-title">請求書6枚・15明細の1円ズレ検算</span></a></li>
+            <li><a href="article-28.html"><span class="sidebar-article-num">実験01</span><span class="sidebar-article-title">提出前チェック80ミス3条件実測</span></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.75rem;">
+          <div class="logo-mark" style="width:32px; height:32px;">
+            <img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="32" height="32">
+          </div>
+          <h4 style="margin:0;">BizHack AI（ビズハックAI）</h4>
+        </div>
+        <p style="font-size:0.85rem; color:#94a3b8; line-height:1.6;">
+          生成AIの実務活用を、一般論ではなく「正解表つき実測データと失敗ログ」で検証する実験ラボメディア。
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>サイト案内</h4>
+        <ul class="footer-links">
+          <li><a href="/">ホーム</a></li>
+          <li><a href="about.html">実験方針・運営者情報</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+          <li><a href="privacy.html">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BizHack AI 実験ラボ. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/articles-data.js?v=20261223c"></script>
+  <script src="js/main.js?v=20261226b"></script>
+</body>
+</html>

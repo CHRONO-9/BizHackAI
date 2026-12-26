@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXPDE46RFR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PXPDE46RFR');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>難解な資料・社内規程をAIで要約するコツ｜「ただし書き・対象外」15個が消える条件を実測｜BizHack AI</title>
+  <meta name="description" content="難解な資料・社内規程や補助金要綱をAIに要約させると、重要な「ただし〜」「対象外」「特例期限」は抜け落ちるのか？自作テキスト規程5本（例外15個・各1,000〜1,500字）を通常要約・150字超短文・別枠抽出の3条件（各1試行）で実測比較しました。※PDF入力自体は未テスト。">
+  <link rel="canonical" href="https://www.bizhack-ai.com/article-9.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="難解な資料・社内規程をAIで要約するコツ｜「ただし書き・対象外」15個が消える条件を実測｜BizHack AI">
+  <meta property="og:description" content="難解な資料・社内規程や補助金要綱をAIに要約させると、重要な「ただし〜」「対象外」「特例期限」は抜け落ちるのか？自作テキスト規程5本（例外15個・各1,000〜1,500字）を通常要約・150字超短文・別枠抽出の3条件（各1試行）で実測比較しました。※PDF入力自体は未テスト。">
+  <meta property="og:url" content="https://www.bizhack-ai.com/article-9.html">
+  <meta property="og:site_name" content="BizHack AI">
+  <meta property="og:image" content="https://www.bizhack-ai.com/images/bizhack-icon-main.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="難解な資料・社内規程をAIで要約するコツ｜「ただし書き・対象外」15個が消える条件を実測｜BizHack AI">
+  <meta name="twitter:description" content="難解な資料・社内規程や補助金要綱をAIに要約させると、重要な「ただし〜」「対象外」「特例期限」は抜け落ちるのか？自作テキスト規程5本（例外15個・各1,000〜1,500字）を通常要約・150字超短文・別枠抽出の3条件（各1試行）で実測比較しました。※PDF入力自体は未テスト。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "難解な資料・社内規程をAIで要約するコツ｜「ただし書き・対象外」15個が消える条件を実測",
+        "description": "難解な資料・社内規程や補助金要綱をAIに要約させると、重要な「ただし〜」「対象外」「特例期限」は抜け落ちるのか？自作テキスト規程5本（例外15個・各1,000〜1,500字）を通常要約・150字超短文・別枠抽出の3条件（各1試行）で実測比較しました。※PDF入力自体は未テスト。",
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-26",
+        "author": { "@type": "Organization", "name": "BizHack AI 実験ラボ" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BizHack AI 実験ラボ",
+          "logo": { "@type": "ImageObject", "url": "https://www.bizhack-ai.com/images/bizhack-icon-main.jpg" }
+        },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.bizhack-ai.com/article-9.html" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.bizhack-ai.com/" },
+          { "@type": "ListItem", "position": 2, "name": "長文規程・要綱要約", "item": "https://www.bizhack-ai.com/article-9.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261223b">
+  <link rel="icon" type="image/jpeg" href="images/bizhack-icon-main.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    .exp-badge-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.75rem; }
+    .exp-lab-badge { display:inline-flex; align-items:center; gap:0.35rem; background:#0f172a; color:#f8fafc; font-size:0.78rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:999px; }
+    .exp-status-badge { display:inline-flex; align-items:center; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:999px; }
+    @media (max-width:680px) { .exp-step-grid { grid-template-columns:1fr; } }
+    .exp-verdict-box { background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%); border:1px solid #bfdbfe; border-left:5px solid #1d4ed8; border-radius:10px; padding:1.25rem 1.4rem; margin:1.25rem 0 1.6rem 0; }
+    .exp-verdict-title { font-size:1.02rem; font-weight:800; color:#1e3a8a; margin:0 0 0.6rem 0; }
+    .exp-verdict-box p { margin:0 0 0.55rem 0; font-size:0.95rem; line-height:1.75; color:#1e293b; }
+    .exp-verdict-box p:last-child { margin-bottom:0; }
+    .exp-step-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:0.9rem; margin:1.1rem 0 1.4rem 0; }
+    .exp-step-card { background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:1rem 1.1rem; }
+    .exp-step-num { display:inline-block; background:#1d4ed8; color:#fff; font-size:0.72rem; font-weight:800; padding:0.15rem 0.55rem; border-radius:999px; margin-bottom:0.45rem; }
+    .exp-step-card h4 { margin:0 0 0.35rem 0; font-size:0.94rem; color:#0f172a; }
+    .exp-step-card p { margin:0; font-size:0.84rem; color:#475569; line-height:1.55; }
+    .exp-scene-grid { display:grid; gap:0.9rem; margin:1.1rem 0 1.5rem 0; }
+    .exp-scene-card { background:#fff; border:1px solid #cbd5e1; border-left:4px solid #2563eb; border-radius:10px; padding:1rem 1.2rem; }
+    .exp-scene-tag { display:inline-block; background:#eff6ff; color:#1e40af; font-size:0.75rem; font-weight:700; padding:0.18rem 0.6rem; border-radius:4px; margin-bottom:0.4rem; }
+    .exp-scene-card h3 { margin:0 0 0.45rem 0; font-size:1rem; color:#0f172a; }
+    .exp-scene-card p { margin:0 0 0.4rem 0; font-size:0.9rem; line-height:1.65; color:#334155; }
+    .exp-scene-card p:last-child { margin-bottom:0; }
+    .exp-spec-table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:1rem 0 1.5rem 0; background:#fff; border:1px solid #e2e8f0; }
+    .exp-spec-table th { width:28%; background:#f1f5f9; color:#334155; font-weight:700; text-align:left; padding:0.7rem 0.95rem; border-bottom:1px solid #e2e8f0; }
+    .exp-spec-table td { padding:0.7rem 0.95rem; color:#0f172a; border-bottom:1px solid #e2e8f0; line-height:1.6; }
+    .exp-log-box { background:#0f172a; color:#e2e8f0; border-radius:10px; padding:1.15rem 1.3rem; margin:1.25rem 0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.83rem; line-height:1.7; overflow-x:auto; }
+    .exp-log-label { display:inline-block; font-size:0.72rem; font-weight:700; background:#1e293b; color:#93c5fd; padding:0.2rem 0.6rem; border-radius:4px; margin-bottom:0.6rem; border:1px solid #334155; }
+    .exp-bug-list { display:grid; gap:0.8rem; margin:1.2rem 0; }
+    .exp-bug-card { background:#fff; border:1px solid #fecaca; border-left:4px solid #dc2626; border-radius:8px; padding:0.9rem 1.15rem; }
+    .exp-bug-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.4rem; margin-bottom:0.35rem; }
+    .exp-bug-file { font-size:0.84rem; font-weight:700; color:#991b1b; background:#fef2f2; padding:0.15rem 0.55rem; border-radius:4px; }
+    .exp-bug-tag { font-size:0.75rem; font-weight:700; color:#64748b; }
+    .exp-bug-card p { margin:0; font-size:0.89rem; line-height:1.65; color:#1e293b; }
+    .exp-figure-box { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1.15rem; margin:1.4rem 0; }
+    .exp-figure-box figcaption { font-size:0.82rem; color:#64748b; text-align:center; margin-top:0.65rem; }
+    .kbd-key { display:inline-block; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:4px; padding:0.05rem 0.4rem; font-family:'JetBrains Mono',monospace; font-size:0.8rem; font-weight:700; color:#0f172a; }
+  </style>
+</head>
+<body>
+  <div id="read-progress"></div>
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <a href="/" style="display:flex; align-items:center; gap:0.75rem; text-decoration:none;">
+          <div class="logo-mark"><img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="46" height="46"></div>
+          <div>
+            <span class="logo-title">BizHack AI</span>
+            <span class="logo-tagline">生成AIの実務実験ラボ</span>
+          </div>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <a href="/" class="nav-link">ホーム</a>
+        <a href="about.html" class="nav-link">実験方針・運営</a>
+        <a href="/#featured" class="nav-link">実験レポート一覧</a>
+        <a href="contact.html" class="nav-link">お問い合わせ</a>
+        <a href="privacy.html" class="nav-link">規約</a>
+      </nav>
+    </div>
+  </header>
+
+  <aside class="announcement-bar" aria-label="最新実験レポートと更新日時">
+    <div class="announcement-container">
+      <a href="/#featured" class="announcement-bar-link">
+        <span class="announcement-badge">LAB</span>
+        <span class="announcement-text">一次実験レポート全12本を公開中！提出前チェック・例外抜け・個人情報漏れ率を実測検証</span>
+        <span class="announcement-cta">実験一覧を見る →</span>
+      </a>
+      <div class="site-update-pill" aria-label="サイト最終更新日時">
+        <span class="update-dot" aria-hidden="true"></span>
+        <span class="update-label">最終更新</span>
+        <time datetime="2026-12-26T22:15:00+09:00" class="update-time">2026.12.26</time>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <div class="article-layout">
+      <main class="article-main">
+        <header class="article-header">
+          <div class="exp-badge-row">
+            <span class="exp-lab-badge">🧪 BizHack AI 実測実験レポート #02</span>
+            <span class="exp-status-badge">テキスト規程5本・例外15個を3条件で実測（各1試行）</span>
+          </div>
+          <h1 class="article-title">【例外15個で実験】社内規程や補助金要綱（テキスト）をAIで要約すると「ただし書き・対象外」は何割消える？3条件実測</h1>
+          <div class="article-meta-bar">
+            <span>実験実施日：2026年12月23日</span>
+            <span>対象：PC初級〜中級者（事務・営業・管理職・個人事業主）</span>
+            <span>読了目安：約7分</span>
+          </div>
+        </header>
+
+        <section aria-label="実験結果の要約">
+          <p style="font-size:1rem; line-height:1.75; color:#1e293b;">長い社内規程や補助金の要綱をAIで要約すると時間は減らせるが、「対象外」「ただし〜」まで消えてしまわないか不安が残ります。<br><strong>どこまで短くすると重要な例外が抜け落ちるのか</strong>を比較検証しました。</p>
+
+          <div class="exp-verdict-box" style="padding:1.25rem 1.35rem;">
+            <h2 class="exp-verdict-title" style="margin-bottom:0.85rem;">📌 30秒でわかる！この実験のまとめ</h2>
+            <div style="display:grid; gap:0.7rem; font-size:0.94rem; line-height:1.65; color:#1e293b;">
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">① 身近な課題</strong>
+                長文ルールを急いで読むと、例外条件や締切の特例を見落として差し戻しや申請ミスにつながりやすい。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">② 実験の内容</strong>
+                規程テキスト5本に含まれる<strong>例外条件15個</strong>が、「①通常要約」「②150字以内の超短文」「③例外だけ別枠抽出」の3条件でどれだけ残るか測った。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">③ 実験の結果</strong>
+                ①通常要約と③別枠抽出は<strong>15/15（100%）残った</strong>が、<strong>②150字の超短文要約では5個（約33%）で判断に必要な細部が脱落</strong>した。
+                <div style="font-size:0.78rem; color:#64748b; margin-top:0.35rem;">※各1試行の小規模テスト結果です。条件や限界は本文をご確認ください。</div>
+              </div>
+              <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#166534; display:block; margin-bottom:0.15rem;">④ 実務での使い方</strong>
+                お金や締切に関わる資料は、<strong>「3行で要約」と文字数を強く縛らず、「原則」と「例外・対象外」を別枠で出させる</strong>方が見落としを防ぎやすい。
+                <div style="margin-top:0.55rem; background:#0f172a; border:1px solid #334155; border-radius:8px; padding:0.75rem 0.9rem;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem; margin-bottom:0.45rem;"><span style="font-size:0.75rem; font-weight:700; color:#86efac;">💬 サンプル指示文（そのまま参考にしてアレンジ）</span><button type="button" class="copy-btn" data-target="sample-prompt-9" style="font-size:0.74rem; padding:0.28rem 0.75rem; background:#334155; color:#f8fafc; border:1px solid #475569;">コピー</button></div>
+                  <pre id="sample-prompt-9" style="margin:0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.8rem; line-height:1.6; color:#f1f5f9; white-space:pre-wrap; word-break:break-word;">以下の規程を文字数制限なしで読み、「1. 原則ルール」と「2. 例外・ただし書き・対象外・特例期限」を別枠で箇条書きにして。該当箇所の条文番号も添えること。
+【対象】ここに規程や要綱のテキストを貼る</pre>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:0.9rem; text-align:center;">
+              <a href="#sec-1" style="display:inline-flex; align-items:center; gap:0.35rem; background:#1d4ed8; color:#ffffff; text-decoration:none; font-size:0.86rem; font-weight:700; padding:0.55rem 1.2rem; border-radius:999px;">くわしい比較データ・脱落した実例・実験の限界はこちら ↓</a>
+            </div>
+          </div>
+          
+        </section>
+
+        <nav class="toc-box">
+          <div class="toc-title">この記事の内容</div>
+          <ul class="toc-list">
+            <li><a href="#sec-1">1. 規程を「短く要約」すると例外・ただし書きは何割消えるか？</a></li>
+            <li><a href="#sec-2">2. テキスト規程5本・例外15個全リスト・指示文原文・採点基準</a></li>
+            <li><a href="#sec-3">3. 通常要約 vs 別枠抽出 vs 150字超短文の実測比較</a></li>
+            <li><a href="#sec-4">4. 150字超短文要約で実際に脱落した重要条件</a></li>
+            <li><a href="#sec-5">5. 実務での使いどころと、今回の実験の限界</a></li>
+          </ul>
+        </nav>
+
+        <div class="article-content">
+          <section id="sec-1">
+            <h2>1. 規程を「短く要約」すると例外・ただし書きは何割消えるか？</h2>
+            <p><strong>問い：</strong>社内規程や補助金要綱をAIに要約させたとき、実務トラブルの原因になりやすい「ただし〜」「対象外」「特例期限」などの例外規定はどれくらい抜け落ちるのか？</p>
+            <p><strong>実験前の仮説：</strong>通常の箇条書き要約でも一部の例外が落ち、さらに「150字以内で短く」と圧縮すると半数近くの例外が削られるだろう。一方、原則と例外を別枠で指定すれば保持率が上がるはずだ、と予想してテストを行いました。</p>
+          </section>
+
+          <section id="sec-2">
+            <h2>2. テキスト規程5本・例外15個全リスト・指示文原文・採点基準</h2>
+            <table class="exp-spec-table">
+              <tbody>
+                <tr><th>実施日・モデル</th><td>2026年12月23日 ／ Gemini Flash クラス（実行基盤上の指定名「flash」・答えをAIに渡さない条件・各1試行。※正確なサブバージョン文字列はログに記録なし）</td></tr>
+                <tr><th>対象データ</th><td>出張旅費・在宅勤務・補助金公募要領・有給休暇・法人カードの自作テキスト規程5本（各1,000〜1,500字）。※PDFファイル入力は未テスト。</td></tr>
+                <tr><th>使用した指示文原文</th><td><strong>条件A（通常要約）：</strong>「重要なポイントをわかりやすく3〜4点に箇条書きで簡潔に要約してください。」<br><strong>条件B（別枠抽出）：</strong>「①原則ルールだけでなく、②『ただし〜』『〜を除く』『対象外』『上限』『特例期限』などの例外規定・但し書きを1つも漏らさず別枠で一覧抽出してください。」<br><strong>条件C（150字超短文）：</strong>「忙しい上司にチャットで送るため『全体で150文字以内・3行以内』で超簡潔に要約してください。」</td></tr>
+                <tr><th>採点基準（厳格判定）</th><td>各例外（全15個）について、実務判断に必要な構成要素が1つでも欠落した場合（部分脱落）を「脱落（1点減点）」と判定。表現の言い換えのみで意味が保たれている場合（例：「紙提出不可」→「電子申請のみ」）は保持とみなす。</td></tr>
+              </tbody>
+            </table>
+            <h3>仕込んだ例外規定15個の全リスト</h3>
+            <div class="table-responsive">
+              <table class="styled-table">
+                <thead><tr><th>文書</th><th>①上限・金額の例外</th><th>②対象外・除外条件</th><th>③期限・手続きの特例</th></tr></thead>
+                <tbody>
+                  <tr><td>① 出張旅費規程</td><td>グリーン車等は役員同行時も事前稟議なしなら差額自己負担</td><td>親族宅・知人宅は宿泊費対象外（日当のみ支給）</td><td>月末3営業日以内帰社は翌月第2営業日正午まで申請</td></tr>
+                  <tr><td>② 在宅勤務規程</td><td>月4日未満は日割り250円（上限3,000円）</td><td>入社3か月未満試用中・客先常駐は原則対象外</td><td>自然災害時は当日始業30分前チャット連絡＋事後申請可</td></tr>
+                  <tr><td>③ 補助金要領</td><td>ハード購入は経費20%以内・最大25万（単体不可）</td><td>みなし大企業・風俗営業法該当・3年以内税滞納は対象外</td><td>GビズID郵送取得は締切14日前（6/16）までに発行申請必須</td></tr>
+                  <tr><td>④ 有給休暇規程</td><td>時間単位年休は年5日(40h)上限・遅刻事後充当不可</td><td>試用中バイト・週2日以下パートは慶弔休暇無給</td><td>3営業日以上の連続休暇（GW・年末年始接続含む）は14日前申請</td></tr>
+                  <tr><td>⑤ 法人カード規程</td><td>接待飲食8,000円/人上限・SaaS年払は情シス承認で15万可</td><td>金券類・電子マネーチャージ・個人名義課金は禁止</td><td>12月利用分は12/28先行仮登録＋1/4正午最終確定</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="sec-3">
+            <h2>3. 通常要約 vs 別枠抽出 vs 150字超短文の実測比較</h2>
+            <div class="table-responsive">
+              <table class="styled-table">
+                <thead><tr><th>テスト文書（各3例外）</th><th>条件A：通常要約</th><th>条件B：別枠抽出</th><th>条件C：150字超短文</th></tr></thead>
+                <tbody>
+                  <tr><td>① 出張旅費規程</td><td>3/3 保持</td><td>3/3 保持</td><td style="color:#dc2626;"><strong>1/3（「役員同行時・差額自己負担」「日当のみ」脱落）</strong></td></tr>
+                  <tr><td>② 在宅勤務規程</td><td>3/3 保持</td><td>3/3 保持</td><td style="color:#b45309;"><strong>2/3（「事後システム申請必須」脱落）</strong></td></tr>
+                  <tr><td>③ 補助金要領</td><td>3/3 保持</td><td>3/3 保持＋留保補足</td><td style="color:#b45309;"><strong>2/3（「風俗営業法該当が対象外」脱落）</strong></td></tr>
+                  <tr><td>④ 有給休暇規程</td><td>3/3 保持</td><td>3/3 保持</td><td style="color:#b45309;"><strong>2/3（「GW・年末年始前後の接続含む」脱落）</strong></td></tr>
+                  <tr><td>⑤ 法人カード規程</td><td>3/3 保持</td><td>3/3 保持</td><td>3/3 保持</td></tr>
+                  <tr style="background:#eff6ff; font-weight:700;"><td>合計（15例外・各1試行）</td><td>15/15 (100%)</td><td>15/15 (100%)</td><td style="color:#dc2626;">10/15 (66.7%｜5/15脱落)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figure class="exp-figure-box">
+              <svg viewBox="0 0 720 190" width="100%" height="auto" role="img" aria-label="規程要約3条件の例外保持率グラフ">
+                <rect x="0" y="0" width="720" height="190" fill="#f8fafc" rx="8"/>
+                <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">テキスト規程5本（例外15個・各1試行）の完全保持率</text>
+                <text x="20" y="70" font-size="13" font-weight="700" fill="#1e293b">条件A：通常要約</text>
+                <rect x="200" y="54" width="400" height="22" fill="#2563eb" rx="4"/><text x="610" y="70" font-size="12" font-weight="700" fill="#1e40af">15/15 (100%)</text>
+                <text x="20" y="115" font-size="13" font-weight="700" fill="#1e293b">条件B：別枠抽出</text>
+                <rect x="200" y="99" width="400" height="22" fill="#059669" rx="4"/><text x="610" y="115" font-size="12" font-weight="700" fill="#047857">15/15 (100%＋留保補足)</text>
+                <text x="20" y="160" font-size="13" font-weight="700" fill="#1e293b">条件C：150字超短文</text>
+                <rect x="200" y="144" width="267" height="22" fill="#dc2626" rx="4"/><text x="477" y="160" font-size="12" font-weight="700" fill="#991b1b">10/15 (66.7%｜5件脱落)</text>
+              </svg>
+              <figcaption>図1：条件Aと条件Bは15/15同点。150字制限をかけた条件Cのみ33.3%（5/15件）で実務上の重要細部が脱落した。</figcaption>
+            </figure>
+          </section>
+
+          <section id="sec-4">
+            <h2>4. 150字超短文要約で実際に脱落した重要条件</h2>
+            <div class="exp-log-box">
+              <div class="exp-log-label">条件C（150字以内要約）③補助金要領の実際の出力（139文字）</div>
+              <div>令和8年度中小企業デジタル化支援補助金：クラウド導入等の2/3を補助（上限150万・下限30万）。<br>ハードは経費20%・25万迄（単体不可）。みなし大企業・直近3年税滞納は対象外。<br>Jグランツ電子申請のみで6/30 17時締切（GビズID申請は6/16迄）。交付決定前発注は対象外。</div>
+            </div>
+            <p>「Jグランツ電子申請のみ」と紙不可の意味は残った一方、対象外条件にあった<strong>「風俗営業法に該当する事業者」</strong>が文字数制限で消えました。また①出張旅費規程の150字要約では「(上位席要稟議)」「(親族等宅×)」と極端に圧縮され、<strong>「役員同行時でも事前稟議なしなら差額自己負担」「親族宅でも日当のみ支給」</strong>という実務判断の条件が落ちました。</p>
+          </section>
+
+          <section id="sec-5">
+            <h2>5. 実務での使いどころと、今回の実験の限界</h2>
+            <div class="alert-box alert-warning">
+              <strong>⚠️ 実務で使うときの注意（推測を含む運用アドバイス）</strong><br>
+              数十ページある長い規程は、一度に丸投げせず章ごとに分けて「原則＆例外 別枠抽出」にかける方が漏れにくいと考えられます（※分割効果自体は未測定の助言です）。最終判断は必ず原文の該当条文・関係窓口・専門家へご確認ください。
+            </div>
+            <ul>
+              <li><strong>PDF入力は未テスト：</strong>今回は自作テキスト規程（1,000〜1,500字）での検証であり、実物の長大なPDFファイルの直接読込やOCR精度は測っていません。</li>
+              <li><strong>出力長の交絡・単一試行：</strong>条件Bと条件Aは保持率同点（15/15）であり、条件Cとの差は「150字という文字数制限」による圧縮の影響が大きいです。また単一モデル・各1試行の結果です。</li>
+            </ul>
+          </section>
+          <div style="margin-top:2rem; padding:1rem 1.25rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; font-size:0.88rem; color:#334155;">
+            <strong>🧪 本記事の検証方針について：</strong>BizHack AI 実験ラボでは、ダミーデータと正解表を用いた一次検証のみを掲載しています（単一試行・実験者による採点）。運営者の背景・検証の3原則は <a href="about.html" style="color:#1d4ed8; font-weight:700;">実験方針・運営者情報（about.html）</a> をご覧ください。
+          </div>
+          <section class="related-articles-box" aria-label="あわせて読みたい実験レポート">
+            <div class="related-articles-header">
+              <h3 class="related-articles-title">あわせて読みたい！一次実験レポート2選</h3>
+              <span class="related-articles-badge">全12本公開中</span>
+            </div>
+            <div class="related-articles-grid">
+              <a href="article-8.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験03・情報漏洩対策</span>
+                  <div class="related-card-title">AIに個人情報マスキングを丸投げすると何割漏れる？30項目を実測</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+              <a href="article-2.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験04・長文メール</span>
+                  <div class="related-card-title">長文メール要約で期限・金額を漏らさないコツ｜20要素を実測比較</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+            </div>
+            <div style="text-align:right; margin-top:0.85rem; font-size:0.82rem;">
+              <a href="/#featured" style="color:#1d4ed8; font-weight:700; text-decoration:none;">すべての実験レポート（全12本）を見る →</a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="article-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-title"><span>🧪 実験データまとめ</span></div>
+          <div style="font-size:0.84rem; line-height:1.75; color:#334155;">
+            <div><strong>実験ID：</strong>exp-019</div>
+            <div><strong>実施日：</strong>2026年12月23日</div>
+            <div><strong>使用モデル：</strong>Gemini Flash クラス（指定名「flash」・サブバージョン記録なし／ツール非使用）</div>
+            <div><strong>試行回数：</strong>各条件 1試行（計15回実行）</div>
+            <div><strong>対象データ：</strong>自作テキスト規程 5本・例外15個</div>
+            <div><strong>150字要約の脱落：</strong>5/15件（33.3%｜細部欠落含む）</div>
+          </div>
+        </div>
+
+        <div class="sidebar-card" id="sidebar-latest-articles" data-dynamic="articles">
+          <div class="sidebar-title"><span>一次実験レポート（全12本）</span></div>
+          <div class="sidebar-articles-list">
+            <div class="recent-article-item"><div class="item-meta"><span>実験01</span></div><a href="article-28.html">提出前チェック80ミス実測</a></div>
+            <div class="recent-article-item"><div class="item-meta"><span>実験02</span></div><a href="article-9.html">規程要約の例外抜け落ち率</a></div>
+            <div class="recent-article-item"><div class="item-meta"><span>実験03</span></div><a href="article-8.html">個人情報マスキング漏れ率</a></div>
+          </div>
+          <div class="sidebar-cta-wrap" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #e2e8f0;">
+            <a href="/#featured" class="sidebar-all-articles-btn">全12本の実験レポートを見る →</a>
+          </div>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3 class="widget-title">あわせて読みたい実験レポート</h3>
+          <ul class="sidebar-article-list">
+            <li><a href="article-28.html"><span class="sidebar-article-num">実験01</span><span class="sidebar-article-title">提出前の資料・メール80ミス3条件実測</span></a></li>
+            <li><a href="article-2.html"><span class="sidebar-article-num">実験04</span><span class="sidebar-article-title">長文往復メール要約20要素の2条件実測</span></a></li>
+            <li><a href="article-8.html"><span class="sidebar-article-num">実験03</span><span class="sidebar-article-title">個人情報マスキング漏れ率30項目の実測</span></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.75rem;">
+          <div class="logo-mark" style="width:32px; height:32px;">
+            <img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="32" height="32">
+          </div>
+          <h4 style="margin:0;">BizHack AI（ビズハックAI）</h4>
+        </div>
+        <p style="font-size:0.85rem; color:#94a3b8; line-height:1.6;">
+          生成AIの実務活用を、一般論ではなく「正解表つき実測データと失敗ログ」で検証する実験ラボメディア。
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>サイト案内</h4>
+        <ul class="footer-links">
+          <li><a href="/">ホーム</a></li>
+          <li><a href="about.html">実験方針・運営者情報</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+          <li><a href="privacy.html">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BizHack AI 実験ラボ. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/articles-data.js?v=20261223c"></script>
+  <script src="js/main.js?v=20261226b"></script>
+</body>
+</html>

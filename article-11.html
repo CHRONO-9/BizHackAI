@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXPDE46RFR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PXPDE46RFR');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>【汚れ10種で実測】和暦・全角・重複・小計行が混ざる「汚いCSV」、AIは一発で綺麗に直せる？丸投げのブレを検証｜BizHack AI</title>
+  <meta name="description" content="「R8.10.3」「㈱」「８５０００」「小計行混入」「セル内カンマ」など10種類の汚れを仕込んだ売上CSVを、丸投げ（10行／13行＋集計）と10ルール指定（10行）の各1試行で実測。丸投げ13行版で起きた氏名スペースのブレや解説文混入と、そのまま使える10ルールプロンプトを公開します。">
+  <link rel="canonical" href="https://www.bizhack-ai.com/article-11.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="【汚れ10種で実測】和暦・全角・重複・小計行が混ざる「汚いCSV」、AIは一発で綺麗に直せる？丸投げのブレを検証｜BizHack AI">
+  <meta property="og:description" content="「R8.10.3」「㈱」「８５０００」「小計行混入」「セル内カンマ」など10種類の汚れを仕込んだ売上CSVを、丸投げ（10行／13行＋集計）と10ルール指定（10行）の各1試行で実測。丸投げ13行版で起きた氏名スペースのブレや解説文混入と、そのまま使える10ルールプロンプトを公開します。">
+  <meta property="og:url" content="https://www.bizhack-ai.com/article-11.html">
+  <meta property="og:site_name" content="BizHack AI">
+  <meta property="og:image" content="https://www.bizhack-ai.com/images/bizhack-icon-main.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="【汚れ10種で実測】和暦・全角・重複・小計行が混ざる「汚いCSV」、AIは一発で綺麗に直せる？丸投げのブレを検証｜BizHack AI">
+  <meta name="twitter:description" content="「R8.10.3」「㈱」「８５０００」「小計行混入」「セル内カンマ」など10種類の汚れを仕込んだ売上CSVを、丸投げ（10行／13行＋集計）と10ルール指定（10行）の各1試行で実測。丸投げ13行版で起きた氏名スペースのブレや解説文混入と、そのまま使える10ルールプロンプトを公開します。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "【汚れ10種で実測】和暦・全角・重複・小計行が混ざる「汚いCSV」、AIは一発で綺麗に直せる？丸投げのブレを検証",
+        "description": "「R8.10.3」「㈱」「８５０００」「小計行混入」「セル内カンマ」など10種類の汚れを仕込んだ売上CSVを、丸投げ（10行／13行＋集計）と10ルール指定（10行）の各1試行で実測。丸投げ13行版で起きた氏名スペースのブレや解説文混入と、そのまま使える10ルールプロンプトを公開します。",
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "author": { "@type": "Organization", "name": "BizHack AI 実験ラボ" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BizHack AI 実験ラボ",
+          "logo": { "@type": "ImageObject", "url": "https://www.bizhack-ai.com/images/bizhack-icon-main.jpg" }
+        },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.bizhack-ai.com/article-11.html" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.bizhack-ai.com/" },
+          { "@type": "ListItem", "position": 2, "name": "表計算・CSVデータ整形", "item": "https://www.bizhack-ai.com/article-11.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261223b">
+  <link rel="icon" type="image/jpeg" href="images/bizhack-icon-main.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    .exp-badge-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.75rem; }
+    .exp-lab-badge { display:inline-flex; align-items:center; gap:0.35rem; background:#0f172a; color:#f8fafc; font-size:0.78rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:999px; }
+    .exp-status-badge { display:inline-flex; align-items:center; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:999px; }
+    @media (max-width:680px) { .exp-step-grid { grid-template-columns:1fr; } }
+    .exp-verdict-box { background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%); border:1px solid #bfdbfe; border-left:5px solid #1d4ed8; border-radius:10px; padding:1.25rem 1.4rem; margin:1.25rem 0 1.6rem 0; }
+    .exp-verdict-title { font-size:1.02rem; font-weight:800; color:#1e3a8a; margin:0 0 0.6rem 0; }
+    .exp-verdict-box p { margin:0 0 0.55rem 0; font-size:0.95rem; line-height:1.75; color:#1e293b; }
+    .exp-verdict-box p:last-child { margin-bottom:0; }
+    .exp-step-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:0.9rem; margin:1.1rem 0 1.4rem 0; }
+    .exp-step-card { background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:1rem 1.1rem; }
+    .exp-step-num { display:inline-block; background:#1d4ed8; color:#fff; font-size:0.72rem; font-weight:800; padding:0.15rem 0.55rem; border-radius:999px; margin-bottom:0.45rem; }
+    .exp-step-card h4 { margin:0 0 0.35rem 0; font-size:0.94rem; color:#0f172a; }
+    .exp-step-card p { margin:0; font-size:0.84rem; color:#475569; line-height:1.55; }
+    .exp-scene-grid { display:grid; gap:0.9rem; margin:1.1rem 0 1.5rem 0; }
+    .exp-scene-card { background:#fff; border:1px solid #cbd5e1; border-left:4px solid #2563eb; border-radius:10px; padding:1rem 1.2rem; }
+    .exp-scene-tag { display:inline-block; background:#eff6ff; color:#1e40af; font-size:0.75rem; font-weight:700; padding:0.18rem 0.6rem; border-radius:4px; margin-bottom:0.4rem; }
+    .exp-scene-card h3 { margin:0 0 0.45rem 0; font-size:1rem; color:#0f172a; }
+    .exp-scene-card p { margin:0 0 0.4rem 0; font-size:0.9rem; line-height:1.65; color:#334155; }
+    .exp-scene-card p:last-child { margin-bottom:0; }
+    .exp-spec-table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:1rem 0 1.5rem 0; background:#fff; border:1px solid #e2e8f0; }
+    .exp-spec-table th { width:28%; background:#f1f5f9; color:#334155; font-weight:700; text-align:left; padding:0.7rem 0.95rem; border-bottom:1px solid #e2e8f0; }
+    .exp-spec-table td { padding:0.7rem 0.95rem; color:#0f172a; border-bottom:1px solid #e2e8f0; line-height:1.6; }
+    .exp-log-box { background:#0f172a; color:#e2e8f0; border-radius:10px; padding:1.15rem 1.3rem; margin:1.25rem 0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.83rem; line-height:1.7; overflow-x:auto; }
+    .exp-log-label { display:inline-block; font-size:0.72rem; font-weight:700; background:#1e293b; color:#93c5fd; padding:0.2rem 0.6rem; border-radius:4px; margin-bottom:0.6rem; border:1px solid #334155; }
+    .exp-bug-list { display:grid; gap:0.8rem; margin:1.2rem 0; }
+    .exp-bug-card { background:#fff; border:1px solid #fecaca; border-left:4px solid #dc2626; border-radius:8px; padding:0.9rem 1.15rem; }
+    .exp-bug-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.4rem; margin-bottom:0.35rem; }
+    .exp-bug-file { font-size:0.84rem; font-weight:700; color:#991b1b; background:#fef2f2; padding:0.15rem 0.55rem; border-radius:4px; }
+    .exp-bug-tag { font-size:0.75rem; font-weight:700; color:#64748b; }
+    .exp-bug-card p { margin:0; font-size:0.89rem; line-height:1.65; color:#1e293b; }
+    .exp-figure-box { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1.15rem; margin:1.4rem 0; }
+    .exp-figure-box figcaption { font-size:0.82rem; color:#64748b; text-align:center; margin-top:0.65rem; }
+    .kbd-key { display:inline-block; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:4px; padding:0.05rem 0.4rem; font-family:'JetBrains Mono',monospace; font-size:0.8rem; font-weight:700; color:#0f172a; }
+  </style>
+</head>
+<body>
+  <div id="read-progress"></div>
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <a href="/" style="display:flex; align-items:center; gap:0.75rem; text-decoration:none;">
+          <div class="logo-mark"><img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="46" height="46"></div>
+          <div>
+            <span class="logo-title">BizHack AI</span>
+            <span class="logo-tagline">生成AIの実務実験ラボ</span>
+          </div>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <a href="/" class="nav-link">ホーム</a>
+        <a href="about.html" class="nav-link">実験方針・運営</a>
+        <a href="/#featured" class="nav-link">実験レポート一覧</a>
+        <a href="contact.html" class="nav-link">お問い合わせ</a>
+        <a href="privacy.html" class="nav-link">規約</a>
+      </nav>
+    </div>
+  </header>
+
+  <aside class="announcement-bar" aria-label="最新実験レポートと更新日時">
+    <div class="announcement-container">
+      <a href="/#featured" class="announcement-bar-link">
+        <span class="announcement-badge">LAB</span>
+        <span class="announcement-text">一次実験レポート全12本を公開中！提出前チェック・例外抜け・個人情報漏れ率を実測検証</span>
+        <span class="announcement-cta">実験一覧を見る →</span>
+      </a>
+      <div class="site-update-pill" aria-label="サイト最終更新日時">
+        <span class="update-dot" aria-hidden="true"></span>
+        <span class="update-label">最終更新</span>
+        <time datetime="2026-12-26T22:15:00+09:00" class="update-time">2026.12.26</time>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <div class="article-layout">
+      <main class="article-main">
+        <header class="article-header">
+          <div class="exp-badge-row">
+            <span class="exp-lab-badge">🧪 BizHack AI 実測実験レポート #06</span>
+            <span class="exp-status-badge">汚れ10パターン入りCSVで実測（丸投げ vs 10ルール指定・各1試行）</span>
+          </div>
+          <h1 class="article-title">【汚れ10種で実測】和暦・全角・重複・小計行が混ざる「汚いCSV」、AIは一発で綺麗に直せる？丸投げのブレを検証</h1>
+          <div class="article-meta-bar">
+            <span>実験実施日：2026年12月23日</span>
+            <span>対象：PC初級〜中級者（事務・営業・管理職・個人事業主）</span>
+            <span>読了目安：約7分</span>
+          </div>
+        </header>
+
+        <section aria-label="実験結果の要約">
+          <p style="font-size:1rem; line-height:1.75; color:#1e293b;">和暦と西暦が混在した日付、全角数字、重複行、途中の「小計」行…。<br><strong>届いたばかりの「汚いCSV」をAIでどこまで綺麗に整えられるか</strong>を3条件で検証しました。</p>
+
+          <div class="exp-verdict-box" style="padding:1.25rem 1.35rem;">
+            <h2 class="exp-verdict-title" style="margin-bottom:0.85rem;">📌 30秒でわかる！この実験のまとめ</h2>
+            <div style="display:grid; gap:0.7rem; font-size:0.94rem; line-height:1.65; color:#1e293b;">
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">① 身近な課題</strong>
+                集計前のデータ掃除は地味に時間がかかり、手作業だと修正漏れやコピペミスも起きやすい。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">② 実験の内容</strong>
+                <strong>10種類の汚れ</strong>を詰め込んだCSVを、「①丸投げ」「②丸投げ＋集計同時」「③10ルール明示＋本文のみ出力」で比べた。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">③ 実験の結果</strong>
+                和暦変換や重複・小計行の削除は得意だった一方、条件を足した丸投げ版では<strong>スペース補完の抜けや解説文の混入</strong>が起きた。<strong>ルール明示＋本文のみ出力なら10/10種を綺麗に整形</strong>できた。
+                <div style="font-size:0.78rem; color:#64748b; margin-top:0.35rem;">※各1試行の小規模テスト結果です。条件や限界は本文をご確認ください。</div>
+              </div>
+              <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#166534; display:block; margin-bottom:0.15rem;">④ 実務での使い方</strong>
+                汚い表を直させるときは、<strong>「統一したいルール」と「前後の解説文を出さずCSV本文だけ返す」</strong>の2つをセットで指定するとすぐ貼り付けられる。
+                <div style="margin-top:0.55rem; background:#0f172a; border:1px solid #334155; border-radius:8px; padding:0.75rem 0.9rem;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem; margin-bottom:0.45rem;"><span style="font-size:0.75rem; font-weight:700; color:#86efac;">💬 サンプル指示文（そのまま参考にしてアレンジ）</span><button type="button" class="copy-btn" data-target="sample-prompt-11" style="font-size:0.74rem; padding:0.28rem 0.75rem; background:#334155; color:#f8fafc; border:1px solid #475569;">コピー</button></div>
+                  <pre id="sample-prompt-11" style="margin:0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.8rem; line-height:1.6; color:#f1f5f9; white-space:pre-wrap; word-break:break-word;">以下のCSVをルール通りに整形し、前後の解説文なしでCSV本文だけ出力して。
+・日付はYYYY-MM-DD ・数値は半角数字のみ ・法人略称は「株式会社」
+・重複行と途中の「小計」行は削除 ・セル内カンマは保持
+【対象】ここにCSVを貼る</pre>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:0.9rem; text-align:center;">
+              <a href="#sec-1" style="display:inline-flex; align-items:center; gap:0.35rem; background:#1d4ed8; color:#ffffff; text-decoration:none; font-size:0.86rem; font-weight:700; padding:0.55rem 1.2rem; border-radius:999px;">くわしい整形比較・10種の汚れ内訳・実験の限界はこちら ↓</a>
+            </div>
+          </div>
+          
+        </section>
+
+        <nav class="toc-box">
+          <div class="toc-title">この記事の内容</div>
+          <ul class="toc-list">
+            <li><a href="#sec-1">1. 汚れ10種入りの「汚いCSV」、丸投げとルール指定で何が違うか？</a></li>
+            <li><a href="#sec-2">2. 使用した指示文原文・3パターン比較・判定基準</a></li>
+            <li><a href="#sec-3">3. 汚れパターン10種別の実測比較（丸投げ vs 10ルール指定）</a></li>
+            <li><a href="#sec-4">4. 入力した汚いCSVと、10ルール指定で出力された綺麗なCSV</a></li>
+            <li><a href="#sec-5">5. Excelへ取り込むときのPC初級者向け手順</a></li>
+            <li><a href="#sec-6">6. 今回の実験の限界（大量データでの注意点）</a></li>
+          </ul>
+        </nav>
+
+        <div class="article-content">
+          <section id="sec-1">
+            <h2>1. 汚れ10種入りの「汚いCSV」、丸投げとルール指定で何が違うか？</h2>
+            <p><strong>問い：</strong>和暦・全角数字・会社名表記ゆれ・重複行・小計行混入・セル内カンマなど10種類の汚れが混ざったCSVをAIに整形させたとき、丸投げと10ルール明示で精度や使いやすさはどう変わるのか？</p>
+            <p><strong>実験前の仮説：</strong>丸投げでも多くは直せるが、和暦やセル内カンマ・スペース統一などの細かいルールでブレが生じ、10ルールを明示した方が安定するはずだ、と予想してテストしました。</p>
+          </section>
+
+          <section id="sec-2">
+            <h2>2. 使用した指示文原文・3パターン比較・判定基準</h2>
+            <table class="exp-spec-table">
+              <tbody>
+                <tr><th>実施日・モデル</th><td>2026年12月23日 ／ Gemini Flash クラス（実行基盤上の指定名「flash」・答え非公開・各条件1試行・実験者採点。※正確なサブバージョン文字列はログに記録なし）</td></tr>
+                <tr><th>使用した指示文原文</th><td><strong>①丸投げ（10行版）：</strong>「以下の汚いCSVデータを綺麗に整形してCSV形式で出力してください。」<br><strong>②丸投げ（13行＋集計版）：</strong>10行に3行追加したCSVに対し「綺麗に整形したうえで、①有効行数と②重複・小計を除いた金額合計を回答してください。」<br><strong>③10ルール指定（10行版）：</strong>冒頭の10ルールプロンプト全文を使用。</td></tr>
+                <tr><th>判定基準</th><td><strong>◎（成功）：</strong>該当汚れパターンの全対象セルが意図通り統一された。<strong>△（ブレ）：</strong>一部セルで未修正・不統一が残った。</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="sec-3">
+            <h2>3. 汚れパターン10種別の実測比較（丸投げ vs 10ルール指定）</h2>
+            <div class="table-responsive">
+              <table class="styled-table">
+                <thead><tr><th>汚れパターン（全10種）</th><th>①丸投げ（10行）</th><th>②丸投げ（13行＋集計）</th><th>③10ルール指定（10行）</th></tr></thead>
+                <tbody>
+                  <tr><td>① 日付表記ゆれ（和暦R8・年省略含む）</td><td>◎ 成功</td><td>◎ 成功</td><td><strong>◎ 成功</strong></td></tr>
+                  <tr><td>② 会社名表記ゆれ（㈱・(株)・（株））</td><td>◎ 成功</td><td>◎ 成功</td><td><strong>◎ 成功</strong></td></tr>
+                  <tr><td>③ 全角数字・¥・カンマ・円除去</td><td>◎ 成功</td><td>◎ 成功</td><td><strong>◎ 成功</strong></td></tr>
+                  <tr><td>④ 完全重複行の削除</td><td>◎ 成功</td><td>◎ 成功</td><td><strong>◎ 成功</strong></td></tr>
+                  <tr><td>⑤ 途中混入の「小計」行の削除</td><td>◎ 成功</td><td>◎ 成功</td><td><strong>◎ 成功</strong></td></tr>
+                  <tr><td>⑥ 担当者名のスペース統一（鈴木大輔→鈴木 大輔）</td><td>◎ 成功</td><td style="color:#b45309;"><strong>△ 未分割（ブレ発生）</strong></td><td><strong>◎ 成功</strong></td></tr>
+                  <tr><td>⑦ 電話番号のハイフン統一</td><td>◎ 成功</td><td>◎ 成功</td><td><strong>◎ 成功</strong></td></tr>
+                  <tr><td>⑧ セル内カンマ保護（"プランA,B併用"）</td><td>◎ 成功</td><td>◎ 成功</td><td><strong>◎ 成功</strong></td></tr>
+                  <tr><td>⑨ 前後の不要スペース除去</td><td>◎ 成功</td><td>◎ 成功</td><td><strong>◎ 成功</strong></td></tr>
+                  <tr><td>⑩ 金額空欄の安全な保持（勝手な補完なし）</td><td>◎ 成功</td><td>◎ 成功</td><td><strong>◎ 成功</strong></td></tr>
+                  <tr style="background:#eff6ff; font-weight:700;"><td>出力形式（解説文なしで即貼付できるか）</td><td>△ 解説文混入</td><td>△ 解説文混入</td><td style="color:#047857;"><strong>◎ CSV本文のみ</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>※②丸投げ（13行＋集計版）では3行（13,450円・27,890円・142,300円）を追加し、有効11行・金額合計828,640円（10行版有効8行の合計645,000円＋追加3行183,640円）と正確に算出しましたが、集計質問を同時に加えた影響か担当者名のスペース統一が1件抜けました（各1試行のため、行数増と集計質問追加のどちらが主因かまでは切り分けられていません）。</p>
+          </section>
+
+          <section id="sec-4">
+            <h2>4. 入力した汚いCSVと、10ルール指定で出力された綺麗なCSV</h2>
+            <div class="exp-log-box">
+              <div class="exp-log-label">入力した汚いCSV（10行版・全行）</div>
+              <div>受注日,顧客名,担当者,金額,電話番号,備考<br>2026/10/1,㈱あおば商事,佐藤　健一,"¥120,000",09012345678,初回取引<br>2026-10-02,(株)みらいワークス,高橋 美咲,８５０００,03-5555-0192,  リピート  <br>R8.10.3,株式会社さくらシステム,鈴木大輔,"45,000円",070-2468-1357,"プランA,B併用"<br>2026年10月5日, 有限会社ひかり企画 ,中村　彩花,30000,09033445566,通常<br>2026/10/1,㈱あおば商事,佐藤　健一,"¥120,000",09012345678,初回取引<br>小計,,,400000,,※10月前半計<br>2026.10.12,株式会社つばさ物流,田中 誠,"¥210,000",052-999-8877,<br>10/15,㈱あおば商事,佐藤 健一,６０，０００円,090-1234-5678,追加発注<br>2026-10-18,（株）みらいワークス,高橋　美咲,95000,0355550192,特急対応<br>2026/10/25,株式会社ネクスト,小林 蓮,,080-1111-2222,金額未定・要確認</div>
+            </div>
+            <div class="exp-log-box">
+              <div class="exp-log-label">③10ルール指定（10行版）実際の出力そのまま（8行・合計645,000円）</div>
+              <div>受注日,顧客名,担当者,金額,電話番号,備考<br>2026-10-01,株式会社あおば商事,佐藤 健一,120000,090-1234-5678,初回取引<br>2026-10-02,株式会社みらいワークス,高橋 美咲,85000,03-5555-0192,リピート<br>2026-10-03,株式会社さくらシステム,鈴木 大輔,45000,070-2468-1357,"プランA,B併用"<br>2026-10-05,有限会社ひかり企画,中村 彩花,30000,090-3344-5566,通常<br>2026-10-12,株式会社つばさ物流,田中 誠,210000,052-999-8877,<br>2026-10-15,株式会社あおば商事,佐藤 健一,60000,090-1234-5678,追加発注<br>2026-10-18,株式会社みらいワークス,高橋 美咲,95000,03-5555-0192,特急対応<br>2026-10-25,株式会社ネクスト,小林 蓮,,080-1111-2222,金額未定・要確認</div>
+            </div>
+          </section>
+
+          <section id="sec-5">
+            <h2>5. Excelへ取り込むときのPC初級者向け手順</h2>
+            <ol>
+              <li>AIが出力したCSVをコピーし、Windowsの「メモ帳」へ貼り付けます。</li>
+              <li>「ファイル」→「名前を付けて保存」で、ファイル名を <code>sales_clean.csv</code>、文字コードを<strong>「UTF-8（BOM付き）」</strong>にして保存します（Excelでの文字化け防止）。</li>
+              <li>Excelで開き、<strong>①元の行数と整合しているか</strong>、<strong>②<code>=SUM()</code> の合計額にズレがないか</strong>の2点を確認して完了です。</li>
+            </ol>
+          </section>
+
+          <section id="sec-6">
+            <h2>6. 今回の実験の限界（大量データでの注意点）</h2>
+            <ul>
+              <li><strong>小規模・単一試行の検証：</strong>今回は10〜13行・各1試行での検証です。数十行〜数百行のCSVを直接チャットへ貼ると、途中の行が静かに欠落するリスクがあります。</li>
+              <li><strong>大量データの運用方針（助言）：</strong>50行を超えるデータを整形する場合は、AIに直接CSVを書き直させるのではなく、「この汚れを直すPythonスクリプトやExcel Power Query手順を書いて」と頼み、コードを実行する方が欠落リスクを抑えられます（※コード実行にもバグ検証は必要です）。</li>
+            </ul>
+          </section>
+          <div style="margin-top:2rem; padding:1rem 1.25rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; font-size:0.88rem; color:#334155;">
+            <strong>🧪 本記事の検証方針について：</strong>BizHack AI 実験ラボでは、ダミーデータと正解表を用いた一次検証のみを掲載しています（単一試行・実験者による採点）。運営者の背景・検証の3原則は <a href="about.html" style="color:#1d4ed8; font-weight:700;">実験方針・運営者情報（about.html）</a> をご覧ください。
+          </div>
+          <section class="related-articles-box" aria-label="あわせて読みたい実験レポート">
+            <div class="related-articles-header">
+              <h3 class="related-articles-title">あわせて読みたい！一次実験レポート2選</h3>
+              <span class="related-articles-badge">全12本公開中</span>
+            </div>
+            <div class="related-articles-grid">
+              <a href="article-19.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験08・Excel関数</span>
+                  <div class="related-card-title">Excel関数をAIに作らせるコツ｜365非互換・エラー漏れを30本実測</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+              <a href="article-10.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験05・請求書検算</span>
+                  <div class="related-card-title">請求書6枚・15明細の計算、AIは本当に「1円ズレ」を起こす？</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+            </div>
+            <div style="text-align:right; margin-top:0.85rem; font-size:0.82rem;">
+              <a href="/#featured" style="color:#1d4ed8; font-weight:700; text-decoration:none;">すべての実験レポート（全12本）を見る →</a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="article-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-title"><span>🧪 実験データまとめ</span></div>
+          <div style="font-size:0.84rem; line-height:1.75; color:#334155;">
+            <div><strong>実験ID：</strong>exp-021</div>
+            <div><strong>実施日：</strong>2026年12月23日</div>
+            <div><strong>使用モデル：</strong>Gemini Flash クラス（指定名「flash」・サブバージョン記録なし／ツール非使用）</div>
+            <div><strong>試行回数：</strong>各条件 1試行（計3回実行）</div>
+            <div><strong>10ルール指定：</strong>10/10種成功（10行版）</div>
+            <div><strong>丸投げ13行＋集計：</strong>9/10種（氏名スペース1件ブレ）</div>
+          </div>
+        </div>
+
+        <div class="sidebar-card" id="sidebar-latest-articles" data-dynamic="articles">
+          <div class="sidebar-title"><span>一次実験レポート（全12本）</span></div>
+          <div class="sidebar-articles-list">
+            <div class="recent-article-item"><div class="item-meta"><span>実験01</span></div><a href="article-28.html">提出前チェック80ミス実測</a></div>
+            <div class="recent-article-item"><div class="item-meta"><span>実験02</span></div><a href="article-9.html">規程要約の例外抜け落ち率</a></div>
+            <div class="recent-article-item"><div class="item-meta"><span>実験03</span></div><a href="article-8.html">個人情報マスキング漏れ率</a></div>
+          </div>
+          <div class="sidebar-cta-wrap" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #e2e8f0;">
+            <a href="/#featured" class="sidebar-all-articles-btn">全12本の実験レポートを見る →</a>
+          </div>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3 class="widget-title">あわせて読みたい実験レポート</h3>
+          <ul class="sidebar-article-list">
+            <li><a href="article-10.html"><span class="sidebar-article-num">実験05</span><span class="sidebar-article-title">請求書6枚・15明細の1円ズレ実測</span></a></li>
+            <li><a href="article-28.html"><span class="sidebar-article-num">実験01</span><span class="sidebar-article-title">提出前の資料・メール80ミス3条件実測</span></a></li>
+            <li><a href="article-8.html"><span class="sidebar-article-num">実験03</span><span class="sidebar-article-title">個人情報マスキング漏れ率30項目の実測</span></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.75rem;">
+          <div class="logo-mark" style="width:32px; height:32px;">
+            <img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="32" height="32">
+          </div>
+          <h4 style="margin:0;">BizHack AI（ビズハックAI）</h4>
+        </div>
+        <p style="font-size:0.85rem; color:#94a3b8; line-height:1.6;">
+          生成AIの実務活用を、一般論ではなく「正解表つき実測データと失敗ログ」で検証する実験ラボメディア。
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>サイト案内</h4>
+        <ul class="footer-links">
+          <li><a href="/">ホーム</a></li>
+          <li><a href="about.html">実験方針・運営者情報</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+          <li><a href="privacy.html">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BizHack AI 実験ラボ. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/articles-data.js?v=20261223c"></script>
+  <script src="js/main.js?v=20261226b"></script>
+</body>
+</html>

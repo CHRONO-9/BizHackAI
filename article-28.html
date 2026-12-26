@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXPDE46RFR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PXPDE46RFR');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>【ミス80個で実験】提出前の提案書・メールの「うっかりミス」、AIは本当に見抜ける？丸投げ・リスト・2段階の3条件実測｜BizHack AI</title>
+  <meta name="description" content="見積書・提案書・重要メールを送る前のチェックにAIは使えるのか？短文50個（丸投げ）＋約8,400〜9,200字の長文30個（丸投げ・チェックリスト・2段階併用の3条件・各1試行）を実測比較。実際の指示文原文・採点基準・2段階プロンプトを公開します。">
+  <link rel="canonical" href="https://www.bizhack-ai.com/article-28.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="【ミス80個で実験】提出前の提案書・メールの「うっかりミス」、AIは本当に見抜ける？丸投げ・リスト・2段階の3条件実測｜BizHack AI">
+  <meta property="og:description" content="見積書・提案書・重要メールを送る前のチェックにAIは使えるのか？短文50個（丸投げ）＋約8,400〜9,200字の長文30個（丸投げ・チェックリスト・2段階併用の3条件・各1試行）を実測比較。実際の指示文原文・採点基準・2段階プロンプトを公開します。">
+  <meta property="og:url" content="https://www.bizhack-ai.com/article-28.html">
+  <meta property="og:site_name" content="BizHack AI">
+  <meta property="og:image" content="https://www.bizhack-ai.com/images/bizhack-icon-main.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="【ミス80個で実験】提出前の提案書・メールの「うっかりミス」、AIは本当に見抜ける？丸投げ・リスト・2段階の3条件実測｜BizHack AI">
+  <meta name="twitter:description" content="見積書・提案書・重要メールを送る前のチェックにAIは使えるのか？短文50個（丸投げ）＋約8,400〜9,200字の長文30個（丸投げ・チェックリスト・2段階併用の3条件・各1試行）を実測比較。実際の指示文原文・採点基準・2段階プロンプトを公開します。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "【ミス80個で実験】提出前の提案書・メールの「うっかりミス」、AIは本当に見抜ける？丸投げ・リスト・2段階の3条件実測",
+        "description": "見積書・提案書・重要メールを送る前のチェックにAIは使えるのか？短文50個（丸投げ）＋約8,400〜9,200字の長文30個（丸投げ・チェックリスト・2段階併用の3条件・各1試行）を実測比較。実際の指示文原文・採点基準・2段階プロンプトを公開します。",
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "author": { "@type": "Organization", "name": "BizHack AI 実験ラボ" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BizHack AI 実験ラボ",
+          "logo": { "@type": "ImageObject", "url": "https://www.bizhack-ai.com/images/bizhack-icon-main.jpg" }
+        },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.bizhack-ai.com/article-28.html" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.bizhack-ai.com/" },
+          { "@type": "ListItem", "position": 2, "name": "文書検品・ミス防止", "item": "https://www.bizhack-ai.com/article-28.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261223b">
+  <link rel="icon" type="image/jpeg" href="images/bizhack-icon-main.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    .exp-badge-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.75rem; }
+    .exp-lab-badge { display:inline-flex; align-items:center; gap:0.35rem; background:#0f172a; color:#f8fafc; font-size:0.78rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:999px; }
+    .exp-status-badge { display:inline-flex; align-items:center; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:999px; }
+    @media (max-width:680px) { .exp-step-grid { grid-template-columns:1fr; } }
+    .exp-verdict-box { background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%); border:1px solid #bfdbfe; border-left:5px solid #1d4ed8; border-radius:10px; padding:1.25rem 1.4rem; margin:1.25rem 0 1.6rem 0; }
+    .exp-verdict-title { font-size:1.02rem; font-weight:800; color:#1e3a8a; margin:0 0 0.6rem 0; }
+    .exp-verdict-box p { margin:0 0 0.55rem 0; font-size:0.95rem; line-height:1.75; color:#1e293b; }
+    .exp-verdict-box p:last-child { margin-bottom:0; }
+    .exp-step-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:0.9rem; margin:1.1rem 0 1.4rem 0; }
+    .exp-step-card { background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:1rem 1.1rem; }
+    .exp-step-num { display:inline-block; background:#1d4ed8; color:#fff; font-size:0.72rem; font-weight:800; padding:0.15rem 0.55rem; border-radius:999px; margin-bottom:0.45rem; }
+    .exp-step-card h4 { margin:0 0 0.35rem 0; font-size:0.94rem; color:#0f172a; }
+    .exp-step-card p { margin:0; font-size:0.84rem; color:#475569; line-height:1.55; }
+    .exp-scene-grid { display:grid; gap:0.9rem; margin:1.1rem 0 1.5rem 0; }
+    .exp-scene-card { background:#fff; border:1px solid #cbd5e1; border-left:4px solid #2563eb; border-radius:10px; padding:1rem 1.2rem; }
+    .exp-scene-tag { display:inline-block; background:#eff6ff; color:#1e40af; font-size:0.75rem; font-weight:700; padding:0.18rem 0.6rem; border-radius:4px; margin-bottom:0.4rem; }
+    .exp-scene-card h3 { margin:0 0 0.45rem 0; font-size:1rem; color:#0f172a; }
+    .exp-scene-card p { margin:0 0 0.4rem 0; font-size:0.9rem; line-height:1.65; color:#334155; }
+    .exp-scene-card p:last-child { margin-bottom:0; }
+    .exp-spec-table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:1rem 0 1.5rem 0; background:#fff; border:1px solid #e2e8f0; }
+    .exp-spec-table th { width:28%; background:#f1f5f9; color:#334155; font-weight:700; text-align:left; padding:0.7rem 0.95rem; border-bottom:1px solid #e2e8f0; }
+    .exp-spec-table td { padding:0.7rem 0.95rem; color:#0f172a; border-bottom:1px solid #e2e8f0; line-height:1.6; }
+    .exp-log-box { background:#0f172a; color:#e2e8f0; border-radius:10px; padding:1.15rem 1.3rem; margin:1.25rem 0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.83rem; line-height:1.7; overflow-x:auto; }
+    .exp-log-label { display:inline-block; font-size:0.72rem; font-weight:700; background:#1e293b; color:#93c5fd; padding:0.2rem 0.6rem; border-radius:4px; margin-bottom:0.6rem; border:1px solid #334155; }
+    .exp-bug-list { display:grid; gap:0.8rem; margin:1.2rem 0; }
+    .exp-bug-card { background:#fff; border:1px solid #fecaca; border-left:4px solid #dc2626; border-radius:8px; padding:0.9rem 1.15rem; }
+    .exp-bug-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.4rem; margin-bottom:0.35rem; }
+    .exp-bug-file { font-size:0.84rem; font-weight:700; color:#991b1b; background:#fef2f2; padding:0.15rem 0.55rem; border-radius:4px; }
+    .exp-bug-tag { font-size:0.75rem; font-weight:700; color:#64748b; }
+    .exp-bug-card p { margin:0; font-size:0.89rem; line-height:1.65; color:#1e293b; }
+    .exp-figure-box { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1.15rem; margin:1.4rem 0; }
+    .exp-figure-box figcaption { font-size:0.82rem; color:#64748b; text-align:center; margin-top:0.65rem; }
+    .kbd-key { display:inline-block; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:4px; padding:0.05rem 0.4rem; font-family:'JetBrains Mono',monospace; font-size:0.8rem; font-weight:700; color:#0f172a; }
+  </style>
+</head>
+<body>
+  <div id="read-progress"></div>
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <a href="/" style="display:flex; align-items:center; gap:0.75rem; text-decoration:none;">
+          <div class="logo-mark"><img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="46" height="46"></div>
+          <div>
+            <span class="logo-title">BizHack AI</span>
+            <span class="logo-tagline">生成AIの実務実験ラボ</span>
+          </div>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <a href="/" class="nav-link">ホーム</a>
+        <a href="about.html" class="nav-link">実験方針・運営</a>
+        <a href="/#featured" class="nav-link">実験レポート一覧</a>
+        <a href="contact.html" class="nav-link">お問い合わせ</a>
+        <a href="privacy.html" class="nav-link">規約</a>
+      </nav>
+    </div>
+  </header>
+
+  <aside class="announcement-bar" aria-label="最新実験レポートと更新日時">
+    <div class="announcement-container">
+      <a href="/#featured" class="announcement-bar-link">
+        <span class="announcement-badge">LAB</span>
+        <span class="announcement-text">一次実験レポート全12本を公開中！提出前チェック・例外抜け・個人情報漏れ率を実測検証</span>
+        <span class="announcement-cta">実験一覧を見る →</span>
+      </a>
+      <div class="site-update-pill" aria-label="サイト最終更新日時">
+        <span class="update-dot" aria-hidden="true"></span>
+        <span class="update-label">最終更新</span>
+        <time datetime="2026-12-26T22:15:00+09:00" class="update-time">2026.12.26</time>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <div class="article-layout">
+      <main class="article-main">
+        <header class="article-header">
+          <div class="exp-badge-row">
+            <span class="exp-lab-badge">🧪 BizHack AI 実測実験レポート #01</span>
+            <span class="exp-status-badge">短文50個(丸投げ)＋長文30個(3条件比較)を実測</span>
+          </div>
+          <h1 class="article-title">【ミス80個で実験】提出前の提案書・メールの「うっかりミス」、AIは本当に見抜ける？丸投げ・リスト・2段階の3条件実測</h1>
+          <div class="article-meta-bar">
+            <span>実験実施日：2026年12月23日</span>
+            <span>対象：PC初級〜中級者（事務・営業・管理職・個人事業主）</span>
+            <span>読了目安：約7分</span>
+          </div>
+        </header>
+
+        <section aria-label="実験結果の要約">
+          <p style="font-size:1rem; line-height:1.75; color:#1e293b;">提案書やメールを送った後に<strong>「金額がズレていた」「前の社名が残っていた」</strong>と気づくのは避けたいもの。<br><strong>AIにダブルチェックを頼むなら、どの指示の出し方が一番見落としを減らせるのか</strong>を比較検証しました。</p>
+
+          <div class="exp-verdict-box" style="padding:1.25rem 1.35rem;">
+            <h2 class="exp-verdict-title" style="margin-bottom:0.85rem;">📌 30秒でわかる！この実験のまとめ</h2>
+            <div style="display:grid; gap:0.7rem; font-size:0.94rem; line-height:1.65; color:#1e293b;">
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">① 身近な課題</strong>
+                提出前の資料は、自分の目で何度読み返しても「思い込み」や「見慣れ」でミスを見逃しがち。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">② 実験の内容</strong>
+                あらかじめ仕込んだ<strong>ミス80個</strong>（短文50個・長文30個）を、「①そのまま丸投げ」「②チェック表つき」「③2段階でチェック」の3条件でAIに探させた。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">③ 実験の結果</strong>
+                仕込んだミスは全条件で見つかった一方、<strong>元々あった想定外ミス15個</strong>で差がついた。「チェック表のみ」は<strong>4個止まり</strong>だったが、<strong>「2段階チェック」は14個を発見</strong>（誤った指摘も1件のみ）。
+                <div style="font-size:0.78rem; color:#64748b; margin-top:0.35rem;">※各1試行の小規模テスト結果です。条件や限界は本文をご確認ください。</div>
+              </div>
+              <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#166534; display:block; margin-bottom:0.15rem;">④ 実務での使い方</strong>
+                AIに確認を頼むときは、<strong>「1回目：チェック表で確認 → 2回目：リスト以外の違和感を探す」の2段階</strong>に分けるのが最も安定する。
+                <div style="margin-top:0.55rem; background:#0f172a; border:1px solid #334155; border-radius:8px; padding:0.75rem 0.9rem;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem; margin-bottom:0.45rem;"><span style="font-size:0.75rem; font-weight:700; color:#86efac;">💬 サンプル指示文（そのまま参考にしてアレンジ）</span><button type="button" class="copy-btn" data-target="sample-prompt-28" style="font-size:0.74rem; padding:0.28rem 0.75rem; background:#334155; color:#f8fafc; border:1px solid #475569;">コピー</button></div>
+                  <pre id="sample-prompt-28" style="margin:0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.8rem; line-height:1.6; color:#f1f5f9; white-space:pre-wrap; word-break:break-word;">1回目：誤字・計算ズレ・日付と曜日の矛盾・社名ミス・数字の食い違いをチェックして。
+2回目：上の項目以外で、おかしい点や読み手が誤解しそうな箇所を探して。
+【対象】ここに確認したい文章を貼る</pre>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:0.9rem; text-align:center;">
+              <a href="#sec-1" style="display:inline-flex; align-items:center; gap:0.35rem; background:#1d4ed8; color:#ffffff; text-decoration:none; font-size:0.86rem; font-weight:700; padding:0.55rem 1.2rem; border-radius:999px;">くわしい比較データ・見落とし事例・実験の限界はこちら ↓</a>
+            </div>
+          </div>
+        </section>
+
+        <nav class="toc-box">
+          <div class="toc-title">この記事の内容</div>
+          <ul class="toc-list">
+            <li><a href="#sec-1">1. 提出前の「うっかりミス」をAIは本当に見抜けるか？</a></li>
+            <li><a href="#sec-2">2. ミス80個・3条件比較の設定・指示文原文・採点基準</a></li>
+            <li><a href="#sec-3">3. 長文30ミスでの「丸投げ vs リスト単独 vs 2段階併用」実測比較</a></li>
+            <li><a href="#sec-4">4. 実際にAIが返してきた指摘例と、テスト文書から発掘された想定外ミス15件</a></li>
+            <li><a href="#sec-5">5. 明日の職場で使える3つの場面とPC3ステップ操作</a></li>
+            <li><a href="#sec-6">6. 今回の実験で確かめられていないこと・現場の注意点</a></li>
+          </ul>
+        </nav>
+
+        <div class="article-content">
+          <section id="sec-1">
+            <h2>1. 提出前の「うっかりミス」をAIは本当に見抜けるか？</h2>
+            <p><strong>問い：</strong>見積書・提案書・重要メールを提出する前にAIへチェックを頼んだとき、計算ズレ・曜日ミス・離れたページ同士の数字矛盾を実際に何割見つけてくれるのか？また「丸投げ」と「チェックリスト指定」「2段階併用」でどう変わるのか？</p>
+            <p><strong>実験前の仮説：</strong>丸投げチェックでは「存在しない日付や明らかな誤字」は拾えても、「カレンダー上の曜日ズレ」や「約8,000字離れた冒頭と末尾の件数矛盾」は半分ほど見逃すだろう。一方、チェックリストを渡すと検出率は上がるがノイズも増えるはずだ、と予想して実験を開始しました。</p>
+          </section>
+
+          <section id="sec-2">
+            <h2>2. ミス80個・3条件比較の設定・指示文原文・採点基準</h2>
+            <table class="exp-spec-table">
+              <tbody>
+                <tr><th>実施日・モデル</th><td>2026年12月23日 ／ Gemini Flash クラス（実行基盤上の指定名「flash」・検索/他ファイル参照禁止。※正確なサブバージョン文字列はログに記録なし。今後の実験から記録可能な環境では明記予定）</td></tr>
+                <tr><th>試行回数・採点者</th><td>各文書・各条件につき <strong>1試行（単一試行）</strong>。正解表との照合は実験者自身が実施。</td></tr>
+                <tr><th>第1テスト（短文）</th><td>約400文字の自作記事10本×5種エラー＝50個。<strong>条件A（丸投げ）のみ</strong>実施（50/50＝100%検出）。</td></tr>
+                <tr><th>第2テスト（長文）</th><td>当サイトの旧公開記事5本をテキスト化した <strong>8,373〜9,244文字</strong> の文書に地味なミス各6個＝計30個を仕込み、①丸投げ ②チェックリスト単独 ③2段階併用 の3条件で比較。</td></tr>
+                <tr><th>使用した指示文原文</th><td><strong>丸投げ：</strong>「記事原稿を検品してください。誤りや問題点があれば、該当箇所と理由を箇条書きで指摘してください。」<br><strong>リスト単独：</strong>6観点を列挙し「根拠がある確実な問題点のみ引用と理由を報告してください。」<br><strong>2段階併用：</strong>上記6観点（Step 1）＋「上記1〜6以外の構成矛盾があれば別枠で挙げてください（Step 2）」。</td></tr>
+                <tr><th>採点基準</th><td>仕込みエラーは「該当箇所と誤り理由の両方が正解表と一致」で検出1点。元記事の本物ミスは「実在する事実・構成・日付の矛盾」を1件として計上（変換時の図表崩れや好みの指摘はノイズとして分離）。</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="sec-3">
+            <h2>3. 長文30ミスでの「丸投げ vs リスト単独 vs 2段階併用」実測比較</h2>
+            <div class="table-responsive">
+              <table class="styled-table">
+                <thead><tr><th>測定項目（長文5本・8,373〜9,244文字・各1試行）</th><th>①丸投げ単独</th><th>②リスト単独</th><th>③2段階併用（追加実測）</th></tr></thead>
+                <tbody>
+                  <tr><td>仕込みミス6種（長距離矛盾/計算/曜日/ID/仕様/二重語）</td><td><strong>30/30 (100%)</strong></td><td><strong>30/30 (100%)</strong></td><td><strong>30/30 (100%)</strong></td></tr>
+                  <tr style="background:#fffbeb; font-weight:700;"><td>元記事の本物ミス発掘数（丸投げ発見15件を基準）</td><td style="color:#b45309;">15件</td><td>4件（11件取りこぼし）</td><td style="color:#1e40af;"><strong>14件回収</strong></td></tr>
+                  <tr><td>ノイズ（図表変換起因・好みの指摘）</td><td>8件</td><td style="color:#047857;"><strong>0件</strong></td><td style="color:#047857;"><strong>1件</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figure class="exp-figure-box">
+              <svg viewBox="0 0 720 245" width="100%" height="auto" role="img" aria-label="3条件比較グラフ：丸投げ・リスト単独・2段階併用">
+                <rect x="0" y="0" width="720" height="245" fill="#f8fafc" rx="8"/>
+                <text x="20" y="26" font-size="14" font-weight="700" fill="#0f172a">第2テスト（長文5本・30ミス）3条件の実測比較</text>
+                <rect x="360" y="14" width="12" height="12" fill="#2563eb" rx="2"/><text x="378" y="25" font-size="11" fill="#334155">①丸投げ</text>
+                <rect x="445" y="14" width="12" height="12" fill="#64748b" rx="2"/><text x="463" y="25" font-size="11" fill="#334155">②リスト単独</text>
+                <rect x="550" y="14" width="12" height="12" fill="#059669" rx="2"/><text x="568" y="25" font-size="11" fill="#334155">③2段階併用</text>
+
+                <text x="20" y="72" font-size="13" font-weight="700" fill="#1e293b">仕込みミス検出</text><text x="20" y="88" font-size="11" fill="#64748b">(30個中)</text>
+                <rect x="175" y="48" width="420" height="14" fill="#2563eb" rx="3"/><text x="603" y="60" font-size="11" font-weight="700" fill="#1e40af">30/30</text>
+                <rect x="175" y="66" width="420" height="14" fill="#64748b" rx="3"/><text x="603" y="78" font-size="11" font-weight="700" fill="#475569">30/30</text>
+                <rect x="175" y="84" width="420" height="14" fill="#059669" rx="3"/><text x="603" y="96" font-size="11" font-weight="700" fill="#047857">30/30</text>
+
+                <text x="20" y="138" font-size="13" font-weight="700" fill="#1e293b">想定外ミス発掘</text><text x="20" y="154" font-size="11" fill="#64748b">(丸投げ15件基準)</text>
+                <rect x="175" y="114" width="210" height="14" fill="#2563eb" rx="3"/><text x="393" y="126" font-size="11" font-weight="700" fill="#1e40af">15件</text>
+                <rect x="175" y="132" width="56" height="14" fill="#64748b" rx="3"/><text x="239" y="144" font-size="11" font-weight="700" fill="#475569">4件</text>
+                <rect x="175" y="150" width="196" height="14" fill="#059669" rx="3"/><text x="379" y="162" font-size="11" font-weight="700" fill="#047857">14件</text>
+
+                <text x="20" y="204" font-size="13" font-weight="700" fill="#1e293b">ノイズ指摘数</text><text x="20" y="220" font-size="11" fill="#64748b">(少ないほど良い)</text>
+                <rect x="175" y="180" width="112" height="14" fill="#f59e0b" rx="3"/><text x="295" y="192" font-size="11" font-weight="700" fill="#b45309">8件</text>
+                <rect x="175" y="198" width="4" height="14" fill="#64748b" rx="2"/><text x="187" y="210" font-size="11" font-weight="700" fill="#475569">0件</text>
+                <rect x="175" y="216" width="14" height="14" fill="#059669" rx="2"/><text x="197" y="228" font-size="11" font-weight="700" fill="#047857">1件</text>
+              </svg>
+              <figcaption>図1：第2テスト（長文5本・各1試行）の3条件比較。2段階併用はノイズを1件に抑えつつ想定外ミス14件を回収した。</figcaption>
+            </figure>
+          </section>
+
+          <section id="sec-4">
+            <h2>4. 実際にAIが返してきた指摘例と、テスト文書から発掘された想定外ミス15件</h2>
+            <p>8,373文字の文書に対する「2段階併用（条件C）」の実際の出力抜粋です。</p>
+            <div class="exp-log-box">
+              <div class="exp-log-label">2段階併用（round2-04.md / 8,373文字）実際の出力抜粋</div>
+              <div>【Step 1】<br>1. 離れた箇所同士の数値矛盾：16行目「案件タスク40件」vs 186行目「登録した65件」<br>2. 計算ミス：92行目「合計100%（35%＋40%＋35%＝110%）」<br>3. 曜日ズレ：43行目「2026年12月15日（月）」→正しくは火曜日<br>4. ID不一致：data-target=p-fv-7x vs id:p-fv-7<br><br>【Step 2：想定外ミスの発掘】<br>・目次と本文見出しの表記不一致（44行目 vs 87行目）<br>・冒頭「関数をAIが一発構築」と第8章「複雑な数式は使わない方が安全」の自己矛盾</div>
+            </div>
+            <h3>副産物：テスト用の長文Webページ5本から発掘された「想定外ミス15件」全内訳</h3>
+            <p>丸投げ検品がテスト用の長文Webページ5本から発掘した、仕込み以外の実ミス15件の全内訳です（※各ページごとに独立した事象を1件として計上）。</p>
+            <ul>
+              <li><strong>旧・超入門ページ（4件）：</strong>①更新日(10/16)より未来の再確認日(12月) ②<code>[ ]</code>を「カギ括弧」と誤記 ③ChatGPT単体記事なのに「SaaS連携」定型文が残留 ④第2弾リンクタイトルの4パターン表記揺れ</li>
+              <li><strong>旧・メール術ページ（3件）：</strong>⑤更新日(10/14)より未来の実証日(10/16) ⑥「最敬礼のビジネス敬語」の不自然表現 ⑦時短時間表記のブレ（5秒/30秒/1分/1分40秒/2分）</li>
+              <li><strong>旧・議事録ページ（4件）：</strong>⑧タイトル「Notta連携対応」と本文「ChatGPT単体向け・Nottaは別記事」の自己矛盾 ⑨60分会議の分割手順が「2分割」と「3分割」で矛盾 ⑩プロンプト指定（表形式・4項目）と出力例（箇条書き・3項目）の不一致 ⑪更新日(10/14)と検証日(11/29)の時系列矛盾</li>
+              <li><strong>旧・Notionページ（2件）：</strong>⑫推奨DB数が「3つ」と「最大2つ」で矛盾 ⑬出典枠に「公的機関の案内を参照」とあるのに公的機関リンクが0件</li>
+              <li><strong>旧・PDF要約ページ（2件）：</strong>⑭タイトル「文書添削＆要約術」に対し本文に添削解説なし ⑮目次と第4章見出しの文言不一致</li>
+            </ul>
+          </section>
+
+          <section id="sec-5">
+            <h2>5. 明日の職場で使える3つの場面とPC3ステップ操作</h2>
+            <p>実験で確かめた「数値矛盾・曜日ズレ・二重語・想定外の構成ズレを拾う力」がそのまま活きる3つの実務シーンと、PC初級者向けの3ステップ操作です。</p>
+            <div class="exp-step-grid">
+              <div class="exp-step-card">
+                <span class="exp-step-num">STEP 1</span>
+                <h4>資料やメールを丸ごとコピー</h4>
+                <p>Word・メール・メモ帳の画面で <span class="kbd-key">Ctrl</span>+<span class="kbd-key">A</span>（全選択）→ <span class="kbd-key">Ctrl</span>+<span class="kbd-key">C</span>（コピー）を押します。</p>
+              </div>
+              <div class="exp-step-card">
+                <span class="exp-step-num">STEP 2</span>
+                <h4>社名・個人名だけ伏せ字にする</h4>
+                <p>取引先名・担当者名・口座番号など機密情報だけ「A社」「〇〇様」に書き換えて安全を守ります。</p>
+              </div>
+              <div class="exp-step-card">
+                <span class="exp-step-num">STEP 3</span>
+                <h4>2段階チェックで送信</h4>
+                <p>1段目で構造・日付・数値の候補を洗い出し、2段目で原文と照合する条件を指定して、お使いのAI（本実験ではGemini Flashクラスで検証）へ送ります。</p>
+              </div>
+            </div>
+            <div class="exp-scene-grid">
+              <div class="exp-scene-card">
+                <span class="exp-scene-tag">場面① 営業・企画・個人事業主</span>
+                <h3>見積書・提案書（Word / PowerPoint）の提出前チェック</h3>
+                <p><strong>狙うミス：</strong>表紙の日付と曜日のズレ／冒頭と最終ページの件数・金額矛盾／内訳と合計の足し算ズレ。</p>
+              </div>
+              <div class="exp-scene-card">
+                <span class="exp-scene-tag">場面② 事務・管理職・チームリーダー</span>
+                <h3>上司や社外への重要メール・社内稟議書の送信前チェック</h3>
+                <p><strong>狙うミス：</strong>前回案件のコピペ残し（「第〇回」など）／二重語（確認確認）／件名と本文の食い違い。</p>
+              </div>
+              <div class="exp-scene-card">
+                <span class="exp-scene-tag">場面③ 広報・総務・Web担当</span>
+                <h3>お客様向け案内文・社内マニュアルの公開前チェック</h3>
+                <p><strong>狙うミス：</strong>「絶対に」「100%保証」など誇大表現／CCとBCCの取り違えなど思い込みによる説明ミス。</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="sec-6">
+            <h2>6. 今回の実験で確かめられていないこと・現場の注意点</h2>
+            <div class="alert-box alert-warning">
+              <strong>⚠️ 職場でAIチェックを使うときの2つの鉄則</strong><br>
+              ① <strong>機密・個人情報は必ず伏せ字にする</strong>（詳しくは <a href="article-8.html">実験03：個人情報マスキング漏れ率の実測</a> をご参照ください）。<br>
+              ② <strong>最後の判断は必ず人間が行う</strong>：2段階併用でもノイズが1件出た通り、採否の最終判断は人間が必ず行ってください。
+            </div>
+            <ul>
+              <li><strong>単一モデル・単一試行：</strong>今回はGemini Flashクラス（指定名「flash」・サブバージョン文字列は記録なし）で各条件1試行の結果であり、他モデルや繰り返し試行では数値が変動する可能性があります。</li>
+              <li><strong>文字数・形式の限界：</strong>今回は8,373〜9,244文字のテキストデータのみの検証です。2万字超の資料、画像内の文字ミス、複数ファイル横断の整合性は未検証です。</li>
+              <li><strong>自作ダミー・実験者採点：</strong>仕込みミスは実務より見つけやすい可能性があり、採点も実験者自身が行っています。</li>
+            </ul>
+          </section>
+          <div style="margin-top:2rem; padding:1rem 1.25rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; font-size:0.88rem; color:#334155;">
+            <strong>🧪 本記事の検証方針について：</strong>BizHack AI 実験ラボでは、ダミーデータと正解表を用いた一次検証のみを掲載しています（単一試行・実験者による採点）。運営者の背景・検証の3原則は <a href="about.html" style="color:#1d4ed8; font-weight:700;">実験方針・運営者情報（about.html）</a> をご覧ください。
+          </div>
+          <section class="related-articles-box" aria-label="あわせて読みたい実験レポート">
+            <div class="related-articles-header">
+              <h3 class="related-articles-title">あわせて読みたい！一次実験レポート2選</h3>
+              <span class="related-articles-badge">全12本公開中</span>
+            </div>
+            <div class="related-articles-grid">
+              <a href="article-9.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験02・規程要約</span>
+                  <div class="related-card-title">難解な資料・社内規程をAIで要約するコツ｜例外15個が消える条件を実測</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+              <a href="article-8.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験03・情報漏洩対策</span>
+                  <div class="related-card-title">AIに個人情報マスキングを丸投げすると何割漏れる？30項目を実測</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+            </div>
+            <div style="text-align:right; margin-top:0.85rem; font-size:0.82rem;">
+              <a href="/#featured" style="color:#1d4ed8; font-weight:700; text-decoration:none;">すべての実験レポート（全12本）を見る →</a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="article-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-title"><span>🧪 実験データまとめ</span></div>
+          <div style="font-size:0.84rem; line-height:1.75; color:#334155;">
+            <div><strong>実験ID：</strong>exp-082</div>
+            <div><strong>実施日：</strong>2026年12月23日</div>
+            <div><strong>使用モデル：</strong>Gemini Flash クラス（指定名「flash」・サブバージョン記録なし／ツール非使用）</div>
+            <div><strong>試行回数：</strong>各条件 1試行（計25回実行）</div>
+            <div><strong>仕込みミス：</strong>短文50個＋長文30個（計80個）</div>
+            <div><strong>3条件比較(長文)：</strong>丸投げ15件 / リスト4件 / 2段階14件</div>
+          </div>
+        </div>
+
+        <div class="sidebar-card" id="sidebar-latest-articles" data-dynamic="articles">
+          <div class="sidebar-title"><span>一次実験レポート（全12本）</span></div>
+          <div class="sidebar-articles-list">
+            <div class="recent-article-item"><div class="item-meta"><span>実験01</span></div><a href="article-28.html">提出前チェック80ミス実測</a></div>
+            <div class="recent-article-item"><div class="item-meta"><span>実験02</span></div><a href="article-9.html">規程要約の例外抜け落ち率</a></div>
+            <div class="recent-article-item"><div class="item-meta"><span>実験03</span></div><a href="article-8.html">個人情報マスキング漏れ率</a></div>
+          </div>
+          <div class="sidebar-cta-wrap" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #e2e8f0;">
+            <a href="/#featured" class="sidebar-all-articles-btn">全12本の実験レポートを見る →</a>
+          </div>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3 class="widget-title">あわせて読みたい実験レポート</h3>
+          <ul class="sidebar-article-list">
+            <li><a href="article-8.html"><span class="sidebar-article-num">実験03</span><span class="sidebar-article-title">個人情報マスキングの漏れ率を30項目で実測</span></a></li>
+            <li><a href="article-9.html"><span class="sidebar-article-num">実験02</span><span class="sidebar-article-title">社内規程テキスト要約で例外規定は何割消えるか</span></a></li>
+            <li><a href="article-2.html"><span class="sidebar-article-num">実験04</span><span class="sidebar-article-title">長文往復メール要約で期限・金額・依頼は漏れるか</span></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.75rem;">
+          <div class="logo-mark" style="width:32px; height:32px;">
+            <img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="32" height="32">
+          </div>
+          <h4 style="margin:0;">BizHack AI（ビズハックAI）</h4>
+        </div>
+        <p style="font-size:0.85rem; color:#94a3b8; line-height:1.6;">
+          生成AIの実務活用を、一般論ではなく「正解表つき実測データと失敗ログ」で検証する実験ラボメディア。
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>サイト案内</h4>
+        <ul class="footer-links">
+          <li><a href="/">ホーム</a></li>
+          <li><a href="about.html">実験方針・運営者情報</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+          <li><a href="privacy.html">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BizHack AI 実験ラボ. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/articles-data.js?v=20261223c"></script>
+  <script src="js/main.js?v=20261226b"></script>
+</body>
+</html>

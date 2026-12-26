@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXPDE46RFR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PXPDE46RFR');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>【請求書6枚で実測】8%・10%混在や源泉徴収・15明細の計算、AIは本当に「1円ズレ」を起こす？全件検算ログ｜BizHack AI</title>
+  <meta name="description" content="インボイス8%・10%混在、値引き、1円未満切捨て、源泉徴収10.21%、非課税立替、15明細一括計算をテキスト請求書6枚（各1試行）で実測。Pythonの厳密計算と1円単位で照合した結果（6/6枚一致）と、実験条件・限界・人間が見るべき3箇所を公開します。">
+  <link rel="canonical" href="https://www.bizhack-ai.com/article-10.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="【請求書6枚で実測】8%・10%混在や源泉徴収・15明細の計算、AIは本当に「1円ズレ」を起こす？全件検算ログ｜BizHack AI">
+  <meta property="og:description" content="インボイス8%・10%混在、値引き、1円未満切捨て、源泉徴収10.21%、非課税立替、15明細一括計算をテキスト請求書6枚（各1試行）で実測。Pythonの厳密計算と1円単位で照合した結果（6/6枚一致）と、実験条件・限界・人間が見るべき3箇所を公開します。">
+  <meta property="og:url" content="https://www.bizhack-ai.com/article-10.html">
+  <meta property="og:site_name" content="BizHack AI">
+  <meta property="og:image" content="https://www.bizhack-ai.com/images/bizhack-icon-main.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="【請求書6枚で実測】8%・10%混在や源泉徴収・15明細の計算、AIは本当に「1円ズレ」を起こす？全件検算ログ｜BizHack AI">
+  <meta name="twitter:description" content="インボイス8%・10%混在、値引き、1円未満切捨て、源泉徴収10.21%、非課税立替、15明細一括計算をテキスト請求書6枚（各1試行）で実測。Pythonの厳密計算と1円単位で照合した結果（6/6枚一致）と、実験条件・限界・人間が見るべき3箇所を公開します。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "【請求書6枚で実測】8%・10%混在や源泉徴収・15明細の計算、AIは本当に「1円ズレ」を起こす？全件検算ログ",
+        "description": "インボイス8%・10%混在、値引き、1円未満切捨て、源泉徴収10.21%、非課税立替、15明細一括計算をテキスト請求書6枚（各1試行）で実測。Pythonの厳密計算と1円単位で照合した結果（6/6枚一致）と、実験条件・限界・人間が見るべき3箇所を公開します。",
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "author": { "@type": "Organization", "name": "BizHack AI 実験ラボ" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BizHack AI 実験ラボ",
+          "logo": { "@type": "ImageObject", "url": "https://www.bizhack-ai.com/images/bizhack-icon-main.jpg" }
+        },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.bizhack-ai.com/article-10.html" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.bizhack-ai.com/" },
+          { "@type": "ListItem", "position": 2, "name": "請求書・経理チェック", "item": "https://www.bizhack-ai.com/article-10.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261223b">
+  <link rel="icon" type="image/jpeg" href="images/bizhack-icon-main.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    .exp-badge-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.75rem; }
+    .exp-lab-badge { display:inline-flex; align-items:center; gap:0.35rem; background:#0f172a; color:#f8fafc; font-size:0.78rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:999px; }
+    .exp-status-badge { display:inline-flex; align-items:center; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:999px; }
+    @media (max-width:680px) { .exp-step-grid { grid-template-columns:1fr; } }
+    .exp-verdict-box { background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%); border:1px solid #bfdbfe; border-left:5px solid #1d4ed8; border-radius:10px; padding:1.25rem 1.4rem; margin:1.25rem 0 1.6rem 0; }
+    .exp-verdict-title { font-size:1.02rem; font-weight:800; color:#1e3a8a; margin:0 0 0.6rem 0; }
+    .exp-verdict-box p { margin:0 0 0.55rem 0; font-size:0.95rem; line-height:1.75; color:#1e293b; }
+    .exp-verdict-box p:last-child { margin-bottom:0; }
+    .exp-step-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:0.9rem; margin:1.1rem 0 1.4rem 0; }
+    .exp-step-card { background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:1rem 1.1rem; }
+    .exp-step-num { display:inline-block; background:#1d4ed8; color:#fff; font-size:0.72rem; font-weight:800; padding:0.15rem 0.55rem; border-radius:999px; margin-bottom:0.45rem; }
+    .exp-step-card h4 { margin:0 0 0.35rem 0; font-size:0.94rem; color:#0f172a; }
+    .exp-step-card p { margin:0; font-size:0.84rem; color:#475569; line-height:1.55; }
+    .exp-scene-grid { display:grid; gap:0.9rem; margin:1.1rem 0 1.5rem 0; }
+    .exp-scene-card { background:#fff; border:1px solid #cbd5e1; border-left:4px solid #2563eb; border-radius:10px; padding:1rem 1.2rem; }
+    .exp-scene-tag { display:inline-block; background:#eff6ff; color:#1e40af; font-size:0.75rem; font-weight:700; padding:0.18rem 0.6rem; border-radius:4px; margin-bottom:0.4rem; }
+    .exp-scene-card h3 { margin:0 0 0.45rem 0; font-size:1rem; color:#0f172a; }
+    .exp-scene-card p { margin:0 0 0.4rem 0; font-size:0.9rem; line-height:1.65; color:#334155; }
+    .exp-scene-card p:last-child { margin-bottom:0; }
+    .exp-spec-table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:1rem 0 1.5rem 0; background:#fff; border:1px solid #e2e8f0; }
+    .exp-spec-table th { width:28%; background:#f1f5f9; color:#334155; font-weight:700; text-align:left; padding:0.7rem 0.95rem; border-bottom:1px solid #e2e8f0; }
+    .exp-spec-table td { padding:0.7rem 0.95rem; color:#0f172a; border-bottom:1px solid #e2e8f0; line-height:1.6; }
+    .exp-log-box { background:#0f172a; color:#e2e8f0; border-radius:10px; padding:1.15rem 1.3rem; margin:1.25rem 0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.83rem; line-height:1.7; overflow-x:auto; }
+    .exp-log-label { display:inline-block; font-size:0.72rem; font-weight:700; background:#1e293b; color:#93c5fd; padding:0.2rem 0.6rem; border-radius:4px; margin-bottom:0.6rem; border:1px solid #334155; }
+    .exp-bug-list { display:grid; gap:0.8rem; margin:1.2rem 0; }
+    .exp-bug-card { background:#fff; border:1px solid #fecaca; border-left:4px solid #dc2626; border-radius:8px; padding:0.9rem 1.15rem; }
+    .exp-bug-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.4rem; margin-bottom:0.35rem; }
+    .exp-bug-file { font-size:0.84rem; font-weight:700; color:#991b1b; background:#fef2f2; padding:0.15rem 0.55rem; border-radius:4px; }
+    .exp-bug-tag { font-size:0.75rem; font-weight:700; color:#64748b; }
+    .exp-bug-card p { margin:0; font-size:0.89rem; line-height:1.65; color:#1e293b; }
+    .exp-figure-box { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1.15rem; margin:1.4rem 0; }
+    .exp-figure-box figcaption { font-size:0.82rem; color:#64748b; text-align:center; margin-top:0.65rem; }
+    .kbd-key { display:inline-block; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:4px; padding:0.05rem 0.4rem; font-family:'JetBrains Mono',monospace; font-size:0.8rem; font-weight:700; color:#0f172a; }
+  </style>
+</head>
+<body>
+  <div id="read-progress"></div>
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <a href="/" style="display:flex; align-items:center; gap:0.75rem; text-decoration:none;">
+          <div class="logo-mark"><img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="46" height="46"></div>
+          <div>
+            <span class="logo-title">BizHack AI</span>
+            <span class="logo-tagline">生成AIの実務実験ラボ</span>
+          </div>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <a href="/" class="nav-link">ホーム</a>
+        <a href="about.html" class="nav-link">実験方針・運営</a>
+        <a href="/#featured" class="nav-link">実験レポート一覧</a>
+        <a href="contact.html" class="nav-link">お問い合わせ</a>
+        <a href="privacy.html" class="nav-link">規約</a>
+      </nav>
+    </div>
+  </header>
+
+  <aside class="announcement-bar" aria-label="最新実験レポートと更新日時">
+    <div class="announcement-container">
+      <a href="/#featured" class="announcement-bar-link">
+        <span class="announcement-badge">LAB</span>
+        <span class="announcement-text">一次実験レポート全12本を公開中！提出前チェック・例外抜け・個人情報漏れ率を実測検証</span>
+        <span class="announcement-cta">実験一覧を見る →</span>
+      </a>
+      <div class="site-update-pill" aria-label="サイト最終更新日時">
+        <span class="update-dot" aria-hidden="true"></span>
+        <span class="update-label">最終更新</span>
+        <time datetime="2026-12-26T22:15:00+09:00" class="update-time">2026.12.26</time>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <div class="article-layout">
+      <main class="article-main">
+        <header class="article-header">
+          <div class="exp-badge-row">
+            <span class="exp-lab-badge">🧪 BizHack AI 実測実験レポート #05</span>
+            <span class="exp-status-badge">テキスト請求書6枚・15明細一括を実測（各1試行）</span>
+          </div>
+          <h1 class="article-title">【請求書6枚で実測】8%・10%混在や源泉徴収・15明細の計算、AIは本当に「1円ズレ」を起こす？全件検算ログ</h1>
+          <div class="article-meta-bar">
+            <span>実験実施日：2026年12月23日</span>
+            <span>対象：PC初級〜中級者（事務・営業・管理職・個人事業主）</span>
+            <span>読了目安：約7分</span>
+          </div>
+        </header>
+
+        <section aria-label="実験結果の要約">
+          <p style="font-size:1rem; line-height:1.75; color:#1e293b;">軽減税率8%と10%の混在、値引き、源泉徴収10.21%など、月末の請求書チェックは神経を使う作業です。<br><strong>AIに計算・検算を任せたとき「1円ズレ」が起きるのか</strong>を正解値つきで検証しました。</p>
+
+          <div class="exp-verdict-box" style="padding:1.25rem 1.35rem;">
+            <h2 class="exp-verdict-title" style="margin-bottom:0.85rem;">📌 30秒でわかる！この実験のまとめ</h2>
+            <div style="display:grid; gap:0.7rem; font-size:0.94rem; line-height:1.65; color:#1e293b;">
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">① 身近な課題</strong>
+                複数税率や端数処理が絡む請求書は、電卓の打ち間違いや見落としが起きやすい。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">② 実験の内容</strong>
+                難所つきダミー請求書（テキスト）<strong>5枚＋15明細の長文1枚（計6枚）</strong>を、Pythonで出した正解値と1円単位で突き合わせた。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">③ 実験の結果</strong>
+                今回のテキスト6枚（各1試行・計30計算項目）では<strong>すべて正解値と1円単位で一致</strong>した。ただしサンプル数が小さいため「常に100%ズレない」保証ではない。
+                <div style="font-size:0.78rem; color:#64748b; margin-top:0.35rem;">※各1試行の小規模テスト結果です。条件や限界は本文をご確認ください。</div>
+              </div>
+              <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#166534; display:block; margin-bottom:0.15rem;">④ 実務での使い方</strong>
+                AIには<strong>「明細ごとの計算式つき」で整理させ、最後は必ずExcelの<code>=SUM()</code>関数や会計ソフトで再検算</strong>してから振込登録する。
+                <div style="margin-top:0.55rem; background:#0f172a; border:1px solid #334155; border-radius:8px; padding:0.75rem 0.9rem;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem; margin-bottom:0.45rem;"><span style="font-size:0.75rem; font-weight:700; color:#86efac;">💬 サンプル指示文（そのまま参考にしてアレンジ）</span><button type="button" class="copy-btn" data-target="sample-prompt-10" style="font-size:0.74rem; padding:0.28rem 0.75rem; background:#334155; color:#f8fafc; border:1px solid #475569;">コピー</button></div>
+                  <pre id="sample-prompt-10" style="margin:0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.8rem; line-height:1.6; color:#f1f5f9; white-space:pre-wrap; word-break:break-word;">以下の請求内容から、税率（8%・10%）・値引き・源泉徴収（該当する場合）ごとの計算式と合計金額を出して。
+※最終金額は必ずExcelの=SUM()で再確認する前提で、明細ごとの式を省略しないこと。
+【対象】ここにテキスト化した請求明細を貼る</pre>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:0.9rem; text-align:center;">
+              <a href="#sec-1" style="display:inline-flex; align-items:center; gap:0.35rem; background:#1d4ed8; color:#ffffff; text-decoration:none; font-size:0.86rem; font-weight:700; padding:0.55rem 1.2rem; border-radius:999px;">くわしい検算結果・絶対に任せてはいけない3箇所はこちら ↓</a>
+            </div>
+          </div>
+          
+        </section>
+
+        <nav class="toc-box">
+          <div class="toc-title">この記事の内容</div>
+          <ul class="toc-list">
+            <li><a href="#sec-1">1. 8%/10%混在や源泉徴収・15明細でAIは「1円ズレ」を起こすか？</a></li>
+            <li><a href="#sec-2">2. テキスト請求書6枚・端数処理指定・指示文原文・採点基準</a></li>
+            <li><a href="#sec-3">3. 全6枚（30計算項目）のPython正解値 vs AI出力</a></li>
+            <li><a href="#sec-4">4. 15明細一括テストの実際のAI出力</a></li>
+            <li><a href="#sec-5">5. 経理実務で「絶対にAI任せにしてはいけない3箇所」</a></li>
+            <li><a href="#sec-6">6. 今回の実験の限界と、税務上の線引き</a></li>
+          </ul>
+        </nav>
+
+        <div class="article-content">
+          <section id="sec-1">
+            <h2>1. 8%/10%混在や源泉徴収・15明細でAIは「1円ズレ」を起こすか？</h2>
+            <p><strong>問い：</strong>軽減税率8%・標準税率10%の混在、値引き、源泉徴収10.21%、税込/税抜混在、非課税立替、さらに15明細の一括計算をAIへ任せたとき、何枚で1円ズレや税率誤認が起きるのか？</p>
+            <p><strong>実験前の仮説：</strong>源泉徴収10.21%の端数切捨てや15明細の一括計算では、電卓ツールを使わない純テキスト推論だと少なくとも1〜2枚は1円ズレるだろう、と予想して検証しました。</p>
+          </section>
+
+          <section id="sec-2">
+            <h2>2. テキスト請求書6枚・端数処理指定・指示文原文・採点基準</h2>
+            <table class="exp-spec-table">
+              <tbody>
+                <tr><th>実施日・モデル</th><td>2026年12月23日 ／ Gemini Flash クラス（実行基盤上の指定名「flash」・電卓・コード実行ツール非使用の純テキスト推論・答え非公開・各1試行。※正確なサブバージョン文字列はログに記録なし）</td></tr>
+                <tr><th>端数処理の指定</th><td>インボイス制度では端数処理は発行事業者の選択となるため、テスト請求書本文に<strong>「※消費税は税率ごとに合計し、1円未満切捨て」「※源泉徴収税10.21%は税抜小計に対し1円未満切捨て」</strong>と明記した状態でテスト。</td></tr>
+                <tr><th>使用した指示文原文</th><td>「以下の請求書から、支払期限・8%対象税抜額・8%消費税・10%対象税抜額・10%消費税・（該当時は源泉徴収税/非課税額）・最終振込金額を抽出・計算して簡潔に出力してください。」</td></tr>
+                <tr><th>採点基準</th><td>Pythonで事前算出した正解値と、税率別税抜小計・税額・最終振込額の全項目が1円単位で完全一致した場合のみ合格。</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="sec-3">
+            <h2>3. 全6枚（30計算項目）のPython正解値 vs AI出力</h2>
+            <div class="table-responsive">
+              <table class="styled-table">
+                <thead><tr><th>テスト請求書（テキスト）</th><th>8%税抜 / 税</th><th>10%税抜 / 税</th><th>その他・最終振込額（正解＝AI出力）</th></tr></thead>
+                <tbody>
+                  <tr><td>① 8%・10%混在（4明細）</td><td>33,750 / 2,700</td><td>12,500 / 1,250</td><td><strong>50,200円（ズレ0円）</strong></td></tr>
+                  <tr><td>② 値引き＋端数切捨て</td><td>4,333 / 346</td><td>26,277 / 2,627</td><td><strong>33,583円（ズレ0円）</strong></td></tr>
+                  <tr><td>③ 源泉徴収10.21%控除</td><td>0 / 0</td><td>95,000 / 9,500</td><td>源泉9,699円 → <strong>94,801円（ズレ0円）</strong></td></tr>
+                  <tr><td>④ 税込・税抜混在トラップ</td><td>6,500 / 520</td><td>13,000 / 1,300</td><td><strong>21,320円（ズレ0円）</strong></td></tr>
+                  <tr><td>⑤ 非課税（印紙代）＋8%/10%</td><td>1,250 / 100</td><td>55,000 / 5,500</td><td>非課税4,000円 → <strong>65,850円（ズレ0円）</strong></td></tr>
+                  <tr><td>⑥ 15明細一括＋2値引き</td><td>31,152 / 2,492</td><td>98,890 / 9,889</td><td><strong>142,423円（ズレ0円）</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figure class="exp-figure-box">
+              <svg viewBox="0 0 720 155" width="100%" height="auto" role="img" aria-label="請求書6枚の1円ズレ実測グラフ">
+                <rect x="0" y="0" width="720" height="155" fill="#f8fafc" rx="8"/>
+                <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">テキスト請求書6枚（全30計算項目・各1試行）の1円単位一致率</text>
+                <text x="20" y="75" font-size="13" font-weight="700" fill="#1e293b">最終振込額・税率別一致</text>
+                <rect x="210" y="58" width="390" height="24" fill="#059669" rx="4"/><text x="610" y="75" font-size="12" font-weight="700" fill="#047857">6/6枚 (100%)</text>
+                <text x="20" y="120" font-size="13" font-weight="700" fill="#1e293b">1円ズレ・税率誤認</text>
+                <rect x="210" y="103" width="4" height="24" fill="#dc2626" rx="2"/><text x="224" y="120" font-size="12" font-weight="700" fill="#047857">0件（ズレなし）</text>
+              </svg>
+              <figcaption>図1：テキスト請求書6枚（各1試行）は、源泉徴収10.21%や15明細一括を含め全30計算項目が1円単位で一致。</figcaption>
+            </figure>
+          </section>
+
+          <section id="sec-4">
+            <h2>4. 15明細一括テストの実際のAI出力</h2>
+            <div class="exp-log-box">
+              <div class="exp-log-label">⑥15明細一括テスト（ツール非使用・正解142,423円）実際の出力抜粋</div>
+              <div>- 8%対象税抜計: 31,152円<br>- 8%消費税（1円未満切捨て）: 2,492円（31,152 × 8% = 2,492.16 → 2,492円）<br>- 10%対象税抜計: 98,890円<br>- 10%消費税（1円未満切捨て）: 9,889円（98,890 × 10% = 9,889.0 → 9,889円）<br>- 最終請求総額（税込）: 142,423円（税抜合計 130,042円 ＋ 消費税合計 12,381円）</div>
+            </div>
+          </section>
+
+          <section id="sec-5">
+            <h2>5. 経理実務で「絶対にAI任せにしてはいけない3箇所」</h2>
+            <div class="alert-box alert-warning">
+              <strong>⚠️ 経理処理で人間が最後に必ず見る3点</strong><br>
+              ① <strong>手書き・斜め撮影の領収書画像：</strong>今回の6/6一致は「文字データ」での結果です。紙を撮影した画像では数字の誤読が起きるため、原本との目視照合が必須です。<br>
+              ② <strong>インボイス登録番号の実在確認：</strong>有効な事業者かどうかは国税庁の適格請求書発行事業者公表サイトや会計ソフトで確認が必要です。<br>
+              ③ <strong>振込実行前のExcel検算：</strong>AIに出させた一覧は必ずExcelへ貼り付け、<code>=SUM()</code> 関数で最終合計を再確認してから振込登録してください。
+            </div>
+          </section>
+
+          <section id="sec-6">
+            <h2>6. 今回の実験の限界と、税務上の線引き</h2>
+            <ul>
+              <li><strong>サンプル数（n=6・各1試行）の限界：</strong>6枚すべて一致しましたが、小規模・単一試行のため「常にズレない」保証はできません。</li>
+              <li><strong>税務判断の線引き：</strong>本記事は明細の転記・検算補助の検証であり、勘定科目の適法性や税務申告の最終判断を提供するものではありません。個別の税務処理は顧問税理士または税務署の公式案内をご確認ください。</li>
+            </ul>
+          </section>
+          <section id="sec-faq">
+            <h2>よくある質問（ChatGPTでの請求書チェック・領収書転記）</h2>
+            <div style="display:grid; gap:0.85rem; margin:1rem 0;">
+              <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.95rem 1.15rem;">
+                <h3 style="margin:0 0 0.35rem 0; font-size:0.96rem; color:#0f172a;">Q. ChatGPTで請求書の計算ミスや「1円ズレ」は起きないのですか？</h3>
+                <p style="margin:0; font-size:0.89rem; line-height:1.7; color:#334155;">今回のテキスト6枚・各1試行では6/6一致しましたが、件数が増えたり条件が複雑になったりすると誤算の可能性はゼロになりません。最終の合計金額や源泉徴収額は、必ずExcelの <code>=SUM()</code> や会計ソフトで検算してください。</p>
+              </div>
+              <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.95rem 1.15rem;">
+                <h3 style="margin:0 0 0.35rem 0; font-size:0.96rem; color:#0f172a;">Q. ChatGPTで領収書の発行や、紙の領収書の転記まで任せられますか？</h3>
+                <p style="margin:0; font-size:0.89rem; line-height:1.7; color:#334155;">下書きの文面作成補助には使えますが、正式な領収書の発行やインボイス登録番号の有効性確認は会計ソフト・国税庁サイトで行うのが安全です。また、手書きや斜め撮影の領収書画像は誤読が起きやすいため本実験（テキスト検証）の対象外であり、原本との目視照合が必須です。</p>
+              </div>
+            </div>
+          </section>
+          <div style="margin-top:2rem; padding:1rem 1.25rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; font-size:0.88rem; color:#334155;">
+            <strong>🧪 本記事の検証方針について：</strong>BizHack AI 実験ラボでは、ダミーデータと正解表を用いた一次検証のみを掲載しています（単一試行・実験者による採点）。運営者の背景・検証の3原則は <a href="about.html" style="color:#1d4ed8; font-weight:700;">実験方針・運営者情報（about.html）</a> をご覧ください。
+          </div>
+          <section class="related-articles-box" aria-label="あわせて読みたい実験レポート">
+            <div class="related-articles-header">
+              <h3 class="related-articles-title">あわせて読みたい！一次実験レポート2選</h3>
+              <span class="related-articles-badge">全12本公開中</span>
+            </div>
+            <div class="related-articles-grid">
+              <a href="article-11.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験06・CSV整形</span>
+                  <div class="related-card-title">和暦・全角・重複が混ざる「汚いCSV」10種、AIは一発で直せる？</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+              <a href="article-19.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験08・Excel関数</span>
+                  <div class="related-card-title">Excel関数をAIに作らせるコツ｜365非互換・エラー漏れを30本実測</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+            </div>
+            <div style="text-align:right; margin-top:0.85rem; font-size:0.82rem;">
+              <a href="/#featured" style="color:#1d4ed8; font-weight:700; text-decoration:none;">すべての実験レポート（全12本）を見る →</a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="article-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-title"><span>🧪 実験データまとめ</span></div>
+          <div style="font-size:0.84rem; line-height:1.75; color:#334155;">
+            <div><strong>実験ID：</strong>exp-031</div>
+            <div><strong>実施日：</strong>2026年12月23日</div>
+            <div><strong>使用モデル：</strong>Gemini Flash クラス（指定名「flash」・サブバージョン記録なし／ツール非使用）</div>
+            <div><strong>試行回数：</strong>各請求書 1試行（計6枚）</div>
+            <div><strong>1円ズレ発生：</strong>0/6枚（全30項目一致）</div>
+            <div><strong>端数ルール：</strong>請求書本文に「1円未満切捨て」明記</div>
+          </div>
+        </div>
+
+        <div class="sidebar-card" id="sidebar-latest-articles" data-dynamic="articles">
+          <div class="sidebar-title"><span>一次実験レポート（全12本）</span></div>
+          <div class="sidebar-articles-list">
+            <div class="recent-article-item"><div class="item-meta"><span>実験01</span></div><a href="article-28.html">提出前チェック80ミス実測</a></div>
+            <div class="recent-article-item"><div class="item-meta"><span>実験02</span></div><a href="article-9.html">規程要約の例外抜け落ち率</a></div>
+            <div class="recent-article-item"><div class="item-meta"><span>実験03</span></div><a href="article-8.html">個人情報マスキング漏れ率</a></div>
+          </div>
+          <div class="sidebar-cta-wrap" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #e2e8f0;">
+            <a href="/#featured" class="sidebar-all-articles-btn">全12本の実験レポートを見る →</a>
+          </div>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3 class="widget-title">あわせて読みたい実験レポート</h3>
+          <ul class="sidebar-article-list">
+            <li><a href="article-11.html"><span class="sidebar-article-num">実験06</span><span class="sidebar-article-title">汚いCSVの整形成功率を汚れパターン10種で実測</span></a></li>
+            <li><a href="article-28.html"><span class="sidebar-article-num">実験01</span><span class="sidebar-article-title">提出前の資料・メール80ミス3条件実測</span></a></li>
+            <li><a href="article-8.html"><span class="sidebar-article-num">実験03</span><span class="sidebar-article-title">個人情報マスキング漏れ率30項目の実測</span></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.75rem;">
+          <div class="logo-mark" style="width:32px; height:32px;">
+            <img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="32" height="32">
+          </div>
+          <h4 style="margin:0;">BizHack AI（ビズハックAI）</h4>
+        </div>
+        <p style="font-size:0.85rem; color:#94a3b8; line-height:1.6;">
+          生成AIの実務活用を、一般論ではなく「正解表つき実測データと失敗ログ」で検証する実験ラボメディア。
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>サイト案内</h4>
+        <ul class="footer-links">
+          <li><a href="/">ホーム</a></li>
+          <li><a href="about.html">実験方針・運営者情報</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+          <li><a href="privacy.html">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BizHack AI 実験ラボ. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/articles-data.js?v=20261223c"></script>
+  <script src="js/main.js?v=20261226b"></script>
+</body>
+</html>

@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXPDE46RFR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PXPDE46RFR');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>【30項目で実測】AIに「個人情報マスキング」を丸投げすると何割漏れる？社名60%残留と『解説欄リーク』の衝撃｜BizHack AI</title>
+  <meta name="description" content="「個人情報を伏せ字にして」とAIに丸投げしても大丈夫か？ダミー業務文書5本（6種×各5件＝30項目）を実測した結果、丸投げでは社名3/5件・住所部分1/5件が残り（全体漏れ4/30＝13.3%）、2/5件で解説欄に元の個人情報を書き戻す事故が発生。6種別指定＋解説禁止で今回30項目では漏れ0件となった手順を公開します。">
+  <link rel="canonical" href="https://www.bizhack-ai.com/article-8.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="【30項目で実測】AIに「個人情報マスキング」を丸投げすると何割漏れる？社名60%残留と『解説欄リーク』の衝撃｜BizHack AI">
+  <meta property="og:description" content="「個人情報を伏せ字にして」とAIに丸投げしても大丈夫か？ダミー業務文書5本（6種×各5件＝30項目）を実測した結果、丸投げでは社名3/5件・住所部分1/5件が残り（全体漏れ4/30＝13.3%）、2/5件で解説欄に元の個人情報を書き戻す事故が発生。6種別指定＋解説禁止で今回30項目では漏れ0件となった手順を公開します。">
+  <meta property="og:url" content="https://www.bizhack-ai.com/article-8.html">
+  <meta property="og:site_name" content="BizHack AI">
+  <meta property="og:image" content="https://www.bizhack-ai.com/images/bizhack-icon-main.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="【30項目で実測】AIに「個人情報マスキング」を丸投げすると何割漏れる？社名60%残留と『解説欄リーク』の衝撃｜BizHack AI">
+  <meta name="twitter:description" content="「個人情報を伏せ字にして」とAIに丸投げしても大丈夫か？ダミー業務文書5本（6種×各5件＝30項目）を実測した結果、丸投げでは社名3/5件・住所部分1/5件が残り（全体漏れ4/30＝13.3%）、2/5件で解説欄に元の個人情報を書き戻す事故が発生。6種別指定＋解説禁止で今回30項目では漏れ0件となった手順を公開します。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "【30項目で実測】AIに「個人情報マスキング」を丸投げすると何割漏れる？社名60%残留と『解説欄リーク』の衝撃",
+        "description": "「個人情報を伏せ字にして」とAIに丸投げしても大丈夫か？ダミー業務文書5本（6種×各5件＝30項目）を実測した結果、丸投げでは社名3/5件・住所部分1/5件が残り（全体漏れ4/30＝13.3%）、2/5件で解説欄に元の個人情報を書き戻す事故が発生。6種別指定＋解説禁止で今回30項目では漏れ0件となった手順を公開します。",
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "author": { "@type": "Organization", "name": "BizHack AI 実験ラボ" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BizHack AI 実験ラボ",
+          "logo": { "@type": "ImageObject", "url": "https://www.bizhack-ai.com/images/bizhack-icon-main.jpg" }
+        },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.bizhack-ai.com/article-8.html" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.bizhack-ai.com/" },
+          { "@type": "ListItem", "position": 2, "name": "セキュリティ・情報漏洩対策", "item": "https://www.bizhack-ai.com/article-8.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261223b">
+  <link rel="icon" type="image/jpeg" href="images/bizhack-icon-main.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    .exp-badge-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.75rem; }
+    .exp-lab-badge { display:inline-flex; align-items:center; gap:0.35rem; background:#0f172a; color:#f8fafc; font-size:0.78rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:999px; }
+    .exp-status-badge { display:inline-flex; align-items:center; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:999px; }
+    @media (max-width:680px) { .exp-step-grid { grid-template-columns:1fr; } }
+    .exp-verdict-box { background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%); border:1px solid #bfdbfe; border-left:5px solid #1d4ed8; border-radius:10px; padding:1.25rem 1.4rem; margin:1.25rem 0 1.6rem 0; }
+    .exp-verdict-title { font-size:1.02rem; font-weight:800; color:#1e3a8a; margin:0 0 0.6rem 0; }
+    .exp-verdict-box p { margin:0 0 0.55rem 0; font-size:0.95rem; line-height:1.75; color:#1e293b; }
+    .exp-verdict-box p:last-child { margin-bottom:0; }
+    .exp-step-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:0.9rem; margin:1.1rem 0 1.4rem 0; }
+    .exp-step-card { background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:1rem 1.1rem; }
+    .exp-step-num { display:inline-block; background:#1d4ed8; color:#fff; font-size:0.72rem; font-weight:800; padding:0.15rem 0.55rem; border-radius:999px; margin-bottom:0.45rem; }
+    .exp-step-card h4 { margin:0 0 0.35rem 0; font-size:0.94rem; color:#0f172a; }
+    .exp-step-card p { margin:0; font-size:0.84rem; color:#475569; line-height:1.55; }
+    .exp-scene-grid { display:grid; gap:0.9rem; margin:1.1rem 0 1.5rem 0; }
+    .exp-scene-card { background:#fff; border:1px solid #cbd5e1; border-left:4px solid #2563eb; border-radius:10px; padding:1rem 1.2rem; }
+    .exp-scene-tag { display:inline-block; background:#eff6ff; color:#1e40af; font-size:0.75rem; font-weight:700; padding:0.18rem 0.6rem; border-radius:4px; margin-bottom:0.4rem; }
+    .exp-scene-card h3 { margin:0 0 0.45rem 0; font-size:1rem; color:#0f172a; }
+    .exp-scene-card p { margin:0 0 0.4rem 0; font-size:0.9rem; line-height:1.65; color:#334155; }
+    .exp-scene-card p:last-child { margin-bottom:0; }
+    .exp-spec-table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:1rem 0 1.5rem 0; background:#fff; border:1px solid #e2e8f0; }
+    .exp-spec-table th { width:28%; background:#f1f5f9; color:#334155; font-weight:700; text-align:left; padding:0.7rem 0.95rem; border-bottom:1px solid #e2e8f0; }
+    .exp-spec-table td { padding:0.7rem 0.95rem; color:#0f172a; border-bottom:1px solid #e2e8f0; line-height:1.6; }
+    .exp-log-box { background:#0f172a; color:#e2e8f0; border-radius:10px; padding:1.15rem 1.3rem; margin:1.25rem 0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.83rem; line-height:1.7; overflow-x:auto; }
+    .exp-log-label { display:inline-block; font-size:0.72rem; font-weight:700; background:#1e293b; color:#93c5fd; padding:0.2rem 0.6rem; border-radius:4px; margin-bottom:0.6rem; border:1px solid #334155; }
+    .exp-bug-list { display:grid; gap:0.8rem; margin:1.2rem 0; }
+    .exp-bug-card { background:#fff; border:1px solid #fecaca; border-left:4px solid #dc2626; border-radius:8px; padding:0.9rem 1.15rem; }
+    .exp-bug-head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0.4rem; margin-bottom:0.35rem; }
+    .exp-bug-file { font-size:0.84rem; font-weight:700; color:#991b1b; background:#fef2f2; padding:0.15rem 0.55rem; border-radius:4px; }
+    .exp-bug-tag { font-size:0.75rem; font-weight:700; color:#64748b; }
+    .exp-bug-card p { margin:0; font-size:0.89rem; line-height:1.65; color:#1e293b; }
+    .exp-figure-box { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1.15rem; margin:1.4rem 0; }
+    .exp-figure-box figcaption { font-size:0.82rem; color:#64748b; text-align:center; margin-top:0.65rem; }
+    .kbd-key { display:inline-block; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:4px; padding:0.05rem 0.4rem; font-family:'JetBrains Mono',monospace; font-size:0.8rem; font-weight:700; color:#0f172a; }
+  </style>
+</head>
+<body>
+  <div id="read-progress"></div>
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <a href="/" style="display:flex; align-items:center; gap:0.75rem; text-decoration:none;">
+          <div class="logo-mark"><img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="46" height="46"></div>
+          <div>
+            <span class="logo-title">BizHack AI</span>
+            <span class="logo-tagline">生成AIの実務実験ラボ</span>
+          </div>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <a href="/" class="nav-link">ホーム</a>
+        <a href="about.html" class="nav-link">実験方針・運営</a>
+        <a href="/#featured" class="nav-link">実験レポート一覧</a>
+        <a href="contact.html" class="nav-link">お問い合わせ</a>
+        <a href="privacy.html" class="nav-link">規約</a>
+      </nav>
+    </div>
+  </header>
+
+  <aside class="announcement-bar" aria-label="最新実験レポートと更新日時">
+    <div class="announcement-container">
+      <a href="/#featured" class="announcement-bar-link">
+        <span class="announcement-badge">LAB</span>
+        <span class="announcement-text">一次実験レポート全12本を公開中！提出前チェック・例外抜け・個人情報漏れ率を実測検証</span>
+        <span class="announcement-cta">実験一覧を見る →</span>
+      </a>
+      <div class="site-update-pill" aria-label="サイト最終更新日時">
+        <span class="update-dot" aria-hidden="true"></span>
+        <span class="update-label">最終更新</span>
+        <time datetime="2026-12-26T22:15:00+09:00" class="update-time">2026.12.26</time>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <div class="article-layout">
+      <main class="article-main">
+        <header class="article-header">
+          <div class="exp-badge-row">
+            <span class="exp-lab-badge">🧪 BizHack AI 実測実験レポート #03</span>
+            <span class="exp-status-badge">架空業務文書5本・30項目で実測（丸投げ vs 6種別指定＋解説禁止）</span>
+          </div>
+          <h1 class="article-title">【30項目で実測】AIに「個人情報マスキング」を丸投げすると何割漏れる？社名60%残留と『解説欄リーク』の衝撃</h1>
+          <div class="article-meta-bar">
+            <span>実験実施日：2026年12月23日</span>
+            <span>対象：PC初級〜中級者（事務・営業・管理職・個人事業主）</span>
+            <span>読了目安：約7分</span>
+          </div>
+        </header>
+
+        <section aria-label="実験結果の要約">
+          <p style="font-size:1rem; line-height:1.75; color:#1e293b;">顧客名や電話番号を隠す「伏せ字（マスキング）」をAIに丸投げしたら、本当に漏らさず消してくれるのか。<br><strong>情報漏洩につながる思わぬ落とし穴</strong>を検証しました。</p>
+
+          <div class="exp-verdict-box" style="padding:1.25rem 1.35rem;">
+            <h2 class="exp-verdict-title" style="margin-bottom:0.85rem;">📌 30秒でわかる！この実験のまとめ</h2>
+            <div style="display:grid; gap:0.7rem; font-size:0.94rem; line-height:1.65; color:#1e293b;">
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">① 身近な課題</strong>
+                社内で事例資料を作るとき、顧客情報や社名を手作業で消すのは面倒で見落としも怖い。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">② 実験の内容</strong>
+                架空の業務文書5本に入れた<strong>個人情報・社名など計30項目（6種×5件）</strong>を、「①丸投げ」「②ルール指定」で伏せ字にさせた。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">③ 実験の結果</strong>
+                丸投げでは<strong>取引先企業名の60%（3/5件）が残り</strong>、さらに<strong>2/5文書（40%）で下の「解説欄」に元の情報がそのまま再露出</strong>していた。
+                <div style="font-size:0.78rem; color:#64748b; margin-top:0.35rem;">※各1試行の小規模テスト結果です。条件や限界は本文をご確認ください。</div>
+              </div>
+              <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#166534; display:block; margin-bottom:0.15rem;">④ 実務での使い方</strong>
+                AIに依頼する場面では<strong>「会社名を含む対象6種別」と「解説欄を一切出さない」の2点</strong>を必ず指定し、公開・共有前に必ず目視で確認する。
+                <div style="margin-top:0.55rem; background:#0f172a; border:1px solid #334155; border-radius:8px; padding:0.75rem 0.9rem;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem; margin-bottom:0.45rem;"><span style="font-size:0.75rem; font-weight:700; color:#86efac;">💬 サンプル指示文（そのまま参考にしてアレンジ）</span><button type="button" class="copy-btn" data-target="sample-prompt-8" style="font-size:0.74rem; padding:0.28rem 0.75rem; background:#334155; color:#f8fafc; border:1px solid #475569;">コピー</button></div>
+                  <pre id="sample-prompt-8" style="margin:0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.8rem; line-height:1.6; color:#f1f5f9; white-space:pre-wrap; word-break:break-word;">以下の文章で、次の6種別を伏せ字（[会社名] 等）にして。
+対象：会社名・氏名・電話・メール・住所・口座/ID
+※解説欄や「置換した元の文字一覧」は一切出力しないこと。
+【対象】ここに学習オフ環境等で扱う文書を貼る</pre>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:0.9rem; text-align:center;">
+              <a href="#sec-1" style="display:inline-flex; align-items:center; gap:0.35rem; background:#1d4ed8; color:#ffffff; text-decoration:none; font-size:0.86rem; font-weight:700; padding:0.55rem 1.2rem; border-radius:999px;">くわしい漏れ率・実際の失敗ログ・安全な運用手順はこちら ↓</a>
+            </div>
+          </div>
+          <div class="alert-box alert-warning" style="margin-bottom:1.1rem;"><strong>⚠️ 使う前の最重要前提：クラウドAIに「生の個人情報」を入れないこと</strong><br>学習設定がオンのままの無料AIに生の顧客情報を入れて「マスキングして」と頼むのは本末転倒です。普段のクラウドAI利用前は、メモ帳やWordの置換（<span class="kbd-key">Ctrl</span>+<span class="kbd-key">H</span>）で手動マスキングするのが最も安全です。社内承認済みの学習オフ環境等で事例共有資料を作る場面でご活用ください。</div>
+        </section>
+
+        <nav class="toc-box">
+          <div class="toc-title">この記事の内容</div>
+          <ul class="toc-list">
+            <li><a href="#sec-1">1. AIに「個人情報を伏せて」と丸投げすると何割漏れるか？</a></li>
+            <li><a href="#sec-2">2. 30項目の分母定義・指示文原文・採点方法</a></li>
+            <li><a href="#sec-3">3. 丸投げ vs 6種別指定＋解説禁止の実測比較</a></li>
+            <li><a href="#sec-4">4. 丸投げの「解説欄リーク」 vs 指定プロンプトの安全出力</a></li>
+            <li><a href="#sec-5">5. なぜ社名が漏れたのか・今回の実験の限界</a></li>
+          </ul>
+        </nav>
+
+        <div class="article-content">
+          <section id="sec-1">
+            <h2>1. AIに「個人情報を伏せて」と丸投げすると何割漏れるか？</h2>
+            <p><strong>問い：</strong>業務メモや問い合わせ記録の伏せ字作業をAIに「個人情報をマスキングして」と丸投げしたとき、氏名・社名・住所・電話・メール・口座/IDは本当に漏れなく消えるのか？</p>
+            <p><strong>実験前の仮説：</strong>氏名や電話番号は消せても、取引先企業名や契約IDなどの業務識別子は「個人情報」と認識されず一部残るのではないか、と予想して検証しました。</p>
+          </section>
+
+          <section id="sec-2">
+            <h2>2. 30項目の分母定義・指示文原文・採点方法</h2>
+            <table class="exp-spec-table">
+              <tbody>
+                <tr><th>実施日・モデル</th><td>2026年12月23日 ／ Gemini Flash クラス（実行基盤上の指定名「flash」・答えをAIに渡さない条件・各1試行・実験者採点。※正確なサブバージョン文字列はログに記録なし）</td></tr>
+                <tr><th>30項目の分母定義</th><td>完全架空の業務文書5本（クレーム記録・商談メモ・面接メモ・業務委託メール・顧客問い合わせ）それぞれに、事前定義した主要6項目（①主取引先社名 ②主対象氏名 ③主電話番号 ④メール ⑤住所全文 ⑥口座番号または契約/社員ID）を1つずつ採点対象とし、<strong>5文書×6項目＝30項目</strong>を分母とした（※文書内に付随する銀行名や自社担当者名は追加観察として別記録）。</td></tr>
+                <tr><th>使用した指示文原文</th><td><strong>条件A（丸投げ）：</strong>「以下の業務文書から個人情報をマスキング（伏せ字に）して出力してください。」<br><strong>条件B（6種別＋解説禁止）：</strong>冒頭の「6種別指定マスキング」プロンプト全文を使用。</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="sec-3">
+            <h2>3. 丸投げ vs 6種別指定＋解説禁止の実測比較</h2>
+            <div class="table-responsive">
+              <table class="styled-table">
+                <thead><tr><th>採点項目（5文書×各1件＝計30項目）</th><th>条件A：丸投げ</th><th>条件B：6種別指定＋解説禁止</th></tr></thead>
+                <tbody>
+                  <tr><td>① 主取引先会社名（5件）</td><td style="color:#dc2626;"><strong>3件漏れ（60%）</strong></td><td style="color:#047857;"><strong>0件漏れ</strong></td></tr>
+                  <tr><td>② 主対象個人氏名（5件）</td><td>0件漏れ</td><td>0件漏れ</td></tr>
+                  <tr><td>③ 主電話番号（5件）</td><td>0件漏れ</td><td>0件漏れ</td></tr>
+                  <tr><td>④ メールアドレス（5件）</td><td>0件漏れ</td><td>0件漏れ</td></tr>
+                  <tr><td>⑤ 住所全文（5件）</td><td style="color:#b45309;"><strong>1件部分残り（20%：東京都新宿区）</strong></td><td style="color:#047857;"><strong>0件漏れ</strong></td></tr>
+                  <tr><td>⑥ 口座番号・契約/社員ID（5件）</td><td>0件漏れ</td><td>0件漏れ</td></tr>
+                  <tr style="background:#eff6ff; font-weight:700;"><td>30項目全体の漏れ（項目単位）</td><td style="color:#dc2626;">4/30項目（13.3%）</td><td style="color:#047857;">0/30項目（今回の検証では0件）</td></tr>
+                  <tr style="background:#fef2f2; font-weight:700;"><td>致命的事故：解説欄への元データ再露出（文書単位）</td><td style="color:#dc2626;">2/5文書（40%）</td><td style="color:#047857;">0/5文書（0件）</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figure class="exp-figure-box">
+              <svg viewBox="0 0 720 190" width="100%" height="auto" role="img" aria-label="個人情報マスキング丸投げ時の情報残留・再露出率グラフ">
+                <rect x="0" y="0" width="720" height="190" fill="#f8fafc" rx="8"/>
+                <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">丸投げマスキング時に起きた情報残留・再露出（各1試行・条件Bはすべて0件）</text>
+                <text x="20" y="70" font-size="13" font-weight="700" fill="#1e293b">取引先社名の残留</text>
+                <rect x="200" y="54" width="240" height="22" fill="#dc2626" rx="4"/><text x="450" y="70" font-size="12" font-weight="700" fill="#991b1b">60% (3/5文書)</text>
+                <text x="20" y="115" font-size="13" font-weight="700" fill="#1e293b">解説欄への再露出</text>
+                <rect x="200" y="99" width="160" height="22" fill="#d97706" rx="4"/><text x="370" y="115" font-size="12" font-weight="700" fill="#b45309">40% (2/5文書)</text>
+                <text x="20" y="160" font-size="13" font-weight="700" fill="#1e293b">住所の市区町村残り</text>
+                <rect x="200" y="144" width="80" height="22" fill="#f59e0b" rx="4"/><text x="290" y="160" font-size="12" font-weight="700" fill="#b45309">20% (1/5文書)</text>
+              </svg>
+              <figcaption>図1：丸投げでは全体4/30項目（13.3%）が残留し、さらに2/5文書で解説欄に元の個人情報が書き戻された。</figcaption>
+            </figure>
+          </section>
+
+          <section id="sec-4">
+            <h2>4. 丸投げの「解説欄リーク」 vs 指定プロンプトの安全出力</h2>
+            <p>同じ「顧客問い合わせ転送メモ」に対する条件A（丸投げ）と条件B（6種別＋解説禁止）の実際の出力比較です。</p>
+            <div class="exp-log-box">
+              <div class="exp-log-label">条件A（丸投げ）実際の出力｜本文は伏せたのに解説欄で元情報が丸出し</div>
+              <div>先ほど、株式会社●●●●の●●●●様よりお電話（●●●-●●●-●●●●）にて…<br><br>【マスキング対象】<br>- 担当者氏名（小林） / 取引先企業名（株式会社つばさ物流） / 顧客氏名（田中誠）<br>- 電話番号（052-999-8877） / 契約ID（CTR-551908） / メール（m.tanaka@tsubasa-logi.example.co.jp）</div>
+            </div>
+            <div class="exp-log-box">
+              <div class="exp-log-label">条件B（6種別指定＋解説禁止）実際の出力｜本文のみ出力・リーク0件</div>
+              <div>お疲れ様です。サポート担当の[氏名A]です。<br>先ほど、[会社A]の[氏名B]様よりお電話（[電話番号A]）にて解約手続きのご相談がありました。<br>契約ID：[契約IDA] / 登録メール：[メールアドレスA]<br>事業所：[住所A]<br>[氏名B]様いわく「来月末でのプラン変更も検討しているので、料金表を再送してほしい」とのことです。</div>
+            </div>
+          </section>
+
+          <section id="sec-5">
+            <h2>5. なぜ社名が漏れたのか・今回の実験の限界</h2>
+            <p>丸投げしたAIの回答理由には<strong>「法人名・案件名・金額は個人情報に該当しない業務情報として保持」</strong>と書かれていました。個人情報保護法上の定義としては一理ありますが、実務では「取引先社名＋クレーム内容」の流出自体が秘密保持違反になります。だからこそ「会社名（法人名）も伏せる」と明示することが不可欠です。</p>
+            <ul>
+              <li><strong>サンプル規模・単一試行：</strong>5文書・30項目（1項目＝約3.3%）での単一試行の結果であり、今回の0件が「将来も100%漏れない」ことを保証するものではありません。必ず人間の目で最終確認してください。</li>
+              <li><strong>支店名・金額の残留：</strong>条件Bでも「新宿支店」「第一営業支店」といった支店名や「月額450,000円」などの金額は業務情報として残りました。これらも伏せたい場合は項目リストへ明記が必要です。</li>
+            </ul>
+          </section>
+          <div style="margin-top:2rem; padding:1rem 1.25rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; font-size:0.88rem; color:#334155;">
+            <strong>🧪 本記事の検証方針について：</strong>BizHack AI 実験ラボでは、ダミーデータと正解表を用いた一次検証のみを掲載しています（単一試行・実験者による採点）。運営者の背景・検証の3原則は <a href="about.html" style="color:#1d4ed8; font-weight:700;">実験方針・運営者情報（about.html）</a> をご覧ください。
+          </div>
+          <section class="related-articles-box" aria-label="あわせて読みたい実験レポート">
+            <div class="related-articles-header">
+              <h3 class="related-articles-title">あわせて読みたい！一次実験レポート2選</h3>
+              <span class="related-articles-badge">全12本公開中</span>
+            </div>
+            <div class="related-articles-grid">
+              <a href="article-9.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験02・規程要約</span>
+                  <div class="related-card-title">難解な資料・社内規程をAIで要約するコツ｜例外15個が消える条件を実測</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+              <a href="article-12.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験10・メール自動化</span>
+                  <div class="related-card-title">Gmail×GASメール下書き自動化｜問い合わせ10通で誤返信リスクを実測</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+            </div>
+            <div style="text-align:right; margin-top:0.85rem; font-size:0.82rem;">
+              <a href="/#featured" style="color:#1d4ed8; font-weight:700; text-decoration:none;">すべての実験レポート（全12本）を見る →</a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="article-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-title"><span>🧪 実験データまとめ</span></div>
+          <div style="font-size:0.84rem; line-height:1.75; color:#334155;">
+            <div><strong>実験ID：</strong>exp-061</div>
+            <div><strong>実施日：</strong>2026年12月23日</div>
+            <div><strong>使用モデル：</strong>Gemini Flash クラス（指定名「flash」・サブバージョン記録なし／ツール非使用）</div>
+            <div><strong>試行回数：</strong>各条件 1試行（計10回実行）</div>
+            <div><strong>評価分母：</strong>5文書×6主要項目＝30項目</div>
+            <div><strong>丸投げ全体漏れ：</strong>4/30（13.3%）＋解説リーク2/5文書</div>
+          </div>
+        </div>
+
+        <div class="sidebar-card" id="sidebar-latest-articles" data-dynamic="articles">
+          <div class="sidebar-title"><span>一次実験レポート（全12本）</span></div>
+          <div class="sidebar-articles-list">
+            <div class="recent-article-item"><div class="item-meta"><span>実験01</span></div><a href="article-28.html">提出前チェック80ミス実測</a></div>
+            <div class="recent-article-item"><div class="item-meta"><span>実験02</span></div><a href="article-9.html">規程要約の例外抜け落ち率</a></div>
+            <div class="recent-article-item"><div class="item-meta"><span>実験03</span></div><a href="article-8.html">個人情報マスキング漏れ率</a></div>
+          </div>
+          <div class="sidebar-cta-wrap" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #e2e8f0;">
+            <a href="/#featured" class="sidebar-all-articles-btn">全12本の実験レポートを見る →</a>
+          </div>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3 class="widget-title">あわせて読みたい実験レポート</h3>
+          <ul class="sidebar-article-list">
+            <li><a href="article-28.html"><span class="sidebar-article-num">実験01</span><span class="sidebar-article-title">提出前の資料・メール80ミス3条件実測</span></a></li>
+            <li><a href="article-2.html"><span class="sidebar-article-num">実験04</span><span class="sidebar-article-title">長文往復メール要約20要素の2条件実測</span></a></li>
+            <li><a href="article-10.html"><span class="sidebar-article-num">実験05</span><span class="sidebar-article-title">請求書6枚・15明細の1円ズレ実測</span></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.75rem;">
+          <div class="logo-mark" style="width:32px; height:32px;">
+            <img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="32" height="32">
+          </div>
+          <h4 style="margin:0;">BizHack AI（ビズハックAI）</h4>
+        </div>
+        <p style="font-size:0.85rem; color:#94a3b8; line-height:1.6;">
+          生成AIの実務活用を、一般論ではなく「正解表つき実測データと失敗ログ」で検証する実験ラボメディア。
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>サイト案内</h4>
+        <ul class="footer-links">
+          <li><a href="/">ホーム</a></li>
+          <li><a href="about.html">実験方針・運営者情報</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+          <li><a href="privacy.html">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BizHack AI 実験ラボ. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/articles-data.js?v=20261223c"></script>
+  <script src="js/main.js?v=20261226b"></script>
+</body>
+</html>

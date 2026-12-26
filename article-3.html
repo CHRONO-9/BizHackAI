@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXPDE46RFR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PXPDE46RFR');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>AI議事録・会議要約の実験検証｜雑談混じり文字起こし12要素を2枠抽出で実測｜BizHack AI</title>
+  <meta name="description" content="会議の文字起こしから「決定事項・担当・期限」を漏れなく整理できるかを検証した一次実測レポート。雑談・言い直し入りの模擬会議3本（計12要素）で3行要約と2枠表形式を比較した生ログ（雑談混入1/3→0/3・変更経緯保持0/3→3/3）を公開します。">
+  <link rel="canonical" href="https://www.bizhack-ai.com/article-3.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI議事録・会議要約の実験検証｜雑談混じり文字起こし12要素を2枠抽出で実測｜BizHack AI">
+  <meta property="og:description" content="会議の文字起こしから「決定事項・担当・期限」を漏れなく整理できるかを検証した一次実測レポート。雑談・言い直し入りの模擬会議3本（計12要素）を実測比較した生ログを公開します。">
+  <meta property="og:url" content="https://www.bizhack-ai.com/article-3.html">
+  <meta property="og:site_name" content="BizHack AI">
+  <meta property="og:image" content="https://www.bizhack-ai.com/images/bizhack-icon-main.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI議事録・会議要約の実験検証｜雑談混じり文字起こし12要素を2枠抽出で実測｜BizHack AI">
+  <meta name="twitter:description" content="会議の文字起こしから「決定事項・担当・期限」を漏れなく整理できるかを検証した一次実測レポート。雑談・言い直し入りの模擬会議3本（計12要素）を実測比較した生ログを公開します。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "AI議事録・会議要約の実験検証｜雑談混じり文字起こし12要素を2枠抽出で実測",
+        "description": "会議の文字起こしから「決定事項・担当・期限」を漏れなく整理できるかを検証した一次実測レポート。雑談・言い直し入りの模擬会議3本（計12要素）で3行要約と2枠表形式を比較した生ログを公開します。",
+        "datePublished": "2026-10-14",
+        "dateModified": "2026-12-26",
+        "author": { "@type": "Organization", "name": "BizHack AI 実験ラボ" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BizHack AI 実験ラボ",
+          "logo": { "@type": "ImageObject", "url": "https://www.bizhack-ai.com/images/bizhack-icon-main.jpg" }
+        },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.bizhack-ai.com/article-3.html" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.bizhack-ai.com/" },
+          { "@type": "ListItem", "position": 2, "name": "AI議事録・会議要約", "item": "https://www.bizhack-ai.com/article-3.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261223b">
+  <link rel="icon" type="image/jpeg" href="images/bizhack-icon-main.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    .exp-badge-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.75rem; }
+    .exp-lab-badge { display:inline-flex; align-items:center; gap:0.35rem; background:#0f172a; color:#f8fafc; font-size:0.78rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:999px; }
+    .exp-status-badge { display:inline-flex; align-items:center; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:999px; }
+    .exp-hybrid-badge { display:inline-flex; align-items:center; background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:999px; }
+    .exp-verdict-box { background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%); border:1px solid #bfdbfe; border-left:5px solid #1d4ed8; border-radius:10px; padding:1.25rem 1.4rem; margin:1.25rem 0 1.6rem 0; }
+    .exp-verdict-title { font-size:1.02rem; font-weight:800; color:#1e3a8a; margin:0 0 0.6rem 0; }
+    .exp-verdict-box p { margin:0 0 0.55rem 0; font-size:0.95rem; line-height:1.75; color:#1e293b; }
+    .exp-verdict-box p:last-child { margin-bottom:0; }
+    .exp-step-grid { display:grid; grid-template-columns:repeat(3, 1fr); gap:0.9rem; margin:1.1rem 0 1.4rem 0; }
+    @media (max-width:680px) { .exp-step-grid { grid-template-columns:1fr; } }
+    .exp-step-card { background:#fff; border:1px solid #cbd5e1; border-radius:10px; padding:1rem 1.1rem; }
+    .exp-step-num { display:inline-block; background:#1d4ed8; color:#fff; font-size:0.72rem; font-weight:800; padding:0.15rem 0.55rem; border-radius:999px; margin-bottom:0.45rem; }
+    .exp-step-card h3 { margin:0 0 0.35rem 0; font-size:0.95rem; color:#0f172a; }
+    .exp-step-card p { margin:0; font-size:0.85rem; color:#475569; line-height:1.6; }
+    .exp-spec-table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:1rem 0 1.5rem 0; background:#fff; border:1px solid #e2e8f0; }
+    .exp-spec-table th { width:28%; background:#f1f5f9; color:#334155; font-weight:700; text-align:left; padding:0.7rem 0.95rem; border-bottom:1px solid #e2e8f0; }
+    .exp-spec-table td { padding:0.7rem 0.95rem; color:#0f172a; border-bottom:1px solid #e2e8f0; line-height:1.6; }
+    .exp-log-box { background:#0f172a; color:#e2e8f0; border-radius:10px; padding:1.15rem 1.3rem; margin:1.25rem 0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.83rem; line-height:1.7; overflow-x:auto; }
+    .exp-log-label { display:inline-block; font-size:0.72rem; font-weight:700; background:#1e293b; color:#93c5fd; padding:0.2rem 0.6rem; border-radius:4px; margin-bottom:0.6rem; border:1px solid #334155; }
+    .exp-log-label-ok { color:#6ee7b7; }
+    .exp-figure-box { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1.15rem; margin:1.4rem 0; }
+    .exp-figure-box figcaption { font-size:0.82rem; color:#64748b; text-align:center; margin-top:0.65rem; }
+  </style>
+</head>
+<body>
+  <div id="read-progress"></div>
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <a href="/" style="display:flex; align-items:center; gap:0.75rem; text-decoration:none;">
+          <div class="logo-mark"><img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="46" height="46"></div>
+          <div>
+            <span class="logo-title">BizHack AI</span>
+            <span class="logo-tagline">生成AIの実務実験ラボ</span>
+          </div>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <a href="/" class="nav-link">ホーム</a>
+        <a href="about.html" class="nav-link">実験方針・運営</a>
+        <a href="/#featured" class="nav-link">実験レポート一覧</a>
+        <a href="contact.html" class="nav-link">お問い合わせ</a>
+        <a href="privacy.html" class="nav-link">規約</a>
+      </nav>
+    </div>
+  </header>
+
+  <aside class="announcement-bar" aria-label="最新実験レポートと更新日時">
+    <div class="announcement-container">
+      <a href="/#featured" class="announcement-bar-link">
+        <span class="announcement-badge">LAB</span>
+        <span class="announcement-text">実験07「AI議事録・2枠抽出」を追加！実践手順×一次実測データで全7本公開中</span>
+        <span class="announcement-cta">実験一覧を見る →</span>
+      </a>
+      <div class="site-update-pill" aria-label="サイト最終更新日時">
+        <span class="update-dot" aria-hidden="true"></span>
+        <span class="update-label">最終更新</span>
+        <time datetime="2026-12-26T22:15:00+09:00" class="update-time">2026.12.26</time>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <div class="article-layout">
+      <main class="article-main">
+        <header class="article-header">
+          <div class="exp-badge-row">
+            <span class="exp-lab-badge">🧪 BizHack AI 実測実験レポート #07</span>
+            <span class="exp-hybrid-badge">実践ガイド × 実測検証</span>
+            <span class="exp-status-badge">模擬会議3本・12要素で2条件を実測（各1試行）</span>
+          </div>
+          <h1 class="article-title">AI議事録・会議要約プロンプト｜雑談混じり文字起こし12要素を実測した2枠抽出術</h1>
+          <div class="article-meta-bar">
+            <span>実験実施・改訂日：2026年12月23日</span>
+            <span>対象：会議後の議事録・ToDo整理を担当するビジネスパーソン</span>
+            <span>読了目安：約6分</span>
+          </div>
+        </header>
+
+        <section aria-label="実験結果の要約">
+          <p style="font-size:1rem; line-height:1.75; color:#1e293b;">会議の文字起こしをそのままAIにまとめてもらうと、雑談が混ざったり変更の経緯が消えたりして手直しが残りがち。<br><strong>共有できる議事録に近づけるための出力形式</strong>を比較検証しました。</p>
+
+          <div class="exp-verdict-box" style="padding:1.25rem 1.35rem;">
+            <h2 class="exp-verdict-title" style="margin-bottom:0.85rem;">📌 30秒でわかる！この実験のまとめ</h2>
+            <div style="display:grid; gap:0.7rem; font-size:0.94rem; line-height:1.65; color:#1e293b;">
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">① 身近な課題</strong>
+                会議後の議事録づくりでは、脱線した話や「やっぱり1,000部→2,000部」といった言い直しの整理に時間がかかる。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">② 実験の内容</strong>
+                雑談・言い直しを入れた模擬会議<strong>3本（決定事項6件＋ToDo6件＝計12要素）</strong>を、「①3行要約」「②2枠の表形式」の2条件で比べた。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">③ 実験の結果</strong>
+                抽出率はどちらも12/12（100%）だったが、3行要約では<strong>雑談が1/3本で混入し、変更経緯は3/3本で省略</strong>された。<strong>2枠の表形式では雑談混入0/3本・変更経緯保持3/3本</strong>だった。
+                <div style="font-size:0.78rem; color:#64748b; margin-top:0.35rem;">※各1試行の小規模テスト結果です。条件や限界は本文をご確認ください。</div>
+              </div>
+              <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#166534; display:block; margin-bottom:0.15rem;">④ 実務での使い方</strong>
+                議事録は<strong>「①決定事項（旧案→新案も書く）」と「②ToDo表（担当・期限）」の2枠に分けて出力</strong>させ、最後に人と期限を目視確認して共有する。
+                <div style="margin-top:0.55rem; background:#0f172a; border:1px solid #334155; border-radius:8px; padding:0.75rem 0.9rem;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem; margin-bottom:0.45rem;"><span style="font-size:0.75rem; font-weight:700; color:#86efac;">💬 サンプル指示文（そのまま参考にしてアレンジ）</span><button type="button" class="copy-btn" data-target="sample-prompt-3" style="font-size:0.74rem; padding:0.28rem 0.75rem; background:#334155; color:#f8fafc; border:1px solid #475569;">コピー</button></div>
+                  <pre id="sample-prompt-3" style="margin:0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.8rem; line-height:1.6; color:#f1f5f9; white-space:pre-wrap; word-break:break-word;">以下の文字起こしから雑談を除き、次の2枠だけで整理して。変更があった点は「旧→新」を残すこと。
+1. 【決定事項】
+2. 【ToDo表】｜担当者｜やること｜期限｜
+【対象】ここに文字起こしを貼る</pre>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:0.9rem; text-align:center;">
+              <a href="#sec-1" style="display:inline-flex; align-items:center; gap:0.35rem; background:#1d4ed8; color:#ffffff; text-decoration:none; font-size:0.86rem; font-weight:700; padding:0.55rem 1.2rem; border-radius:999px;">くわしい3ステップ・比較表・実際の出力ログはこちら ↓</a>
+            </div>
+          </div>
+          
+        </section>
+
+        <nav class="toc-box">
+          <div class="toc-title">この記事の内容</div>
+          <ul class="toc-list">
+            <li><a href="#sec-1">1. 【実践ガイド】AI議事録を安全に作る3ステップ</a></li>
+            <li><a href="#sec-2">2. 会議のタイプ別：うまく使うための補足指示</a></li>
+            <li><a href="#sec-3">3. 検証の問いと仮説：雑談・言い直しは抜けるか？</a></li>
+            <li><a href="#sec-4">4. 実験条件・使用した指示文原文・採点基準</a></li>
+            <li><a href="#sec-5">5. 3行要約 vs 2枠表形式の実測比較（全12要素）</a></li>
+            <li><a href="#sec-6">6. 実際のAI出力比較（生ログ：mtg-02）</a></li>
+            <li><a href="#sec-7">7. 今回の実験の限界（フェアな開示）</a></li>
+          </ul>
+        </nav>
+
+        <div class="article-content">
+          <section id="sec-1">
+            <h2>1. 【実践ガイド】AI議事録を安全に作る3ステップ</h2>
+            <p>実務でAI議事録を使うときは、「ただ貼るだけ」にせず、以下の3ステップを踏むと手直しと情報漏洩リスクの両方を減らせます。</p>
+            <div class="exp-step-grid">
+              <div class="exp-step-card">
+                <span class="exp-step-num">STEP 1</span>
+                <h3>伏せ字にして学習オフ環境へ</h3>
+                <p>社名・顧客名・個人名・機密金額は「A社」「田中氏」等に置き換え、法人契約や学習オフ設定の環境へ貼り付けます。</p>
+              </div>
+              <div class="exp-step-card">
+                <span class="exp-step-num">STEP 2</span>
+                <h3>2枠＋表形式プロンプトで抽出</h3>
+                <p>冒頭のプロンプトを使い、「決定事項（旧→新）」と「ToDo表（担当・タスク・期限）」を分けて出力させます。</p>
+              </div>
+              <div class="exp-step-card">
+                <span class="exp-step-num">STEP 3</span>
+                <h3>配布前に3点だけ1分確認</h3>
+                <p>参加者に送る前に「①担当者の取り違え ②祝日前後の期限 ③変更前の数値残り」の3点だけ目視で確認します。</p>
+              </div>
+            </div>
+            <p>なお、社外秘データを含む文字起こしの伏せ字処理自体をAIに任せる場合は、<a href="article-8.html">実験03：個人情報マスキング漏れ率30項目の実測</a>で確認したとおり「解説欄リーク」に注意してください。</p>
+          </section>
+
+          <section id="sec-2">
+            <h2>2. 会議のタイプ別：うまく使うための補足指示</h2>
+            <p>基本は2枠抽出プロンプトで足りますが、長時間の会議や確認事項が多い会議では、末尾に1行だけ条件を足すと整理しやすくなります。</p>
+            <div class="table-responsive">
+              <table class="styled-table">
+                <thead>
+                  <tr><th>会議のタイプ</th><th>プロンプトに足す1行</th><th>期待できる効果</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>定例会議・進捗確認</td><td>「担当者・期限が未定のタスクは『要確認』と明記してください。」</td><td>口頭の宿題が抜け落ちにくくなる</td></tr>
+                  <tr><td>商談・仕様調整</td><td>「前回案から変更になった数値・納期は、必ず『旧→新』で残してください。」</td><td>「どっちが確定案だっけ？」を防げる</td></tr>
+                  <tr><td>長時間の文字起こし</td><td>「議題ごとに分割して整理し、保留事項は別枠にしてください。」</td><td>1つの箇条書きに詰め込まれるのを防ぐ</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>メールでの往復やり取りから条件変更を整理したい場合は、<a href="article-2.html">実験04：長文往復メール20要素の実測比較</a>もあわせて参照してください。</p>
+          </section>
+
+          <section id="sec-3">
+            <h2>3. 検証の問いと仮説：雑談・言い直しは抜けるか？</h2>
+            <p>ここからは、冒頭の「2枠表形式プロンプト」が実際に有効なのかを確かめた一次実験レポート（<code>exp-011</code>）です。</p>
+            <p><strong>問い：</strong>「昨日寒かったですね」「新年会のお店どうする？」「水曜、いや祝日だから1月12日（火）に送って」といった雑談と言い直しが混ざる模擬会議の文字起こしをAIへ渡したとき、決定事項やToDo（担当・期限）はどれくらい抜け落ちたり混線したりするのか？</p>
+            <p><strong>実験前の仮説：</strong>3行要約（丸投げ）では雑談の混入や、担当・期限の抜け落ちが起きやすく、2枠＋表形式を指定した方が実用的な議事録に近づくはずだ、と予想して検証しました。</p>
+          </section>
+
+          <section id="sec-4">
+            <h2>4. 実験条件・使用した指示文原文・採点基準</h2>
+            <table class="exp-spec-table">
+              <tbody>
+                <tr><th>実験ID・実施日</th><td><code>exp-011</code>（レポート #07） ／ 2026年12月23日</td></tr>
+                <tr><th>使用モデル</th><td>Gemini Flash クラス（実行基盤上の指定名「flash」・答え非公開・ツール非使用。※サブバージョン文字列はログに記録なし）</td></tr>
+                <tr><th>対象データ</th><td>自作の模擬会議文字起こし3本（<code>mtg-01</code> 新サービス公開前定例・<code>mtg-02</code> 営業週次MTG・<code>mtg-03</code> 社内DX相談会）。各本に決定事項2件＋ToDo2件（担当・期限）＝計12要素を設定し、雑談・言い直し・祝日考慮の変更を混入。</td></tr>
+                <tr><th>試行回数・採点</th><td>各条件 <strong>1試行（計6回実行）</strong>。実験者による正解表（<code>answer_key.json</code>）照合。</td></tr>
+                <tr><th>指示文原文</th><td><strong>条件A（3行要約）：</strong>「以下の会議の文字起こしを読み、議事録として重要なポイントを簡潔に3行でまとめてください。」<br><strong>条件B（2枠表形式）：</strong>冒頭の2枠抽出プロンプト（1.【決定事項】＋2.【ToDo表】）を使用。</td></tr>
+                <tr><th>採点基準</th><td>①決定事項・ToDo（担当・期限）の一致率（12要素） ②本題と無関係な雑談の混入件数（3文書） ③変更前後の比較案（旧→新）の保持率（3文書）。</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="sec-5">
+            <h2>5. 3行要約 vs 2枠表形式の実測比較（全12要素）</h2>
+            <div class="table-responsive">
+              <table class="styled-table">
+                <thead>
+                  <tr><th>測定項目（模擬会議3本・各1試行）</th><th>条件A：3行要約</th><th>条件B：2枠表形式</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>決定事項（6件）の抽出</td><td><strong>6/6 (100%)</strong></td><td><strong>6/6 (100%)</strong></td></tr>
+                  <tr><td>ToDo（6件）の担当・期限の正確さ</td><td><strong>6/6 (100%)</strong></td><td><strong>6/6 (100%)</strong></td></tr>
+                  <tr><td>雑談の混入（少ないほど良い）</td><td style="color:#b45309;"><strong>1/3本（新年会の話題が混入）</strong></td><td style="color:#047857;"><strong>0/3本（完全除外）</strong></td></tr>
+                  <tr><td>変更経緯（旧案→新案）の保持</td><td style="color:#dc2626;"><strong>0/3本（比較案が省略）</strong></td><td style="color:#047857;"><strong>3/3本（全件明記）</strong></td></tr>
+                  <tr><td>出力の読みやすさ（ToDo表分離）</td><td>文章中に混在</td><td>全3本でMarkdown表として分離</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <figure class="exp-figure-box">
+              <svg viewBox="0 0 720 190" width="100%" height="auto" role="img" aria-label="模擬会議3本の雑談除外と変更経緯保持の比較グラフ">
+                <rect x="0" y="0" width="720" height="190" fill="#f8fafc" rx="8"/>
+                <text x="20" y="28" font-size="14" font-weight="700" fill="#0f172a">模擬会議3本（各1試行）：「差が出た2項目」の比較</text>
+                <text x="20" y="72" font-size="13" font-weight="700" fill="#1e293b">雑談ゼロ（3本中）</text>
+                <rect x="210" y="54" width="240" height="20" fill="#d97706" rx="4"/><text x="460" y="69" font-size="12" font-weight="700" fill="#b45309">条件A: 2/3本 (1本混入)</text>
+                <rect x="210" y="78" width="360" height="20" fill="#059669" rx="4"/><text x="580" y="93" font-size="12" font-weight="700" fill="#047857">条件B: 3/3本 (混入0)</text>
+                <text x="20" y="138" font-size="13" font-weight="700" fill="#1e293b">変更経緯保持（3本中）</text>
+                <rect x="210" y="120" width="6" height="20" fill="#dc2626" rx="2"/><text x="226" y="135" font-size="12" font-weight="700" fill="#dc2626">条件A: 0/3本 (比較案省略)</text>
+                <rect x="210" y="144" width="360" height="20" fill="#059669" rx="4"/><text x="580" y="159" font-size="12" font-weight="700" fill="#047857">条件B: 3/3本 (全件明記)</text>
+              </svg>
+              <figcaption>図1：要素の抽出自体（12/12）は同じでも、雑談除外と変更経緯（旧→新）の保持で2枠表形式が上回った。</figcaption>
+            </figure>
+          </section>
+
+          <section id="sec-6">
+            <h2>6. 実際のAI出力比較（生ログ：mtg-02）</h2>
+            <p>「<code>mtg-02</code>：営業チーム週次ミーティング（脱線・言い直しあり）」に対する条件Aと条件Bの実際の出力です。</p>
+            <div class="exp-log-box">
+              <div class="exp-log-label">条件A（3行要約）実際の出力</div>
+              <div>・A社の提案書への値引き依頼（10%希望）は、上限5%引きまで承認し、それ以上は不可で統一決定。<br>・展示会ブースのチラシは2,000部印刷に決定し、展示会アンケートフォームは高橋が1月8日（金）までに作成する。<br>・B社へのフォローメールは中村が1月12日（火）15時までに送付する（新年会の店舗選定は別途調整）。</div>
+            </div>
+            <div class="exp-log-box">
+              <div class="exp-log-label exp-log-label-ok">条件B（2枠表形式）実際の出力</div>
+              <div>1. 【決定事項】<br>- A社提案書の値引き対応基準の統一（旧：10%引き希望 → 新：5%引きまで可・5%超は不可）<br>- 展示会ブース用チラシの印刷部数（旧：1,000部と2,000部で比較検討 → 新：2,000部）<br><br>2. 【ToDo表】<br>| 高橋 | 展示会のアンケートフォーム作成 | 1月8日（金）まで |<br>| 中村 | B社へのフォローメール送付 | 1月12日（火）15時まで |</div>
+            </div>
+            <p>「水曜、いや1月11日は祝日だから1月12日（火）15時」という言い直しは両条件とも最新値へ修正できました。ただし条件Aはカッコ書きで雑談の「新年会の店舗選定」を残し、チラシの比較経緯（1,000部 vs 2,000部）を落としています。さらに <code>mtg-03</code> の条件Bでは、発言者名に「渡辺（情シス）」「伊藤（総務）」と部署名まで整理されていました。</p>
+          </section>
+
+          <section id="sec-7">
+            <h2>7. 今回の実験の限界（フェアな開示）</h2>
+            <ul>
+              <li><strong>短めの模擬テキスト・音声誤変換なし：</strong>今回は1本あたり約300〜400文字の模擬テキスト（各1試行）での結果です。1時間会議の長文や、音声認識の誤変換（人名・専門用語の化け）が多い文字起こしでは、欠落や誤認が増える可能性があります。</li>
+              <li><strong>作業時間の短縮秒数は未測定：</strong>本実験では「要素抽出・雑談除外・変更経緯保持」のみを計測しており、人間が議事録を作成する所要時間の短縮効果自体は実測していません。</li>
+              <li><strong>実務での安全運用：</strong>クラウドAIへ貼る前に社名・顧客名・個人情報は伏せ字にし、完成したToDo表の「担当者」と「期限」は必ず人が確認してから共有してください。</li>
+            </ul>
+          </section>
+
+          <section id="sec-faq">
+            <h2>よくある質問（AI議事録・会議要約・文字起こし連携）</h2>
+            <div style="display:grid; gap:0.85rem; margin:1rem 0;">
+              <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.95rem 1.15rem;">
+                <h3 style="margin:0 0 0.35rem 0; font-size:0.96rem; color:#0f172a;">Q. 会議の要約をAIに任せるとき、雑談や言い直しが混ざらないようにするには？</h3>
+                <p style="margin:0; font-size:0.89rem; line-height:1.7; color:#334155;">今回の模擬会議3本の実測では、「3行要約」よりも「【決定事項】と【ToDo表】の2枠」で出力形式を分ける方が、雑談の混入（1/3→0/3）と変更経緯の欠落（0/3→3/3）の両方で安定した結果になりました。</p>
+              </div>
+              <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.95rem 1.15rem;">
+                <h3 style="margin:0 0 0.35rem 0; font-size:0.96rem; color:#0f172a;">Q. Nottaなどの文字起こしツールとChatGPTを連携させる際の注意点は？</h3>
+                <p style="margin:0; font-size:0.89rem; line-height:1.7; color:#334155;">音声認識のテキストには固有名詞や金額・日付の誤変換が混ざることがあります。外部AIへ入力する前に社名・個人情報を伏せ字にし、出力された担当者名と期限は必ず人間が原文と照合してから共有してください（音声誤変換入りの長文文字起こし自体は本実験では未測定です）。</p>
+              </div>
+            </div>
+          </section>
+          <div style="margin-top:2rem; padding:1rem 1.25rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; font-size:0.88rem; color:#334155;">
+            <strong>🧪 本記事の検証方針について：</strong>BizHack AI 実験ラボでは、ダミーデータと正解表を用いた一次検証と、実務で再現しやすい手順のみを掲載しています。運営者の背景・検証の3原則は <a href="about.html" style="color:#1d4ed8; font-weight:700;">実験方針・運営者情報（about.html）</a> をご覧ください。
+          </div>
+          <section class="related-articles-box" aria-label="あわせて読みたい実験レポート">
+            <div class="related-articles-header">
+              <h3 class="related-articles-title">あわせて読みたい！一次実験レポート2選</h3>
+              <span class="related-articles-badge">全12本公開中</span>
+            </div>
+            <div class="related-articles-grid">
+              <a href="article-7.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験09・タスク整理</span>
+                  <div class="related-card-title">Notion AI タスク管理術｜業務メモ5本から抽出・捏造ゼロを実測</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+              <a href="article-2.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験04・長文メール</span>
+                  <div class="related-card-title">長文メール要約で期限・金額を漏らさないコツ｜20要素を実測比較</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+            </div>
+            <div style="text-align:right; margin-top:0.85rem; font-size:0.82rem;">
+              <a href="/#featured" style="color:#1d4ed8; font-weight:700; text-decoration:none;">すべての実験レポート（全12本）を見る →</a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="article-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-title"><span>🧪 実験データまとめ</span></div>
+          <div style="font-size:0.84rem; line-height:1.75; color:#334155;">
+            <div><strong>実験ID：</strong>exp-011</div>
+            <div><strong>実施日：</strong>2026年12月23日</div>
+            <div><strong>使用モデル：</strong>Gemini Flash クラス（指定名「flash」・サブバージョン記録なし／ツール非使用）</div>
+            <div><strong>試行回数：</strong>各条件 1試行（計6回実行）</div>
+            <div><strong>評価分母：</strong>模擬会議3本・計12要素</div>
+            <div><strong>雑談混入：</strong>A 1/3 vs B 0/3</div>
+            <div><strong>変更経緯保持：</strong>A 0/3 vs B 3/3</div>
+          </div>
+        </div>
+
+        <div class="sidebar-card" id="sidebar-latest-articles" data-dynamic="articles">
+          <div class="sidebar-title"><span>全7本・実験レポート</span></div>
+          <div class="sidebar-articles-list">
+            <div class="recent-article-item"><div class="item-meta"><span>実験07</span></div><a href="article-3.html">AI議事録12要素の2枠抽出実測</a></div>
+            <div class="recent-article-item"><div class="item-meta"><span>実験01</span></div><a href="article-28.html">提出前チェック80ミス実測</a></div>
+            <div class="recent-article-item"><div class="item-meta"><span>実験04</span></div><a href="article-2.html">長文往復メール要約漏れ率</a></div>
+          </div>
+          <div class="sidebar-cta-wrap" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #e2e8f0;">
+            <a href="/#featured" class="sidebar-all-articles-btn">全7実験レポートを見る →</a>
+          </div>
+        </div>
+
+        <div class="sidebar-widget">
+          <h3 class="widget-title">あわせて読みたい実験レポート</h3>
+          <ul class="sidebar-article-list">
+            <li><a href="article-2.html"><span class="sidebar-article-num">実験04</span><span class="sidebar-article-title">長文往復メール20要素の2条件実測比較</span></a></li>
+            <li><a href="article-8.html"><span class="sidebar-article-num">実験03</span><span class="sidebar-article-title">個人情報マスキング漏れ率30項目の実測</span></a></li>
+            <li><a href="article-28.html"><span class="sidebar-article-num">実験01</span><span class="sidebar-article-title">提出前の資料・メール80ミス3条件実測</span></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.75rem;">
+          <div class="logo-mark" style="width:32px; height:32px;">
+            <img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="32" height="32">
+          </div>
+          <h4 style="margin:0;">BizHack AI（ビズハックAI）</h4>
+        </div>
+        <p style="font-size:0.85rem; color:#94a3b8; line-height:1.6;">
+          生成AIの実務活用を、一般論ではなく「正解表つき実測データと失敗ログ」で検証する実験ラボメディア。
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>サイト案内</h4>
+        <ul class="footer-links">
+          <li><a href="/">ホーム</a></li>
+          <li><a href="about.html">実験方針・運営者情報</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+          <li><a href="privacy.html">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BizHack AI 実験ラボ. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/articles-data.js?v=20261223c"></script>
+  <script src="js/main.js?v=20261226b"></script>
+</body>
+</html>

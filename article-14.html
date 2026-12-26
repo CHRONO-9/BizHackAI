@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXPDE46RFR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PXPDE46RFR');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>提案書・報告書の「スライド構成」をAIに丸投げすると何割が要手直し？5テーマ2条件で実測｜BizHack AI</title>
+  <meta name="description" content="PowerPointのスライド構成案をAIに丸投げすると「結論が埋もれる」「決裁事項が抜ける」構成になりやすいのか？週次報告・新規提案・業務改善・費用申請・振り返りの5テーマを2条件（計10本）で実測比較しました。">
+  <link rel="canonical" href="https://www.bizhack-ai.com/article-14.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="提案書・報告書の「スライド構成」をAIに丸投げすると何割が要手直し？5テーマ2条件で実測｜BizHack AI">
+  <meta property="og:description" content="PowerPointスライド構成案をAIに丸投げした際の結論位置・文字量・決裁欄を5テーマ×2条件（計10本）で実測比較した生ログを公開します。">
+  <meta property="og:url" content="https://www.bizhack-ai.com/article-14.html">
+  <meta property="og:site_name" content="BizHack AI">
+  <meta property="og:image" content="https://www.bizhack-ai.com/images/bizhack-icon-main.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="提案書・報告書の「スライド構成」をAIに丸投げすると何割が要手直し？5テーマ2条件で実測｜BizHack AI">
+  <meta name="twitter:description" content="スライド構成案の丸投げvs結論先出し4ルール指定を5テーマ×2条件で実測比較した生ログを公開します。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "提案書・報告書の「スライド構成」をAIに丸投げすると何割が要手直し？5テーマ2条件で実測",
+        "description": "PowerPointのスライド構成案をAIに丸投げすると結論が埋もれるのか？5テーマ×2条件（計10本）で実測比較しました。",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "author": { "@type": "Organization", "name": "BizHack AI 実験ラボ" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BizHack AI 実験ラボ",
+          "logo": { "@type": "ImageObject", "url": "https://www.bizhack-ai.com/images/bizhack-icon-main.jpg" }
+        },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.bizhack-ai.com/article-14.html" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.bizhack-ai.com/" },
+          { "@type": "ListItem", "position": 2, "name": "スライド構成案の実測", "item": "https://www.bizhack-ai.com/article-14.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261223b">
+  <link rel="icon" type="image/jpeg" href="images/bizhack-icon-main.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    .exp-badge-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.75rem; }
+    .exp-lab-badge { display:inline-flex; align-items:center; gap:0.35rem; background:#0f172a; color:#f8fafc; font-size:0.78rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:999px; }
+    .exp-status-badge { display:inline-flex; align-items:center; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:999px; }
+    .exp-verdict-box { background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%); border:1px solid #bfdbfe; border-left:5px solid #1d4ed8; border-radius:10px; padding:1.25rem 1.35rem; margin:1.25rem 0 1.6rem 0; }
+    .exp-verdict-title { font-size:1.02rem; font-weight:800; color:#1e3a8a; margin:0 0 0.85rem 0; }
+    .exp-spec-table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:1rem 0 1.5rem 0; background:#fff; border:1px solid #e2e8f0; }
+    .exp-spec-table th { width:28%; background:#f1f5f9; color:#334155; font-weight:700; text-align:left; padding:0.7rem 0.95rem; border-bottom:1px solid #e2e8f0; }
+    .exp-spec-table td { padding:0.7rem 0.95rem; color:#0f172a; border-bottom:1px solid #e2e8f0; line-height:1.6; }
+    .exp-log-box { background:#0f172a; color:#e2e8f0; border-radius:10px; padding:1.15rem 1.3rem; margin:1.25rem 0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.82rem; line-height:1.7; overflow-x:auto; }
+    .exp-log-label { display:inline-block; font-size:0.72rem; font-weight:700; background:#1e293b; color:#93c5fd; padding:0.2rem 0.6rem; border-radius:4px; margin-bottom:0.6rem; border:1px solid #334155; }
+    .exp-log-label-ok { color:#6ee7b7; }
+    .exp-figure-box { background:#fff; border:1px solid #e2e8f0; border-radius:10px; padding:1.15rem; margin:1.4rem 0; }
+    .exp-figure-box figcaption { font-size:0.82rem; color:#64748b; text-align:center; margin-top:0.65rem; }
+  </style>
+</head>
+<body>
+  <div id="read-progress"></div>
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <a href="/" style="display:flex; align-items:center; gap:0.75rem; text-decoration:none;">
+          <div class="logo-mark"><img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="46" height="46"></div>
+          <div>
+            <span class="logo-title">BizHack AI</span>
+            <span class="logo-tagline">生成AIの実務実験ラボ</span>
+          </div>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <a href="/" class="nav-link">ホーム</a>
+        <a href="about.html" class="nav-link">実験方針・運営</a>
+        <a href="/#featured" class="nav-link">実験レポート一覧</a>
+        <a href="contact.html" class="nav-link">お問い合わせ</a>
+        <a href="privacy.html" class="nav-link">規約</a>
+      </nav>
+    </div>
+  </header>
+
+  <aside class="announcement-bar" aria-label="最新実験レポートと更新日時">
+    <div class="announcement-container">
+      <a href="/#featured" class="announcement-bar-link">
+        <span class="announcement-badge">LAB</span>
+        <span class="announcement-text">一次実験レポート全12本を公開中！実測データと失敗ログでAIの限界を検証</span>
+        <span class="announcement-cta">実験一覧を見る →</span>
+      </a>
+      <div class="site-update-pill" aria-label="サイト最終更新日時">
+        <span class="update-dot" aria-hidden="true"></span>
+        <span class="update-label">最終更新</span><time datetime="2026-12-26T22:15:00+09:00" class="update-time">2026.12.26</time>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <div class="article-layout">
+      <main class="article-main">
+        <header class="article-header">
+          <div class="exp-badge-row">
+            <span class="exp-lab-badge">🧪 BizHack AI 実測実験レポート #12</span>
+            <span class="exp-status-badge">5テーマ×2条件＝10本で実測（各1試行）</span>
+          </div>
+          <h1 class="article-title">提案書・報告書の「スライド構成」をAIに丸投げすると何割が要手直し？5テーマ2条件で実測</h1>
+          <div class="article-meta-bar">
+            <span>実験実施日：2026年12月26日</span>
+            <span>対象：PowerPoint・Googleスライドで構成を作る担当者</span>
+            <span>読了目安：約6分</span>
+          </div>
+        </header>
+
+        <section aria-label="実験結果の要約">
+          <p style="font-size:1rem; line-height:1.75; color:#1e293b;">白紙のPowerPointの前で手が止まったとき、AIに構成案を頼むと楽です。<br>ただし丸投げすると<strong>「結論が埋もれる」「決裁してほしいことが抜ける」</strong>構成になって手直しが増えがちです。</p>
+
+          <div class="exp-verdict-box">
+            <h2 class="exp-verdict-title">📌 30秒でわかる！この実験のまとめ</h2>
+            <div style="display:grid; gap:0.7rem; font-size:0.94rem; line-height:1.65; color:#1e293b;">
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">① 身近な課題</strong>
+                報告書や提案書でAIに構成を丸投げすると、見出しが「現状と課題」のように曖昧になり、最終的に何を決めたいのか伝わりにくい。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">② 実験の内容</strong>
+                実務でよくある<strong>5テーマ（週次報告・新規提案・業務改善・費用申請・振り返り）</strong>で、「①丸投げ」「②結論先出し・1枚1メッセージ・数字は[要入力]・最終枚に決裁欄の4ルール指定」を比較した。
+              </div>
+              <div style="background:#ffffff; border:1px solid #dbeafe; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#1e3a8a; display:block; margin-bottom:0.15rem;">③ 実験の結果</strong>
+                丸投げでは<strong>5/5本すべてで冒頭2枚に結論・依頼が出ず、最終枚の決裁枠も0/5本</strong>。ルール指定では<strong>結論先出し5/5・見出し23文字以内の言い切り20/20スライド・決裁枠5/5</strong>をクリアした。
+                <div style="font-size:0.78rem; color:#64748b; margin-top:0.35rem;">※各1試行の小規模テスト結果です。条件や限界は本文をご確認ください。</div>
+              </div>
+              <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:0.75rem 0.95rem;">
+                <strong style="color:#166534; display:block; margin-bottom:0.15rem;">④ 実務での使い方</strong>
+                白紙から作るときは<strong>「1〜2枚目に結論」「1枚1メッセージ・短い見出し」「未定の数字は[要入力]」「最後に決めること・担当・期限」</strong>の4点を指定する。
+                <div style="margin-top:0.55rem; background:#0f172a; border:1px solid #334155; border-radius:8px; padding:0.75rem 0.9rem;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.4rem; margin-bottom:0.45rem;"><span style="font-size:0.75rem; font-weight:700; color:#86efac;">💬 サンプル指示文（そのまま参考にしてアレンジ）</span><button type="button" class="copy-btn" data-target="sample-prompt-14" style="font-size:0.74rem; padding:0.28rem 0.75rem; background:#334155; color:#f8fafc; border:1px solid #475569;">コピー</button></div>
+                  <pre id="sample-prompt-14" style="margin:0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.8rem; line-height:1.6; color:#f1f5f9; white-space:pre-wrap; word-break:break-word;">以下のメモからPowerPointのスライド構成案を作って。
+条件：1. 1〜2枚目で「結論・依頼事項」を言い切る
+2. 1スライド＝1メッセージ、見出し40文字以内、本文3点まで
+3. メモにない数字は推測せず「[要入力]」と書く
+4. 最終枚に「決めてほしいこと／次のアクション（担当・期限）」を入れる
+【メモ】ここに報告・提案内容を貼る</pre>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:0.9rem; text-align:center;">
+              <a href="#sec-1" style="display:inline-flex; align-items:center; gap:0.35rem; background:#1d4ed8; color:#ffffff; text-decoration:none; font-size:0.86rem; font-weight:700; padding:0.55rem 1.2rem; border-radius:999px;">くわしい比較データ・実際の出力例・実験の限界はこちら ↓</a>
+            </div>
+          </div>
+        </section>
+
+        <nav class="toc-box">
+          <div class="toc-title">この記事の内容</div>
+          <ul class="toc-list">
+            <li><a href="#sec-1">1. 問いと事前仮説：丸投げスライド構成はどこで手直しが発生する？</a></li>
+            <li><a href="#sec-2">2. 実験条件・5テーマ・採点基準</a></li>
+            <li><a href="#sec-3">3. 丸投げ vs 4ルール指定の実測比較</a></li>
+            <li><a href="#sec-4">4. 実際のAI出力比較（生ログ：テーマS4 費用申請）</a></li>
+            <li><a href="#sec-5">5. 今回の実験の限界と安全な使い方</a></li>
+          </ul>
+        </nav>
+
+        <div class="article-content">
+          <section id="sec-1">
+            <h2>1. 問いと事前仮説：丸投げスライド構成はどこで手直しが発生する？</h2>
+            <p><strong>問い：</strong>ビジネス資料のメモを渡して「PowerPointのスライド構成案を作って」と丸投げした場合、そのまま上司や取引先に出せる骨子になるのか？</p>
+            <p><strong>事前仮説：</strong>構成の見た目は整っていても、「結論・依頼事項が後ろに回る」「数値が未定のまま曖昧に流される」「最後に誰が何をいつまでに決めるかが抜ける」といった手直しが発生すると予想しました。</p>
+          </section>
+
+          <section id="sec-2">
+            <h2>2. 実験条件・5テーマ・採点基準</h2>
+            <table class="exp-spec-table">
+              <tbody>
+                <tr><th>実験ID・実施日</th><td>exp-021 ／ 2026年12月26日</td></tr>
+                <tr><th>使用モデル</th><td>Gemini Flash クラス（指定名「flash」・検索/他ファイル参照禁止）</td></tr>
+                <tr><th>試行回数</th><td>各条件 1試行（5テーマ×2条件＝計10構成案を採点）</td></tr>
+                <tr><th>対象5テーマ</th><td>S1：週次進捗報告 ／ S2：新規提案（飲食店予約）／ S3：業務改善（備品発注）／ S4：費用申請（セミナー3名）／ S5：展示会振り返り</td></tr>
+                <tr><th>条件A（丸投げ）</th><td>「PowerPointのスライド構成案を作ってください」</td></tr>
+                <tr><th>条件B（4ルール指定）</th><td>①1〜2枚目で結論・依頼明示 ②1枚1メッセージ・見出し40字以内の言い切り ③本文最大3点 ④未記載の数値は<code>[要入力]</code> ⑤最終枚に決定事項・担当・期限</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="sec-3">
+            <h2>3. 丸投げ vs 4ルール指定の実測比較</h2>
+            <p>条件Bの20スライドすべてをPythonで文字数計測したところ、<strong>見出しの最長は23文字（全20枚とも上限40文字以内）</strong>でした。</p>
+            <table class="exp-spec-table">
+              <thead>
+                <tr>
+                  <th style="width:42%;">評価項目</th>
+                  <th style="width:29%; background:#eff6ff; color:#1e40af;">条件A：丸投げ</th>
+                  <th style="width:29%; background:#ecfdf5; color:#065f46;">条件B：4ルール指定</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1〜2枚目に結論・依頼あり</strong></td><td style="color:#dc2626; font-weight:700;">0/5テーマ</td><td style="color:#059669; font-weight:700;">5/5テーマ（100%）</td></tr>
+                <tr><td><strong>言い切り型見出し（40字以内）</strong></td><td>表紙＋名詞ラベル中心</td><td style="color:#059669; font-weight:700;">20/20スライド（最長23字）</td></tr>
+                <tr><td><strong>架空数値の捏造</strong></td><td>0/5テーマ</td><td>0/5テーマ（<code>[要入力]</code>明記）</td></tr>
+                <tr><td><strong>最終枚に決裁・担当・期限枠</strong></td><td style="color:#dc2626; font-weight:700;">0/5テーマ</td><td style="color:#059669; font-weight:700;">5/5テーマ（100%）</td></tr>
+              </tbody>
+            </table>
+
+            <figure class="exp-figure-box">
+              <svg viewBox="0 0 680 185" width="100%" role="img" aria-label="スライド構成2条件の達成率比較">
+                <text x="20" y="28" font-size="14" font-weight="800" fill="#0f172a">実務でそのまま使える構成項目の達成数（全5テーマ中）</text>
+                <text x="20" y="72" font-size="13" font-weight="700" fill="#1e293b">1〜2枚目に結論</text>
+                <rect x="200" y="54" width="6" height="22" fill="#dc2626" rx="2"/><text x="216" y="70" font-size="12" font-weight="700" fill="#991b1b">A: 0/5</text>
+                <rect x="200" y="80" width="360" height="22" fill="#059669" rx="4"/><text x="570" y="96" font-size="12" font-weight="700" fill="#047857">B: 5/5 (100%)</text>
+                <text x="20" y="136" font-size="13" font-weight="700" fill="#1e293b">最終枚の決裁・期限</text>
+                <rect x="200" y="118" width="6" height="22" fill="#dc2626" rx="2"/><text x="216" y="134" font-size="12" font-weight="700" fill="#991b1b">A: 0/5</text>
+                <rect x="200" y="144" width="360" height="22" fill="#2563eb" rx="4"/><text x="570" y="160" font-size="12" font-weight="700" fill="#1e40af">B: 5/5 (100%)</text>
+              </svg>
+              <figcaption>図1：丸投げは「表紙→現状→内容→効果→進め方」の型に寄り、結論と決裁枠が抜け落ちた。</figcaption>
+            </figure>
+          </section>
+
+          <section id="sec-4">
+            <h2>4. 実際のAI出力比較（生ログ：テーマS4 費用申請）</h2>
+            <div class="exp-log-box">
+              <div class="exp-log-label">条件A（丸投げ）実際の出力（S4：費用申請）</div>
+              <div>スライド1：表紙（オンライン業務効率化セミナー 受講費用申請）<br>スライド2：受講の目的と背景<br>スライド3：セミナー概要<br>スライド4：費用と期待効果（「見積確認中」）<br>スライド5：今後のスケジュール（1.見積確定 2.承認後申込 3.受講 4.実践）</div>
+            </div>
+            <div class="exp-log-box">
+              <div class="exp-log-label exp-log-label-ok">条件B（4ルール指定）実際の出力（S4：費用申請）</div>
+              <div>スライド1：チーム3名の効率化セミナー受講を申請する<br>（結論・ゴール：3名分の受講承認／費用：`[要入力]`円）<br>スライド2：議事録と資料作成の業務負荷が課題である<br>スライド3：オンライン受講で3名の実務時間を削減する<br>スライド4：見積確定後の受講可否と予算承認を仰ぐ<br>（決めてほしいこと：予算枠／担当・期限：`[要入力]`）</div>
+            </div>
+            <p>条件Bでは、<strong>見出しだけ縦に4行読むだけでストーリー全体が分かる構成</strong>になり、不足している数字（見積額・現在の作業時間・目標削減時間）も <code>[要入力]</code> で一覧化されました。</p>
+          </section>
+
+          <section id="sec-5">
+            <h2>5. 今回の実験の限界と安全な使い方</h2>
+            <ul>
+              <li><strong>スライドの見た目・図解は未検証：</strong>本実験は「テキスト上の構成案（骨子）」のみを評価しており、PowerPoint上での配色・レイアウト・グラフ作成の仕上がりは測っていません。</li>
+              <li><strong>単一試行・小規模テスト：</strong>5テーマ・各1試行・Gemini Flashクラスの結果です。<code>[要入力]</code> に実際の数字を埋めた後、必ず社内のフォーマットや決裁者の視点に合わせて微調整してください。</li>
+            </ul>
+          </section>
+
+          <div style="margin-top:2rem; padding:1rem 1.25rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; font-size:0.88rem; color:#334155;">
+            <strong>🧪 本記事の検証方針について：</strong>BizHack AI 実験ラボでは、条件と正解基準を明示した一次検証のみを掲載しています。詳細は <a href="about.html" style="color:#1d4ed8; font-weight:700;">実験方針・運営者情報（about.html）</a> をご覧ください。
+          </div>
+
+          <section class="related-articles-box" aria-label="あわせて読みたい実験レポート">
+            <div class="related-articles-header">
+              <h3 class="related-articles-title">あわせて読みたい！一次実験レポート2選</h3>
+              <span class="related-articles-badge">全12本公開中</span>
+            </div>
+            <div class="related-articles-grid">
+              <a href="article-13.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験11・職務経歴書</span>
+                  <div class="related-card-title">職務経歴書・自己PRをAIに添削させると「勝手な盛り」は何件出る？4職種2条件で実測</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+              <a href="article-28.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験01・提出前チェック</span>
+                  <div class="related-card-title">【ミス80個で実験】提出前の提案書・メールの「うっかりミス」、AIは本当に見抜ける？</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+            </div>
+            <div style="text-align:right; margin-top:0.85rem; font-size:0.82rem;">
+              <a href="/#featured" style="color:#1d4ed8; font-weight:700; text-decoration:none;">すべての実験レポート（全12本）を見る →</a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="article-sidebar">
+        <div class="sidebar-card">
+          <div class="sidebar-title"><span>🧪 実験データまとめ</span></div>
+          <div style="font-size:0.84rem; line-height:1.75; color:#334155;">
+            <div><strong>実験ID：</strong>exp-021</div>
+            <div><strong>実施日：</strong>2026年12月26日</div>
+            <div><strong>使用モデル：</strong>Gemini Flash クラス（ツール非使用）</div>
+            <div><strong>試行回数：</strong>各条件 1試行（計10構成案）</div>
+            <div><strong>対象データ：</strong>実務5テーマの骨子メモ</div>
+            <div><strong>結論先出し・決裁枠：</strong>丸投げ 0/5 → ルール指定 5/5</div>
+          </div>
+        </div>
+
+        <div class="sidebar-card" id="sidebar-latest-articles" data-dynamic="articles">
+          <div class="sidebar-title"><span>一次実験レポート（全12本）</span></div>
+          <div class="sidebar-cta-wrap" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed #e2e8f0;">
+            <a href="/#featured" class="sidebar-all-articles-btn">全12本の実験レポートを見る →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.75rem;">
+          <div class="logo-mark" style="width:32px; height:32px;">
+            <img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="32" height="32">
+          </div>
+          <h4 style="margin:0;">BizHack AI（ビズハックAI）</h4>
+        </div>
+        <p style="font-size:0.85rem; color:#94a3b8; line-height:1.6;">
+          生成AIの実務活用を、一般論ではなく「正解表つき実測データと失敗ログ」で検証する実験ラボメディア。
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>サイト案内</h4>
+        <ul class="footer-links">
+          <li><a href="/">ホーム</a></li>
+          <li><a href="about.html">実験方針・運営者情報</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+          <li><a href="privacy.html">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 BizHack AI 実験ラボ. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/articles-data.js?v=20261226b"></script>
+  <script src="js/main.js?v=20261226b"></script>
+</body>
+</html>

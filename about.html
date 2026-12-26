@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXPDE46RFR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PXPDE46RFR');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>実験方針・運営者情報｜BizHack AI 実験ラボ</title>
+  <meta name="description" content="BizHack AI 実験ラボの運営理念、運営者の実務背景、正解表つき実測データに基づく編集・検証の3原則、および公式ナビゲーションキャラクター栞（しおり）についてご紹介します。">
+  <link rel="canonical" href="https://www.bizhack-ai.com/about.html">
+  <link rel="stylesheet" href="css/style.css?v=20261223b">
+  <link rel="icon" type="image/jpeg" href="images/bizhack-icon-main.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <a href="/" style="display:flex; align-items:center; gap:0.75rem; text-decoration:none;">
+          <div class="logo-mark"><img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="46" height="46"></div>
+          <div>
+            <span class="logo-title">BizHack AI</span>
+            <span class="logo-tagline">生成AIの実務実験ラボ</span>
+          </div>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <a href="/" class="nav-link">ホーム</a>
+        <a href="about.html" class="nav-link active" style="color:var(--primary); font-weight:700;">実験方針・運営</a>
+        <a href="/#featured" class="nav-link">実験レポート一覧</a>
+        <a href="contact.html" class="nav-link">お問い合わせ</a>
+        <a href="privacy.html" class="nav-link">規約</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="main-wrapper" style="max-width:920px; padding-top:1.5rem;">
+    <div class="breadcrumb" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.5rem;">
+      <a href="/" style="color:var(--primary); text-decoration:none;">ホーム</a> &gt; <span>実験方針・運営者情報</span>
+    </div>
+
+    <article class="article-content" style="background:#fff; padding:2.5rem; border-radius:var(--radius-md); border:1px solid #e2e8f0; line-height:1.8;">
+      <header style="margin-bottom:2rem; border-bottom:2px solid var(--primary); padding-bottom:1rem;">
+        <span style="display:inline-block; font-size:0.8rem; font-weight:700; color:var(--primary); background:#eef2ff; padding:0.25rem 0.75rem; border-radius:999px; margin-bottom:0.75rem;">
+          Original Research &amp; Editorial Standards
+        </span>
+        <h1 style="font-size:1.9rem; font-weight:800; color:#0f172a; margin:0 0 0.5rem 0;">BizHack AI 実験ラボについて（実験方針・運営者情報）</h1>
+        <p style="color:var(--text-muted); font-size:0.9rem; margin:0;">最終改定日：2026年12月23日 ｜ 運営：BizHack AI 実験ラボ（個人運営）</p>
+      </header>
+
+      <section style="margin-bottom:2.5rem;">
+        <h2 style="font-size:1.35rem; font-weight:700; color:#0f172a; border-left:4px solid var(--primary); padding-left:0.75rem; margin-bottom:1rem;">1. なぜ「実測実験」だけに振り切ったのか</h2>
+        <p>インターネット上には「ChatGPTの使い方」「便利なプロンプト集」といった一般論の記事が溢れています。しかし、実務の現場で本当に知りたいのは「なんとなく便利そう」という感想ではなく、<strong>「見積書の計算を任せたら1円ズレるのか？」「個人情報マスキングを丸投げしたら何割漏れるのか？」という客観的な事実</strong>です。</p>
+        <p>BizHack AI 実験ラボでは、2026年12月23日にサイトを全面刷新し、<strong>実測データを持たない一般論記事をすべて廃止</strong>しました。現在は、すべて「正解表つきのダミー業務データでAIに実験させ、生ログと失敗率を公開する」一次実験レポートのみを掲載しています。</p>
+      </section>
+
+      <section style="margin-bottom:2.5rem;">
+        <h2 style="font-size:1.35rem; font-weight:700; color:#0f172a; border-left:4px solid var(--primary); padding-left:0.75rem; margin-bottom:1rem;">2. 実験・執筆の3原則</h2>
+        <ol>
+          <li><strong>正解表と実験条件を事前に固定して測る：</strong>すべての実験でダミーデータと正解表（Python検算済み）を作成し、AIに答えを渡さない条件で実測します。使用モデル・試行回数・指示文原文・採点基準も各記事に明記します。</li>
+          <li><strong>失敗・予想外れ・限界も隠さず公開する：</strong>「事前仮説が外れた結果」「AIが解説欄に個人情報を書き戻した事故」「単一試行や小規模サンプルの限界」「長文テスト文書から見つかった想定外ミス15件」など、不都合な結果もそのまま掲載します。</li>
+          <li><strong>専門資格領域の線引きを守る：</strong>弁護士・税理士等の国家資格を要する法的・税務的最終判断は行わず、あくまでビジネス文書の整理・検算補助としての実測データを発信します。</li>
+        </ol>
+      </section>
+
+      <section style="margin-bottom:2.5rem;">
+        <h2 style="font-size:1.35rem; font-weight:700; color:#0f172a; border-left:4px solid var(--primary); padding-left:0.75rem; margin-bottom:1rem;">3. 運営者プロフィール・運営情報</h2>
+        <p>本サイトは、日常のビジネス実務（見積書・提案書の作成、社内規程や長文資料の確認、請求書・売上CSVデータの整理、生成AIツールの運用検証）に向き合う個人運営者が、<strong>「現場のPC初級〜中級者が生成AIで痛い目に遭わないための検証記録」</strong>として、実験設計・ダミーデータ作成・Pythonによる正解表の検算・実測・生ログ公開・サイト構築までを一貫して行っています。</p>
+        <p>匿名での個人運営であるため、経歴の誇張や架空の専門家肩書きは一切記載していません。代わりに<strong>「すべての実験の条件・指示文原文・生ログ・失敗例を公開し、誰でも同じ手順で追試・検証できること」</strong>を信頼性の根拠としています。</p>
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:var(--radius-md); padding:1.25rem;">
+          <table style="width:100%; border-collapse:collapse; font-size:0.95rem;">
+            <tbody>
+              <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left; padding:0.75rem; width:28%; color:#475569;">メディア名</th><td style="padding:0.75rem;">BizHack AI（ビズハックAI）実験ラボ</td></tr>
+              <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left; padding:0.75rem; color:#475569;">運営主体</th><td style="padding:0.75rem;">BizHack AI 実験ラボ（個人運営・実務検証）</td></tr>
+              <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left; padding:0.75rem; color:#475569;">主な検証環境・手法</th><td style="padding:0.75rem;">Python（正解表・検算スクリプト作成）＋ 独立サブエージェント環境（答えをAIに渡さない条件での実行・実験者採点）</td></tr>
+              <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left; padding:0.75rem; color:#475569;">モデル表記の方針</th><td style="padding:0.75rem;">2026年12月23日実施の初期6本は実行基盤の指定名「flash」（正確なサブバージョン文字列はログ記録なし）。以降の実験では取得可能なモデル識別子・実施日を毎回明記</td></tr>
+              <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left; padding:0.75rem; color:#475569;">主な検証領域</th><td style="padding:0.75rem;">提案書・メールの誤り検品、社内規程・要綱の例外抽出、個人情報マスキング、請求書検算、CSVデータ整形、議事録抽出</td></tr>
+              <tr style="border-bottom:1px solid #e2e8f0;"><th style="text-align:left; padding:0.75rem; color:#475569;">サイトURL</th><td style="padding:0.75rem;"><a href="https://www.bizhack-ai.com/">https://www.bizhack-ai.com/</a></td></tr>
+              <tr><th style="text-align:left; padding:0.75rem; color:#475569;">お問い合わせ</th><td style="padding:0.75rem;"><a href="contact.html">お問い合わせフォームはこちら</a>（誤りのご指摘・追試リクエスト歓迎）</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section style="margin-bottom:2rem;">
+        <h2 style="font-size:1.35rem; font-weight:700; color:#0f172a; border-left:4px solid var(--primary); padding-left:0.75rem; margin-bottom:1rem;">4. 公式イメージキャラクター「栞（しおり）」について</h2>
+        <div class="shiori-character-spotlight" style="margin:1rem 0;">
+          <div class="shiori-spotlight-avatar">
+            <img src="images/avatar-shiori.jpg?v=20261025c" alt="栞（しおり）｜BizHack AI 公式イメージキャラクター" width="84" height="84" loading="lazy">
+          </div>
+          <div class="shiori-spotlight-body">
+            <div class="shiori-spotlight-header">
+              <span class="shiori-official-badge">✨ 公式ナビゲーションキャラクター</span>
+              <h3 class="shiori-spotlight-name">栞<span>（しおり / Shiori）</span></h3>
+            </div>
+            <p class="shiori-spotlight-bio">
+              「日々のPC仕事で手が止まったとき、すぐ開ける道しるべ（本の栞）になる」というコンセプトで配置しているサイト案内用マスコットキャラクターです（※実在の執筆者ではなくナビゲーション用ビジュアルです）。
+            </p>
+          </div>
+        </div>
+      </section>
+    </article>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4 style="margin:0 0 0.5rem 0;">BizHack AI 実験ラボ</h4>
+        <p style="font-size:0.85rem; color:#94a3b8; line-height:1.6;">生成AIの実務活用を、正解表つき実測データと失敗ログで検証するメディア。</p>
+      </div>
+      <div class="footer-col">
+        <h4>サイト案内</h4>
+        <ul class="footer-links">
+          <li><a href="/">ホーム</a></li>
+          <li><a href="about.html">実験方針・運営</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+          <li><a href="privacy.html">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2026 BizHack AI 実験ラボ. All rights reserved.</p></div>
+  </footer>
+</body>
+</html>
