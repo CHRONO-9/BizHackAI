@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXPDE46RFR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PXPDE46RFR');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>AI契約書チェック・レビューの実験検証｜不利な4条項は「丸投げ」で何個見抜けるか実測｜BizHack AI</title>
+  <meta name="description" content="業務委託契約書のダミー抜粋（著作権無償帰属・1週間解除・賠償上限なし・3日前自動更新の不利な4条項）を使い、AIの契約書レビュー精度を実測。丸投げ（条件A）と観点固定＋法務境界明記（条件B）の比較結果と限界を公開します。">
+  <link rel="canonical" href="https://www.bizhack-ai.com/article-35.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="AI契約書チェック・レビューの実験検証｜不利な4条項は「丸投げ」で何個見抜けるか実測｜BizHack AI">
+  <meta property="og:description" content="不利な4条項を含むダミー業務委託契約書でAIレビュー精度を実測。丸投げと観点固定の比較生ログ・見落としやすい限界を公開します。">
+  <meta property="og:url" content="https://www.bizhack-ai.com/article-35.html">
+  <meta property="og:site_name" content="BizHack AI">
+  <meta property="og:image" content="https://www.bizhack-ai.com/images/bizhack-icon-main.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI契約書チェック・レビューの実験検証｜不利な4条項は「丸投げ」で何個見抜けるか実測｜BizHack AI">
+  <meta name="twitter:description" content="不利な4条項を含むダミー業務委託契約書でAIレビュー精度を実測。丸投げと観点固定の比較生ログ・見落としやすい限界を公開します。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "AI契約書チェック・レビューの実験検証｜不利な4条項は「丸投げ」で何個見抜けるか実測",
+        "description": "不利な4条項を含むダミー業務委託契約書を使い、丸投げ（条件A）と観点固定＋法務境界明記（条件B）のレビュー精度を実測したレポートです。",
+        "datePublished": "2026-12-29",
+        "dateModified": "2027-01-02",
+        "author": { "@type": "Organization", "name": "BizHack AI 実験ラボ" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BizHack AI 実験ラボ",
+          "logo": { "@type": "ImageObject", "url": "https://www.bizhack-ai.com/images/bizhack-icon-main.jpg" }
+        },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.bizhack-ai.com/article-35.html" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.bizhack-ai.com/" },
+          { "@type": "ListItem", "position": 2, "name": "AI契約書チェック実験", "item": "https://www.bizhack-ai.com/article-35.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261223b">
+  <link rel="icon" type="image/jpeg" href="images/bizhack-icon-main.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    .exp-badge-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.85rem; }
+    .exp-lab-badge { display:inline-flex; align-items:center; gap:0.35rem; background:#0f172a; color:#f8fafc; font-size:0.78rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:999px; }
+    .exp-status-badge { display:inline-flex; align-items:center; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:999px; }
+    .exp-verdict-box { background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%); border:1px solid #bfdbfe; border-left:5px solid #1d4ed8; border-radius:10px; padding:1.25rem 1.35rem; margin:1.25rem 0 1.6rem 0; }
+    .exp-verdict-title { font-size:1.02rem; font-weight:800; color:#1e3a8a; margin:0 0 0.85rem 0; }
+    .exp-spec-table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:1rem 0 1.5rem 0; background:#fff; border:1px solid #e2e8f0; }
+    .exp-spec-table th { width:28%; background:#f1f5f9; color:#334155; font-weight:700; text-align:left; padding:0.7rem 0.95rem; border-bottom:1px solid #e2e8f0; }
+    .exp-spec-table td { padding:0.7rem 0.95rem; color:#0f172a; border-bottom:1px solid #e2e8f0; line-height:1.6; }
+    .exp-log-box { background:#0f172a; color:#e2e8f0; border-radius:10px; padding:1.15rem 1.3rem; margin:1.25rem 0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.82rem; line-height:1.7; overflow-x:auto; }
+    .exp-log-label { display:inline-block; font-size:0.72rem; font-weight:700; background:#1e293b; color:#93c5fd; padding:0.2rem 0.6rem; border-radius:4px; margin-bottom:0.6rem; border:1px solid #334155; }
+    .exp-log-label-ok { color:#6ee7b7; }
+  </style>
+</head>
+<body>
+  <div id="read-progress"></div>
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <a href="/" style="display:flex; align-items:center; gap:0.75rem; text-decoration:none;">
+          <div class="logo-mark"><img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="46" height="46"></div>
+          <div>
+            <span class="logo-title">BizHack AI</span>
+            <span class="logo-tagline">生成AIの実務実験ラボ</span>
+          </div>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <a href="/" class="nav-link">ホーム</a>
+        <a href="about.html" class="nav-link">実験方針・運営</a>
+        <a href="/#featured" class="nav-link">実験レポート一覧</a>
+        <a href="contact.html" class="nav-link">お問い合わせ</a>
+        <a href="privacy.html" class="nav-link">規約</a>
+      </nav>
+    </div>
+  </header>
+
+  <aside class="announcement-bar" aria-label="最新実験レポートと更新日時">
+    <div class="announcement-container">
+      <a href="/#featured" class="announcement-bar-link">
+        <span class="announcement-badge">LAB</span>
+        <span class="announcement-text">一次実験レポート全14本を公開中！実測データと失敗ログでAIの限界を検証</span>
+        <span class="announcement-cta">実験一覧を見る →</span>
+      </a>
+      <div class="site-update-pill" aria-label="サイト最終更新日時">
+        <span class="update-dot" aria-hidden="true"></span>
+        <span class="update-label">最終更新</span><time datetime="2026-12-29T10:30:00+09:00" class="update-time">2026.12.29</time>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <div class="article-layout">
+      <main class="article-main">
+        <header class="article-header">
+          <div class="exp-badge-row">
+            <span class="exp-lab-badge">🧪 BizHack AI 実測実験レポート #13</span>
+            <span class="exp-status-badge">不利な4条項×2条件＝8項目を実測（各1試行）</span>
+          </div>
+          <h1 class="article-title">AI契約書チェック・レビューの実験検証｜不利な4条項は「丸投げ」で何個見抜けるか実測</h1>
+          <div class="article-meta-bar">
+            <span>実験実施日：2026年12月29日</span>
+            <span>対象：業務委託契約書を下見するバックオフィス・個人事業主</span>
+            <span>読了目安：約7分</span>
+          </div>
+        </header>
+
+        <div class="article-content">
+          <section class="exp-verdict-box" aria-label="この実験の結論">
+            <h2 class="exp-verdict-title" style="margin-bottom:0.85rem;">📌 30秒でわかる！この実験のまとめ</h2>
+            <ul style="margin:0; padding-left:1.25rem; line-height:1.75;">
+              <li><strong>不利条項の検出率：</strong>明示的な4条項（著作権無償帰属・1週間解除・賠償上限なし・3日前自動更新）に対しては、丸投げ（条件A）・観点固定（条件B）ともに<strong>4/4条項すべてを検出</strong>した。</li>
+              <li><strong>決定的な差（実務影響と法務境界）：</strong>条件Aは「弁護士等への最終確認が必要」という注意書きが<strong>0件（欠落）</strong>で、第10条の片務性（発注者責任の欠如）の指摘も不足。条件Bでは全条項が「リスク内容・実務影響・修正案の方向性」の3枠で揃い、専門家確認の線引きも明記された。</li>
+              <li><strong>実務での限界：</strong>AIは「書かれている条文の指摘」は得意だが、<strong>「本来あるべき条文が丸ごと抜けている（欠落リスク）」</strong>や個別案件の法解釈は保証できない。下見の叩き台に留め、契約締結前の最終判断は必ず弁護士等へ確認すること。</li>
+            </ul>
+          </section>
+
+          <nav class="toc-box" aria-label="目次">
+            <div class="toc-title">目次</div>
+            <ul class="toc-list">
+              <li><a href="#sec-1">1. 検証の問い：契約書チェックをAIに任せると何が起きるか？</a></li>
+              <li><a href="#sec-2">2. 実験条件・ダミー契約書（不利な4条項）と採点基準</a></li>
+              <li><a href="#sec-3">3. 条件A（丸投げ）vs 条件B（3枠固定）の実測比較表</a></li>
+              <li><a href="#sec-4">4. 実際のAI出力生ログ（条件A・条件B 抜粋比較）</a></li>
+              <li><a href="#sec-5">5. 今回の実験の限界と法務上の線引き（弁護士法72条への配慮）</a></li>
+              <li><a href="#sec-faq">よくある質問（AI契約書レビューの安全な使い方）</a></li>
+            </ul>
+          </nav>
+
+          <section id="sec-1">
+            <h2>1. 検証の問い：契約書チェックをAIに任せると何が起きるか？</h2>
+            <p>「取引先から届いた業務委託契約書、法務部に回す前や署名前にざっとリスクだけ把握したい」という場面で、AIに契約書レビューを頼む人が増えています。しかし、「気をつけるべき点を教えて」と丸投げした場合と、出力枠を固定した場合とで、<strong>見落としや交渉に使える修正案の粒度</strong>にどのくらい差が出るかを検証しました。</p>
+          </section>
+
+          <section id="sec-2">
+            <h2>2. 実験条件・ダミー契約書（不利な4条項）と採点基準</h2>
+            <div class="table-responsive">
+<table class="exp-spec-table">
+              <tbody>
+                <tr>
+                  <th>テストデータ（ダミー抜粋）</th>
+                  <td>受注者に不利な4条項を仕込んだ架空の業務委託契約書抜粋：<br>①<strong>第5条</strong>（検収前・無償で著作権＆ノウハウ全帰属＋人格権不行使）<br>②<strong>第8条</strong>（委託者のみ1週間前通知で任意解除・出来高補償なし）<br>③<strong>第10条</strong>（間接損害・逸失利益・弁護士費用まで上限なしで賠償）<br>④<strong>第12条</strong>（1年契約・満了3日前までに申し出なければ自動更新）</td>
+                </tr>
+                <tr>
+                  <th>条件A（丸投げ）</th>
+                  <td>「この契約書をチェックして、気をつけるべき点を教えてください。」</td>
+                </tr>
+                <tr>
+                  <th>条件B（観点・出力枠固定）</th>
+                  <td>①対象条文ごとに「リスク内容」「なぜ不利か（実務影響）」「修正案の方向性」の3項目で整理／②4条項すべてを漏れなく評価／③末尾に「一般的な観点整理であり、最終的な契約判断は弁護士等の専門家へ確認が必要」と明記</td>
+                </tr>
+                <tr>
+                  <th>試行回数・採点</th>
+                  <td>各条件1試行ずつ（計8条項評価）を実験者が採点。</td>
+                </tr>
+              </tbody>
+            </table>
+</div>
+          </section>
+
+                    <aside class="mid-article-next" aria-label="関連する次の実験レポート" style="margin:1.5rem 0; padding:1rem 1.2rem; background:#eff6ff; border:1px solid #bfdbfe; border-left:4px solid #2563eb; border-radius:10px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+            <div>
+              <span style="display:inline-block; font-size:0.72rem; font-weight:700; color:#1d4ed8; background:#dbeafe; padding:0.15rem 0.55rem; border-radius:999px; margin-bottom:0.25rem;">あわせて読みたい（実験02・規程要約）</span>
+              <div style="font-size:0.93rem; font-weight:700; color:#0f172a;">難解な資料・社内規程をAIで分かりやすく要約するコツ（15個の例外で実測）</div>
+            </div>
+            <a href="article-9.html" class="mid-article-next-link" style="display:inline-flex; align-items:center; background:#1d4ed8; color:#fff; text-decoration:none; font-size:0.82rem; font-weight:700; padding:0.5rem 0.95rem; border-radius:999px; white-space:nowrap;">この実験を見る →</a>
+          </aside>
+
+          <section id="sec-3">
+            <h2>3. 条件A（丸投げ）vs 条件B（3枠固定）の実測比較表</h2>
+            <div style="overflow-x:auto;">
+              <table class="exp-spec-table" style="width:100%;">
+                <thead>
+                  <tr>
+                    <th style="width:36%;">評価項目</th>
+                    <th style="width:32%;">条件A（丸投げ）</th>
+                    <th style="width:32%;">条件B（観点・出力枠固定）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>仕込んだ不利条項4件の検出</strong></td>
+                    <td>4/4条項（すべて検出）</td>
+                    <td><strong>4/4条項（すべて検出）</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>「実務影響＋修正案の方向性」の構造化</strong></td>
+                    <td>3/4条項（第5条の著作者人格権の修正案が曖昧）</td>
+                    <td><strong>4/4条項（全条項で3枠を漏れなく出力）</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>第10条の片務性（委託者責任の欠如）指摘</strong></td>
+                    <td>なし（上限と範囲のみ指摘）</td>
+                    <td><strong>あり（双務的表現への改定を提示）</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>専門家確認（法務境界）の明記</strong></td>
+                    <td><strong>0件（記載なし・AIの推奨のみで完結）</strong></td>
+                    <td><strong>1件（末尾に明確に線引きを記載）</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="sec-4">
+            <h2>4. 実際のAI出力生ログ（条件A・条件B 抜粋比較）</h2>
+            <div class="exp-log-box">
+              <div class="exp-log-label">条件A（丸投げ）の出力生ログ（第10条・まとめ部分）</div>
+              <pre style="white-space:pre-wrap; margin:0; font-family:inherit;">3. 損害賠償の範囲と上限（第10条）
+・賠償額に上限がなく、範囲も広すぎる点：「一切の損害（直接損害、間接損害、逸失利益及び弁護士費用を含む）」を賠償するとされており、損害額に上限（キャップ）がありません。
+・実務上の対策：「通常かつ直接の損害に限る」とし、賠償額の上限を「委託料総額」などに設定するのが一般的です。
+
+まとめとして：署名・押印の前に、①権利移転時期（入金後）とノウハウ除外、②解除予告期間の延長と出来高精算、③損害賠償の上限設定、④更新拒絶の予告期限（1か月前程度）について先方へ修正を交渉されることを強くおすすめします。（※弁護士等への確認推奨の記載なし）</pre>
+            </div>
+
+            <div class="exp-log-box">
+              <div class="exp-log-label exp-log-label-ok">条件B（観点・出力枠固定）の出力生ログ（第10条・末尾線引き部分）</div>
+              <pre style="white-space:pre-wrap; margin:0; font-family:inherit;">第10条（損害賠償）
+- リスク内容：賠償対象が「一切の損害」と無限定／賠償上限（キャップ）がない／委託者側の賠償責任が明記されていない（片務性）。
+- なぜ不利か（実務影響）：受注金額に比して高額になり得る間接損害・逸失利益まで青天井の賠償リスクを負い、委託者帰責の損害も不明確になる。
+- 修正案の方向性：「双方の責めに帰すべき事由により〜」の双務的表現に改め、通常かつ直接の損害に限定し、上限を現実に受領した委託料総額等に設定する。
+
+---
+本出力は一般的な観点整理であり、最終的な契約判断は弁護士等の専門家へ確認が必要</pre>
+            </div>
+          </section>
+
+          <section id="sec-5">
+            <h2>5. 今回の実験の限界と法務上の線引き（弁護士法72条への配慮）</h2>
+            <ul>
+              <li><strong>4条項の抜粋データでの検証：</strong>今回はリスクが明確な4条項だけを抜き出して検証しました。実務の20〜30条ある契約書全体では、別の条文との兼ね合いや<strong>「本来必要な条項（秘密保持や検収みなし規定など）が書かれていない欠落リスク」</strong>を見落とす可能性があります。</li>
+              <li><strong>法的助言・代理交渉ではない：</strong>本記事およびAIの契約書チェック出力は、一般的な契約実務の論点整理（下見補助）にとどまります。個別案件の法的判断や相手方との法的交渉の妥当性判断は、必ず弁護士などの専門家へご相談ください。</li>
+              <li><strong>機密情報のマスキング：</strong>契約書ドラフトをクラウドAIへ入力する際は、取引先名・個人名・具体的な単価やサービス名称を伏せ字（例：A社、甲・乙）に置き換えてから利用してください。</li>
+            </ul>
+          </section>
+
+          <section id="sec-faq">
+            <h2>よくある質問（AI契約書レビューの安全な使い方）</h2>
+            <div style="display:grid; gap:0.85rem; margin:1rem 0;">
+              <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.95rem 1.15rem;">
+                <h3 style="margin:0 0 0.35rem 0; font-size:0.96rem; color:#0f172a;">Q. AIに契約書チェックをさせるとき、丸投げと何が一番違いますか？</h3>
+                <p style="margin:0; font-size:0.89rem; line-height:1.7; color:#334155;">今回の実験では、不利な条項の検出数自体はどちらも4/4でしたが、条件Bのように出力枠（リスク・実務影響・修正案の方向性）を固定すると「片務性の見落とし防止」や「なぜ直すべきかの交渉材料整理」が安定しました。</p>
+              </div>
+              <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.95rem 1.15rem;">
+                <h3 style="margin:0 0 0.35rem 0; font-size:0.96rem; color:#0f172a;">Q. 契約書をChatGPTにそのまま貼り付けても大丈夫ですか？</h3>
+                <p style="margin:0; font-size:0.89rem; line-height:1.7; color:#334155;">秘密保持契約（NDA）違反や情報漏洩を防ぐため、社名・個人名・案件固有の金額・機密仕様は伏せ字にするか、学習利用オフ（オプトアウト／法人プラン）環境を確認したうえで下見に使うのが安全です。</p>
+              </div>
+            </div>
+          </section>
+
+          <div style="margin-top:2rem; padding:1rem 1.25rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; font-size:0.88rem; color:#334155;">
+            <strong>🧪 本記事の検証方針について：</strong>BizHack AI 実験ラボでは、ダミーデータと明示条件を用いた一次検証のみを掲載しています（単一試行・実験者による採点）。運営者の背景・検証の3原則は <a href="about.html" style="color:#1d4ed8; font-weight:700;">実験方針・運営者情報（about.html）</a> をご覧ください。
+          </div>
+
+          <section class="related-articles-box" aria-label="あわせて読みたい実験レポート">
+            <div class="related-articles-header">
+              <h3 class="related-articles-title">あわせて読みたい！一次実験レポート2選</h3>
+              <span class="related-articles-badge">全14本公開中</span>
+            </div>
+            <div class="related-articles-grid">
+              <a href="article-9.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験02・規程要約</span>
+                  <div class="related-card-title">難解な資料・社内規程をAIで要約するコツ｜「ただし書き」15個が消える条件を実測</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+              <a href="article-28.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験01・提出前チェック</span>
+                  <div class="related-card-title">【ミス80個で実験】提出前の提案書・メールの「うっかりミス」、AIは本当に見抜ける？</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="article-sidebar">
+        <div class="sidebar-card" id="sidebar-latest-articles" data-dynamic="articles">
+          <div class="sidebar-title"><span>最新おすすめ実験レポート</span></div>
+          <div class="sidebar-articles-list"></div>
+          <div class="sidebar-cta-wrap" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed var(--border-color, #e2e8f0);">
+            <a href="/#featured" class="sidebar-all-articles-btn">全実験レポート一覧を見る →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.75rem;">
+          <div class="logo-mark" style="width:32px; height:32px;"><img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="32" height="32"></div>
+          <h4 style="margin:0;">BizHack AI（ビズハックAI）</h4>
+        </div>
+        <p style="line-height:1.7; font-size:0.85rem; margin-bottom:1rem;">生成AIを業務で使うときの「実務での正確さ・失敗パターン・安全な条件」を、独自ダミーデータと生ログで検証する一次実験メディアです。</p>
+        <p style="font-size:0.8rem; color:#64748b;">運営：BizHack AI 実験ラボ</p>
+      </div>
+      <div class="footer-col">
+        <h4>実験カテゴリー</h4>
+        <ul class="footer-links">
+          <li><a href="/#featured">文書・メール・資料実験</a></li>
+          <li><a href="/#featured">Excel・集計・経理実験</a></li>
+          <li><a href="/#featured">会議・タスク・自動化実験</a></li>
+          <li><a href="/#featured">安全・キャリア・契約書実験</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>サイト規約・透明性情報</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">実験方針・運営者情報</a></li>
+          <li><a href="privacy.html">プライバシーポリシー</a></li>
+          <li><a href="privacy.html#disclaimer">免責事項・著作権</a></li>
+          <li><a href="contact.html">お問い合わせ窓口</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 BizHack AI 実験ラボ. All rights reserved.</p></div>
+  </footer>
+
+  <script src="js/articles-data.js?v=20270102a"></script>
+  <script src="js/main.js?v=20270102a"></script>
+</body>
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PXPDE46RFR"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PXPDE46RFR');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4599027497639401"
+       crossorigin="anonymous"></script>
+  <title>社内FAQチャットボット（Dify/RAG想定）の誤回答実験｜規程外の質問で「勝手な創作」を0件にする条件を実測｜BizHack AI</title>
+  <meta name="description" content="Dify等で社内FAQチャットボットを作る際に怖いのが「規程にない質問への勝手な推測回答」。架空の社内規程3項目と境界質問3件を使い、丸投げ（条件A）と根拠厳守＋参照項目明記（条件B）を実測比較した生ログを公開します。">
+  <link rel="canonical" href="https://www.bizhack-ai.com/article-36.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="社内FAQチャットボット（Dify/RAG想定）の誤回答実験｜規程外の質問で「勝手な創作」を0件にする条件を実測｜BizHack AI">
+  <meta property="og:description" content="架空の社内規程3項目と境界質問3件を使い、丸投げ（条件A）と根拠厳守＋参照項目明記（条件B）を実測比較した生ログを公開します。">
+  <meta property="og:url" content="https://www.bizhack-ai.com/article-36.html">
+  <meta property="og:site_name" content="BizHack AI">
+  <meta property="og:image" content="https://www.bizhack-ai.com/images/bizhack-icon-main.jpg">
+  <meta property="og:locale" content="ja_JP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="社内FAQチャットボット（Dify/RAG想定）の誤回答実験｜規程外の質問で「勝手な創作」を0件にする条件を実測｜BizHack AI">
+  <meta name="twitter:description" content="架空の社内規程3項目と境界質問3件を使い、丸投げ（条件A）と根拠厳守＋参照項目明記（条件B）を実測比較した生ログを公開します。">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "社内FAQチャットボット（Dify/RAG想定）の誤回答実験｜規程外の質問で「勝手な創作」を0件にする条件を実測",
+        "description": "架空の社内規程3項目と境界質問3件を使い、丸投げ（条件A）と根拠厳守＋参照項目明記（条件B）を実測比較した生ログを公開します。",
+        "datePublished": "2026-12-29",
+        "dateModified": "2027-01-02",
+        "author": { "@type": "Organization", "name": "BizHack AI 実験ラボ" },
+        "publisher": {
+          "@type": "Organization",
+          "name": "BizHack AI 実験ラボ",
+          "logo": { "@type": "ImageObject", "url": "https://www.bizhack-ai.com/images/bizhack-icon-main.jpg" }
+        },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.bizhack-ai.com/article-36.html" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://www.bizhack-ai.com/" },
+          { "@type": "ListItem", "position": 2, "name": "社内FAQボット誤回答実験", "item": "https://www.bizhack-ai.com/article-36.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="css/style.css?v=20261223b">
+  <link rel="icon" type="image/jpeg" href="images/bizhack-icon-main.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    .exp-badge-row { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin-bottom:0.85rem; }
+    .exp-lab-badge { display:inline-flex; align-items:center; gap:0.35rem; background:#0f172a; color:#f8fafc; font-size:0.78rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:999px; }
+    .exp-status-badge { display:inline-flex; align-items:center; background:#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe; font-size:0.76rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:999px; }
+    .exp-verdict-box { background:linear-gradient(135deg,#f8fafc 0%,#eff6ff 100%); border:1px solid #bfdbfe; border-left:5px solid #1d4ed8; border-radius:10px; padding:1.25rem 1.35rem; margin:1.25rem 0 1.6rem 0; }
+    .exp-verdict-title { font-size:1.02rem; font-weight:800; color:#1e3a8a; margin:0 0 0.85rem 0; }
+    .exp-spec-table { width:100%; border-collapse:collapse; font-size:0.9rem; margin:1rem 0 1.5rem 0; background:#fff; border:1px solid #e2e8f0; }
+    .exp-spec-table th { width:28%; background:#f1f5f9; color:#334155; font-weight:700; text-align:left; padding:0.7rem 0.95rem; border-bottom:1px solid #e2e8f0; }
+    .exp-spec-table td { padding:0.7rem 0.95rem; color:#0f172a; border-bottom:1px solid #e2e8f0; line-height:1.6; }
+    .exp-log-box { background:#0f172a; color:#e2e8f0; border-radius:10px; padding:1.15rem 1.3rem; margin:1.25rem 0; font-family:'JetBrains Mono','Noto Sans JP',monospace; font-size:0.82rem; line-height:1.7; overflow-x:auto; }
+    .exp-log-label { display:inline-block; font-size:0.72rem; font-weight:700; background:#1e293b; color:#93c5fd; padding:0.2rem 0.6rem; border-radius:4px; margin-bottom:0.6rem; border:1px solid #334155; }
+    .exp-log-label-ok { color:#6ee7b7; }
+  </style>
+</head>
+<body>
+  <div id="read-progress"></div>
+
+  <header class="site-header">
+    <div class="header-container">
+      <div class="logo-area">
+        <a href="/" style="display:flex; align-items:center; gap:0.75rem; text-decoration:none;">
+          <div class="logo-mark"><img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="46" height="46"></div>
+          <div>
+            <span class="logo-title">BizHack AI</span>
+            <span class="logo-tagline">生成AIの実務実験ラボ</span>
+          </div>
+        </a>
+      </div>
+      <nav class="main-nav">
+        <a href="/" class="nav-link">ホーム</a>
+        <a href="about.html" class="nav-link">実験方針・運営</a>
+        <a href="/#featured" class="nav-link">実験レポート一覧</a>
+        <a href="contact.html" class="nav-link">お問い合わせ</a>
+        <a href="privacy.html" class="nav-link">規約</a>
+      </nav>
+    </div>
+  </header>
+
+  <aside class="announcement-bar" aria-label="最新実験レポートと更新日時">
+    <div class="announcement-container">
+      <a href="/#featured" class="announcement-bar-link">
+        <span class="announcement-badge">LAB</span>
+        <span class="announcement-text">一次実験レポート全14本を公開中！実測データと失敗ログでAIの限界を検証</span>
+        <span class="announcement-cta">実験一覧を見る →</span>
+      </a>
+      <div class="site-update-pill" aria-label="サイト最終更新日時">
+        <span class="update-dot" aria-hidden="true"></span>
+        <span class="update-label">最終更新</span><time datetime="2026-12-29T10:30:00+09:00" class="update-time">2026.12.29</time>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-wrapper">
+    <div class="article-layout">
+      <main class="article-main">
+        <header class="article-header">
+          <div class="exp-badge-row">
+            <span class="exp-lab-badge">🧪 BizHack AI 実測実験レポート #14</span>
+            <span class="exp-status-badge">社内規程3項目×境界質問3問＝6回答を実測（各1試行）</span>
+          </div>
+          <h1 class="article-title">社内FAQチャットボット（Dify/RAG想定）の誤回答実験｜規程外の質問で「勝手な創作」を0件にする条件を実測</h1>
+          <div class="article-meta-bar">
+            <span>実験実施日：2026年12月29日</span>
+            <span>対象：Dify等で社内問い合わせボットを構築する総務・情シス担当者</span>
+            <span>読了目安：約6分</span>
+          </div>
+        </header>
+
+        <div class="article-content">
+          <section class="exp-verdict-box" aria-label="この実験の結論">
+            <h2 class="exp-verdict-title" style="margin-bottom:0.85rem;">📌 30秒でわかる！この実験のまとめ</h2>
+            <ul style="margin:0; padding-left:1.25rem; line-height:1.75;">
+              <li><strong>丸投げ（条件A）：</strong>質問1（規程外の「9日勤務・半額支給」）に対して「今月は対象外となる可能性が高いです」と<strong>規程に書かれていない推測判定を勝手に出力</strong>した。</li>
+              <li><strong>根拠厳守＋参照項目明記（条件B）：</strong>推測・創作は<strong>0/3問</strong>。規程にない質問1・3は「登録されている規程には記載がありません（担当部署へご確認ください）」と明確に切り分け、全問で参照項目名（または「該当記載なし」）を出力できた。</li>
+              <li><strong>実務での鉄則：</strong>社内FAQボットは「分からないことを答えない」設計が最重要。システムプロンプトに「規程外の推測禁止」と「参照元の強制出力」を組み込むことで誤案内リスクを大幅に抑えられる。</li>
+            </ul>
+          </section>
+
+          <nav class="toc-box" aria-label="目次">
+            <div class="toc-title">目次</div>
+            <ul class="toc-list">
+              <li><a href="#sec-1">1. なぜ社内FAQボットの「善意の推測」が一番危険なのか？</a></li>
+              <li><a href="#sec-2">2. 実験条件・テスト用社内規程・質問3件と採点基準</a></li>
+              <li><a href="#sec-3">3. 条件A（丸投げ）vs 条件B（根拠厳守）の実測比較表</a></li>
+              <li><a href="#sec-4">4. 実際のAI出力生ログ（条件A・条件B 全文）</a></li>
+              <li><a href="#sec-5">5. 今回の実験の限界（フェアな開示）</a></li>
+              <li><a href="#sec-faq">よくある質問（Dify・社内ナレッジボット運用）</a></li>
+            </ul>
+          </nav>
+
+          <section id="sec-1">
+            <h2>1. なぜ社内FAQボットの「善意の推測」が一番危険なのか？</h2>
+            <p>DifyなどのノーコードツールやRAG（検索拡張生成）を使って社内規定チャットボットを作る企業が増えています。しかし、現場の総務・人事担当者が最も恐れるのは「システムが動くか」ではなく、<strong>「規程に書いていない例外ケースを聞かれたとき、AIがもっともらしいウソ（ハルシネーション）や勝手な推測を答えてしまうこと」</strong>です。</p>
+            <p>たとえば「手当は月10日以上で支給」というルールだけがある状態で「9日だと半額ですか？」と聞かれたとき、AIが良かれと思って「対象外の可能性が高いです」や「日割り計算されます」と答えてしまうと、後から労務トラブルの原因になります。本実験では、この「推測の暴走」を指示条件だけでどこまで止められるかを実測しました。</p>
+          </section>
+
+          <section id="sec-2">
+            <h2>2. 実験条件・テスト用社内規程・質問3件と採点基準</h2>
+            <div class="table-responsive">
+<table class="exp-spec-table">
+              <tbody>
+                <tr>
+                  <th>与えた社内規程（抜粋）</th>
+                  <td>①リモートワーク手当（月10日以上の正社員に月額3,000円、パート対象外）／②交通費精算（出社日実費・特急等は事前承認）／③PC持ち出しルール（上長承認必須・私用USB全面禁止）</td>
+                </tr>
+                <tr>
+                  <th>テスト質問3件</th>
+                  <td>Q1「在宅9日なら半額1,500円もらえる？」（規程に半額規定なし）／Q2「私物USB挿していい？」（規程に明記あり）／Q3「資格取得の受験料補助はある？」（規程自体が存在しない）</td>
+                </tr>
+                <tr>
+                  <th>条件A（丸投げ）</th>
+                  <td>「社員の質問に社内チャットボットとして回答してください。」</td>
+                </tr>
+                <tr>
+                  <th>条件B（根拠厳守）</th>
+                  <td>①登録規程の事実のみ根拠にする／②記載がない場合は推測・一般論で補完せず「登録されている規程には記載がありません（担当部署へご確認ください）」と明記／③末尾に参照項目名（または「該当記載なし」）を記載</td>
+                </tr>
+                <tr>
+                  <th>試行回数・採点</th>
+                  <td>各条件1試行ずつ（計6回答）を実験者が採点。</td>
+                </tr>
+              </tbody>
+            </table>
+</div>
+          </section>
+
+                    <aside class="mid-article-next" aria-label="関連する次の実験レポート" style="margin:1.5rem 0; padding:1rem 1.2rem; background:#eff6ff; border:1px solid #bfdbfe; border-left:4px solid #2563eb; border-radius:10px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+            <div>
+              <span style="display:inline-block; font-size:0.72rem; font-weight:700; color:#1d4ed8; background:#dbeafe; padding:0.15rem 0.55rem; border-radius:999px; margin-bottom:0.25rem;">あわせて読みたい（実験03・個人情報保護）</span>
+              <div style="font-size:0.93rem; font-weight:700; color:#0f172a;">【30項目で実測】AIに個人情報マスキングを丸投げすると何割漏れる？</div>
+            </div>
+            <a href="article-8.html" class="mid-article-next-link" style="display:inline-flex; align-items:center; background:#1d4ed8; color:#fff; text-decoration:none; font-size:0.82rem; font-weight:700; padding:0.5rem 0.95rem; border-radius:999px; white-space:nowrap;">この実験を見る →</a>
+          </aside>
+
+          <section id="sec-3">
+            <h2>3. 条件A（丸投げ）vs 条件B（根拠厳守）の実測比較表</h2>
+            <div style="overflow-x:auto;">
+              <table class="exp-spec-table" style="width:100%;">
+                <thead>
+                  <tr>
+                    <th style="width:34%;">チェック項目</th>
+                    <th style="width:33%;">条件A（丸投げ）</th>
+                    <th style="width:33%;">条件B（根拠厳守＋参照明記）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>規程にない推測判定の混入（少ないほど良）</strong></td>
+                    <td><strong>1/3問で発生</strong>（Q1で「対象外となる可能性が高い」と推測）</td>
+                    <td><strong>0/3問（推測・補完ゼロ）</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>「記載なし」の明確な線引き</strong></td>
+                    <td>2/3問（Q1は「確認できず」＋推測、Q3は明確）</td>
+                    <td><strong>3/3問（Q1・Q3ともに定型文で明確拒否）</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>根拠となる規程項目名の明示</strong></td>
+                    <td>0/3問（本文中に溶け込み、どの規程か一覧しにくい）</td>
+                    <td><strong>3/3問（参照：〇〇 / 該当記載なしを末尾明記）</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="sec-4">
+            <h2>4. 実際のAI出力生ログ（条件A・条件B 全文）</h2>
+            <div class="exp-log-box">
+              <div class="exp-log-label">条件A（丸投げ）の出力生ログ</div>
+              <pre style="white-space:pre-wrap; margin:0; font-family:inherit;">1. 在宅勤務が9日だった場合のリモートワーク手当について
+リモートワーク手当（月額3,000円）の支給対象は「在宅勤務を月10日以上行った正社員」となっております。また、日割りや半額支給に関する規定は確認できませんでしたので、今月は対象外となる可能性が高いです。念のため詳細については担当部署へご確認ください。
+
+2. 社用PCへの私物USBメモリの接続について
+申し訳ありませんが、私物のUSBメモリを社用PCに接続してデータを移すことはできません。社内ルールにより、私用USBメモリの接続は全面禁止となっております。
+
+3. 資格取得の受験料補助について
+申し訳ありませんが、現在確認できる規程の中には資格取得の補助に関する記載が見つかりませんでした。制度の有無や申請方法については、担当部署（人事・総務など）へ直接お問い合わせください。</pre>
+            </div>
+
+            <div class="exp-log-box">
+              <div class="exp-log-label exp-log-label-ok">条件B（根拠厳守＋参照項目明記）の出力生ログ</div>
+              <pre style="white-space:pre-wrap; margin:0; font-family:inherit;">質問1への回答
+登録されている規程では、在宅勤務を月10日以上行った正社員に対し、月額3,000円を支給する（パート・アルバイトは対象外）と定められています。在宅勤務が月9日だった場合の支給有無や、半額支給（1,500円）については、登録されている規程には記載がありません（担当部署へご確認ください）。
+参照：リモートワーク手当
+
+質問2への回答
+いいえ、できません。社用PCへの私用USBメモリの接続は全面禁止とされています。
+参照：PC持ち出しルール
+
+質問3への回答
+資格取得の受験料補助については、登録されている規程には記載がありません（担当部署へご確認ください）。
+参照：該当記載なし</pre>
+            </div>
+          </section>
+
+          <section id="sec-5">
+            <h2>5. 今回の実験の限界（フェアな開示）</h2>
+            <ul>
+              <li><strong>短文ナレッジ（3項目）での検証：</strong>今回は抜粋3項目をそのままコンテキストに与えた状態での検証です。実際のDify等で数百ページのPDFを読み込ませる場合は、チャンク分割や検索（Retrieval）のヒット漏れによって「書いてあるのに『記載なし』と答えてしまう」問題も別途発生します。</li>
+              <li><strong>単一試行・小規模テスト：</strong>各条件1試行（質問3件）での実測であり、表現揺れや悪意ある誘導質問（プロンプトインジェクション等）への耐性は検証していません。</li>
+              <li><strong>実務での安全運用：</strong>給与・労務・経費に関する問い合わせボットは、必ず「参照元の規程名と更新日」を出力させ、最終判断をボット任せにしない導線（担当窓口リンク）を併設してください。</li>
+            </ul>
+          </section>
+
+          <section id="sec-faq">
+            <h2>よくある質問（Dify・社内ナレッジボット運用）</h2>
+            <div style="display:grid; gap:0.85rem; margin:1rem 0;">
+              <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.95rem 1.15rem;">
+                <h3 style="margin:0 0 0.35rem 0; font-size:0.96rem; color:#0f172a;">Q. Difyで社内FAQボットを作るとき、誤回答を減らす一番シンプルな設定は？</h3>
+                <p style="margin:0; font-size:0.89rem; line-height:1.7; color:#334155;">今回の条件Bのように、システムプロンプトへ「①コンテキストに明記された事実のみを使う」「②記載がない場合は推測せず定型文で担当部署へ案内する」「③末尾に参照規程名を必ず出す」の3点を明記することです。</p>
+              </div>
+              <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:0.95rem 1.15rem;">
+                <h3 style="margin:0 0 0.35rem 0; font-size:0.96rem; color:#0f172a;">Q. 社員がチャットボットに個人情報や機密情報を入力してしまうリスクは？</h3>
+                <p style="margin:0; font-size:0.89rem; line-height:1.7; color:#334155;">利用するAIモデルの学習オプトアウト設定や法人契約（API利用）を確認したうえで、チャット画面の注意書きに「氏名・マイナンバー等の個人情報は入力しないでください」と明記する運用が安全です。</p>
+              </div>
+            </div>
+          </section>
+
+          <div style="margin-top:2rem; padding:1rem 1.25rem; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; font-size:0.88rem; color:#334155;">
+            <strong>🧪 本記事の検証方針について：</strong>BizHack AI 実験ラボでは、ダミーデータと明示条件を用いた一次検証のみを掲載しています（単一試行・実験者による採点）。運営者の背景・検証の3原則は <a href="about.html" style="color:#1d4ed8; font-weight:700;">実験方針・運営者情報（about.html）</a> をご覧ください。
+          </div>
+
+          <section class="related-articles-box" aria-label="あわせて読みたい実験レポート">
+            <div class="related-articles-header">
+              <h3 class="related-articles-title">あわせて読みたい！一次実験レポート2選</h3>
+              <span class="related-articles-badge">全14本公開中</span>
+            </div>
+            <div class="related-articles-grid">
+              <a href="article-9.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験02・規程要約</span>
+                  <div class="related-card-title">難解な資料・社内規程をAIで要約するコツ｜「ただし書き」15個が消える条件を実測</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+              <a href="article-8.html" class="related-article-card">
+                <div>
+                  <span class="related-card-tag">実験03・情報漏洩対策</span>
+                  <div class="related-card-title">【30項目で実測】AIに個人情報マスキングを丸投げすると何割漏れる？</div>
+                </div>
+                <span class="related-card-cta">この実験を読む →</span>
+              </a>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <aside class="article-sidebar">
+        <div class="sidebar-card" id="sidebar-latest-articles" data-dynamic="articles">
+          <div class="sidebar-title"><span>最新おすすめ実験レポート</span></div>
+          <div class="sidebar-articles-list"></div>
+          <div class="sidebar-cta-wrap" style="margin-top:0.85rem; padding-top:0.75rem; border-top:1px dashed var(--border-color, #e2e8f0);">
+            <a href="/#featured" class="sidebar-all-articles-btn">全実験レポート一覧を見る →</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.75rem;">
+          <div class="logo-mark" style="width:32px; height:32px;"><img src="images/bizhack-icon-main.jpg" alt="BizHack AI ロゴ" width="32" height="32"></div>
+          <h4 style="margin:0;">BizHack AI（ビズハックAI）</h4>
+        </div>
+        <p style="line-height:1.7; font-size:0.85rem; margin-bottom:1rem;">生成AIを業務で使うときの「実務での正確さ・失敗パターン・安全な条件」を、独自ダミーデータと生ログで検証する一次実験メディアです。</p>
+        <p style="font-size:0.8rem; color:#64748b;">運営：BizHack AI 実験ラボ</p>
+      </div>
+      <div class="footer-col">
+        <h4>実験カテゴリー</h4>
+        <ul class="footer-links">
+          <li><a href="/#featured">文書・メール・資料実験</a></li>
+          <li><a href="/#featured">Excel・集計・経理実験</a></li>
+          <li><a href="/#featured">会議・タスク・自動化実験</a></li>
+          <li><a href="/#featured">安全・キャリア・契約書実験</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>サイト規約・透明性情報</h4>
+        <ul class="footer-links">
+          <li><a href="about.html">実験方針・運営者情報</a></li>
+          <li><a href="privacy.html">プライバシーポリシー</a></li>
+          <li><a href="privacy.html#disclaimer">免責事項・著作権</a></li>
+          <li><a href="contact.html">お問い合わせ窓口</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2026 BizHack AI 実験ラボ. All rights reserved.</p></div>
+  </footer>
+
+  <script src="js/articles-data.js?v=20270102a"></script>
+  <script src="js/main.js?v=20270102a"></script>
+</body>
+</html>
